@@ -83,8 +83,9 @@ cache and until when, what is recorded of each change, which errors are reported
 | `not applicable` | Why |
 | `missing`, or any other | — |
 
-**When `Proved by` is only a command, the tool runs it**: `pedd task DEV-nnn prove 1.1` writes `done`, with the command and the commit, or
-leaves it `missing` and shows why. It is the project's own command, reviewed as any script, and runs only when asked.
+**When `Proved by` is only a script of the project's `package.json`, as `pnpm perf`, the tool runs it**: `pedd task DEV-nnn prove 1.1` writes
+`done`, with the script and the commit, or leaves it `missing` and shows why. It runs only when asked, and nothing else a document says:
+a spec is text, not code.
 
 ## The next step [#next-step]
 

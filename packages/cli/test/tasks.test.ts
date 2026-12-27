@@ -11,8 +11,10 @@ const TASKS = 'spec/changes/DEV-001/tasks.md';
 const RULES = 'spec/foundations/architecture/rules.md';
 const rules = (command: string) =>
   `${fm('Architecture Rules')}## Additional Rules\n\n| Rule | Applies to | The task leaves | Proved by | Decided in |\n|---|---|---|---|---|\n| Lazy loading | screen | What is far loads later | \`${command}\` | ADR-07 |\n`;
-const OK = 'node -e 0';
+const OK = 'pnpm perf';
+const scripts = JSON.stringify({ scripts: { perf: 'node -e 0', broken: 'node -e "console.log(123456); process.exit(3)"' } });
 const FILES = {
+  'package.json': scripts,
   [RULES]: rules(OK),
   'spec/changes/DEV-001/definition.md': `${fm('DEV-001')}| Item | State | Answer |\n|---|---|---|\n| Goal | answered | Sell more |\n`,
   [TASKS]: '# DEV-001 · Tasks\n\n## 1.1 · Filters\n\nCovers: FR-BIL-03\nTouches: screen\n\n## 1.2 · Export\n\nTouches: none\nBlocked by: 1.1\n',
@@ -38,7 +40,7 @@ test('pedd task steps, prove and close: from what a task touches to a task close
   assert.equal(JSON.parse((await run(work, 'status', 'DEV-001', '--json')).out).tasks.next.step.name, 'Tests');
 
   assert.match((await run(work, 'task', 'DEV-001', 'prove', '1.1')).out, /✓ Lazy loading/);
-  assert.match(read(work), /\| Lazy loading \| done \| `node -e 0` passed on [0-9a-f]+ \|/);
+  assert.match(read(work), /\| Lazy loading \| done \| `pnpm perf` passed on [0-9a-f]+ \|/);
   r = await run(work, 'task', 'DEV-001', 'close', '1.1');
   assert.equal(r.code, 1);
   assert.match(r.out, /1\.1 stays open: 9 step\(s\) left\n {2}Tests/);
@@ -51,11 +53,18 @@ test('pedd task steps, prove and close: from what a task touches to a task close
 });
 
 test('pedd task prove: a command that fails leaves its step open, and says why', async () => {
-  const { work } = repo({ ...FILES, [RULES]: rules('node -e "console.log(123456); process.exit(3)"') });
+  const { work } = repo({ ...FILES, [RULES]: rules('pnpm broken') });
   const r = await run(work, 'task', 'DEV-001', 'prove', '1.1');
   assert.equal(r.code, 1);
   assert.match(r.out, /123456[\s\S]*✗ Lazy loading/);
   assert.match(read(work), /\| Lazy loading \| missing \| \|/);
+  // The spec is text: only what package.json already names is run.
+  for (const command of ['node -e 0', 'pnpm perf && echo x', 'pnpm install']) {
+    write(work, { [RULES]: rules(command) });
+    const no = await run(work, 'task', 'DEV-001', 'prove', '1.1');
+    assert.equal(no.code, 1, command);
+    assert.match(no.out, /not run: it is no script of package\.json/, command);
+  }
 });
 
 test('pedd task: a task that says nothing of what it touches, or something unknown, is refused', async () => {

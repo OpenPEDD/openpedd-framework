@@ -17,7 +17,7 @@ Layers, conventions and patterns, why each exists, and what must not be touched
 What this project decided every task must keep, besides OpenPEDD's own steps
 ([`ARCH-38`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/task-steps.md)). `pedd task DEV-nnn steps` adds each one to the
 tasks that touch what it applies to: `every`, `screen`, `write`, `action`, `data`, `service`, `job`, or a word of your own.
-A command alone in *Proved by* is run by `pedd task DEV-nnn prove`.
+A script of `package.json` alone in *Proved by*, as `pnpm stories`, is run by `pedd task DEV-nnn prove`.
 
 | Rule | Applies to | The task leaves | Proved by | Decided in |
 |---|---|---|---|---|

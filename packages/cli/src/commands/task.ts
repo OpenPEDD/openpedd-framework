@@ -1,7 +1,8 @@
 // `pedd task`: the steps of each task of a development, by what it touches; what a command can prove, proved; and a
 // task closed only with none open (ARCH-38).
 import { spawnSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { addSteps, closeTask, isChangeId, readTasks, writeStep } from '@openpedd/reader';
 import { UsageError } from '../lib/errors.js';
 import { gitOut } from '../lib/git.js';
@@ -13,6 +14,15 @@ import { green, options, projectRoot, red, yellow } from './command.js';
 
 const USAGE = 'pedd task DEV-nnn steps, or prove <task>, or close <task>';
 const TAIL = 15;
+
+/** The script of the project's package.json a rule's command names, `pnpm stories`; null when it is none: nothing else runs. */
+function scriptOf(root: string, command: string): string | null {
+  const name = command.match(/^(?:pnpm|npm|yarn|bun)(?: run)? ([\w:.-]+)$/)?.[1];
+  const path = join(root, 'package.json');
+  if (!name || !existsSync(path)) return null;
+  const { scripts } = JSON.parse(readFileSync(path, 'utf8')) as { scripts?: Record<string, string> };
+  return scripts && Object.hasOwn(scripts, name) ? name : null;
+}
 
 /** The report of a development's tasks: each with what it has settled, the next task step by step, and the next step. */
 export function taskReport(id: string, { read, rules }: Tasks): string[] {
@@ -101,15 +111,17 @@ function task(args: string[], { cwd, out, err }: Io): number {
     let failed = 0;
     for (const command of new Set(steps.map((s) => s.rule!.command!))) {
       out(`$ ${command}`);
-      const r = spawnSync(command, { cwd: root, shell: true, encoding: 'utf8', maxBuffer: 1 << 28 });
-      const passed = r.status === 0;
+      const script = scriptOf(root, command);
+      const r = script ? spawnSync(process.execPath, ['--run', script], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 }) : null;
+      const passed = r?.status === 0;
       if (!passed) {
         failed++;
-        for (const l of `${r.stdout ?? ''}${r.stderr ?? ''}`.trimEnd().split('\n').slice(-TAIL)) err(`  ${l}`);
+        if (!r) err('  not run: it is no script of package.json. Add it there, and write it as pnpm <script>');
+        else for (const l of `${r.stdout ?? ''}${r.stderr ?? ''}`.trimEnd().split('\n').slice(-TAIL)) err(`  ${l}`);
       }
       for (const s of steps.filter((x) => x.rule!.command === command)) {
         save(writeStep(text, one, s.name, passed ? 'done' : 'missing', passed ? `\`${command}\` passed${at ? ` on ${at}` : ''}` : ''));
-        out(passed ? green(`✓ ${s.name}`) : red(`✗ ${s.name}: ${command} failed`));
+        out(passed ? green(`✓ ${s.name}`) : red(`✗ ${s.name}: ${command} ${r ? 'failed' : 'did not run'}`));
       }
     }
     return failed ? 1 : 0;
@@ -132,7 +144,7 @@ export const taskCommand: Command = {
       Writes in each task of its tasks.md the steps it lacks, by what it touches: OpenPEDD's, and the project's
       own from Additional Rules, in its Architecture Rules (ARCH-38).
   pedd task DEV-nnn prove <task>
-      Runs the command of each step that is proved by one, and writes the step done, or missing when it fails.
+      Runs the script of package.json of each step that is proved by one (pnpm stories), and writes the step done, or missing when it fails.
   pedd task DEV-nnn close <task>
       Closes the task, only with every step done, or not applicable, and its proof or its reason written.`,
   run: task,
