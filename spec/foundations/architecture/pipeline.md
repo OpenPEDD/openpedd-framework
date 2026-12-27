@@ -2,8 +2,8 @@
 title: Pipeline
 description: ARCH-11 · What runs at each moment so the pipeline stays fast without losing quality, what checks nothing went unrecorded, and what each change costs
 owner: Kevin
-version: "1.9"
-updated: "2026-12-20"
+version: "1.10"
+updated: "2026-12-27"
 ---
 
 # ARCH-11 · Pipeline
@@ -34,7 +34,8 @@ fails with what is missing, in `pedd check` and the CI action.
 |---|---|---|
 | Task commit | The commit's **Spec** section, in its body | The section is missing, even with nothing to list |
 | The pull request | Its **Spec** section against the diff of `spec/` ([`RULE-10`](../rules/cycle.md#rule-10)) | An edit to `spec/` is not listed, with its reason |
-| Before `verify` comments | The change issue's checklist ([`ARCH-15`](tracker.md#the-tasks)) | A task is unticked, or ticked without a commit on the change branch |
+| Every check | Each closed task's steps ([`ARCH-38`](task-steps.md#closing)) | A step is open, or one its rules ask for is not there |
+| Before `verify` comments | `tasks.md` and the change issue's checklist ([`ARCH-15`](tracker.md#the-tasks)) | A task is open or unticked, or ticked without a commit on the change branch |
 | Every check | Each acceptance criterion against the test names | A criterion has no test named with its ID ([`DEC-49`](../../decisions/DEC-49-lean-records.md)) |
 
 An assumption the code shows and the **Spec** section does not list is a finding of `verify`'s Spec

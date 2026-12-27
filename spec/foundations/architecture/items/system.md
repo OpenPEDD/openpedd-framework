@@ -2,8 +2,8 @@
 title: System Structure
 description: An item of Architecture · which parts the system has inside, and how they connect
 owner: Kevin
-version: "1.2"
-updated: "2026-12-23"
+version: "1.3"
+updated: "2026-12-27"
 ---
 
 # System Structure
@@ -62,6 +62,7 @@ A library, a module and a folder are not blocks. An outside system goes beyond t
 | Blocks | Block · kind · made with | Proposed, from the base |
 | Connections | From · to · what for · how · through · with which access | Proposed |
 | Access points | UI, API, MCP · who enters. All use the same logic | Asked: does another system, or an agent, need to enter? |
+| [Additional Rules](../task-steps.md#additional-rules) | What every screen, change, action or table of this project must keep, and how it is proved | Proposed, from the choices and the general requirements; none is asked of the client |
 | Method of permissions | Roles · roles with scope · attributes · relationships: the simplest that is enough, picked after the [matrix](permissions.md) | Proposed |
 
 ## The controls of a request [#controls]
@@ -85,4 +86,5 @@ Checking the balance and reserving is one operation: otherwise two requests at o
 | Found | By |
 |---|---|
 | A module that runs in no block, or a difference with the base and no `ADR` | `architect`, before it closes |
+| An additional rule with a cell missing | `pedd check`, `tasks` |
 | A block in the code that is not here | `verify` |

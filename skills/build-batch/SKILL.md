@@ -13,7 +13,7 @@ of its own, never in yours.
 
 ## 1. Pick the batch
 
-From the checklist of the change's issue, the tasks that are ready:
+From `changes/<DEV>/tasks.md` (`pedd status DEV-nnn`), the tasks that are ready:
 
 | A task enters the batch when | Checked by |
 |---|---|

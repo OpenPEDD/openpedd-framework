@@ -12,6 +12,7 @@ import { piecesCommand } from './pieces.js';
 import { sizeCommand } from './size.js';
 import { statusCommand } from './status.js';
 import { stepCommand } from './step.js';
+import { taskCommand } from './task.js';
 import { timeCommand } from './time.js';
 import { viewCommand } from './view.js';
 
@@ -23,6 +24,7 @@ export const COMMANDS: Command[] = [
   affectedCommand,
   compareCommand,
   statusCommand,
+  taskCommand,
   initCommand,
   branchCommand,
   stepCommand,

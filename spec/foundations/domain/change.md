@@ -2,8 +2,8 @@
 title: Change
 description: ENT-06 · One unit of work moving through the cycle, on one branch and one pull request
 owner: Kevin
-version: "1.10"
-updated: "2026-12-22"
+version: "1.11"
+updated: "2026-12-27"
 ---
 
 # ENT-06 · Change
@@ -21,6 +21,7 @@ before it, and brings one or several once it is taken ([`DEC-77`](../../decision
 | `branch` | Its branch, cut from the base when the request is taken, or the work starts: `feat/automations` ([`ARCH-06`](../architecture/branches.md)) |
 | `origin` | Where it came from, in `definition.md`: a request, an issue, a review ([`ARCH-35`](../architecture/development.md#origin)) |
 | `definition.md` | What was asked for, copied from the request, before `specify` writes it ([`ARCH-18`](../architecture/definition.md#the-conversation)) |
+| `tasks.md` | Its tasks, each with what it touches and its steps ([`ARCH-38`](../architecture/task-steps.md)) |
 | `scope` | The IDs it touches |
 | `pull_request` | Its one pull request to the base. Its `Spec` section lists every edit to `spec/`, each with its reason ([`RULE-10`](../rules/cycle.md#rule-10)); its description and `verify`'s comment are what the person reads before merging |
 | `evidence/` | The screenshot of each `AC`, from `verify` |
@@ -34,5 +35,5 @@ before it, and brings one or several once it is taken ([`DEC-77`](../../decision
 | `retired` | Dropped after its definition was approved, through another change that names it |
 
 The track is computed from the scope, and a person can force `full`. What it is, from a business change to a correction, is its [kind](../architecture/development.md#kinds). One change has **one issue** in
-the tracker; its tasks are a checklist in it ([`ARCH-15`](../architecture/tracker.md)). Its history is
+the tracker; its tasks are one line each in it ([`ARCH-15`](../architecture/tracker.md)). Its history is
 git: the branch's commits and the pull request ([`DEC-49`](../../decisions/DEC-49-lean-records.md)).

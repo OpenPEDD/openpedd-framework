@@ -3,7 +3,7 @@ name: architect-research
 description: Research and recommend the architecture of a product or a development once its business, domain and product are defined - turn what was defined into needs, compare real options with sources, and leave one recommendation per choice for the team to confirm. Use when someone asks "how should we build this", "which architecture", "qué arquitectura me recomendás", "cómo lo armamos", which provider, queue, permission model or database to use, or when `pedd status` says Architecture opens. It never runs before the rest is settled, and never decides for the team.
 ---
 
-<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.3 (research and recommendation), DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.4 (research and recommendation), ARCH-38 v1.0 (Additional Rules), DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
 
 # Architecture: researched knowing what is needed
 
@@ -76,8 +76,9 @@ wrong, and room to answer freely. Speak plainly: what it does for the product be
 An answer nobody gave is not a yes. For each confirmed choice:
 
 1. Write its `ADR` in `decisions/`, with the needs it answers and the discarded options.
-2. Settle its item in the checklist: `answered`, with the choice and its `ADR`.
-3. Run `pedd status DEV-nnn`, and say what is settled, what is missing and what comes next.
+2. **When it changes how every screen, change, action or table is made, write its rule** in `Additional Rules` of `foundations/architecture/rules.md`: the rule, what it applies to, what a task leaves, how it is proved (a command when there is one) and the `ADR`. Every task then carries it (ARCH-38). OpenPEDD already asks for skeletons, optimistic updates, stories, permissions and accessibility: do not repeat them. Go through what is usually left unsaid, and propose only what a need asks for: what loads later, how much a list brings at once, what is kept in cache and until when, what is recorded of each change, which errors are reported, what sits behind a flag.
+3. Settle its item in the checklist: `answered`, with the choice and its `ADR`.
+4. Run `pedd status DEV-nnn`, and say what is settled, what is missing and what comes next.
 
 ## Never
 

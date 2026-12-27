@@ -2,8 +2,8 @@
 title: Review lenses
 description: ARCH-14 · What each hunter looks at, the default checklist of each lens, and how a project adds its own
 owner: Kevin
-version: "1.12"
-updated: "2026-12-20"
+version: "1.13"
+updated: "2026-12-27"
 ---
 
 # ARCH-14 · Review lenses
@@ -97,6 +97,7 @@ Shared by the Interface lens, `design-judge` and `/design-audit` ([`DEC-37`](../
 
 ## A project's own items
 
+What a task must leave before its commit is not here but in its [steps](task-steps.md#additional-rules).
 A project adds items in `Architecture Rules` and `Quality Standards`, each with its lens and the
 change it came from ([how the rules grow](review.md#how-the-rules-grow)). A project may switch a
 default item off by naming it, with the reason. A new lens is a section of `Architecture Rules`

@@ -2,8 +2,8 @@
 title: architect
 description: Stage 2, only when the change has a how to decide · The team decides how to build what specify defined, after reading the spec, the code and those who solved it before
 owner: Kevin
-version: "2.3"
-updated: "2026-12-23"
+version: "2.4"
+updated: "2026-12-27"
 status: draft
 ---
 
@@ -61,7 +61,8 @@ The `NFR`s, `FR`s and flows in scope · `Architecture Rules` · `Security Policy
 8. **Designs how it fails**: every operation with more than one write says how it survives a crash between them (one transaction, an idempotent retry, or a compensation); every contract between modules gets a check that fails before production; each measurable `NFR` becomes a fitness function.
 9. **Updates the data model**: migrations and the schema `views.data-model` names, each table commented with its `ENT` when its name does not say it ([`DEC-71`](../../decisions/DEC-71-schema-read-from-the-orm.md)), who writes each column, the policies per role, retention and deletion.
 10. **Asks the team every open decision at once**, in one sheet, each with its options and a recommendation ([`RULE-26`](../../foundations/rules/cycle.md#rule-26)), and **records each** where it belongs: a row in the area's decisions table, or an `ADR` when it has real alternatives and lasting consequences.
-11. **A `FR` or `NFR` that cannot be met as written** is edited on the branch as a `deviation`, listed in the `Spec` section; the client decides it, since it changes the what.
+11. **Writes the project's [Additional Rules](../../foundations/architecture/task-steps.md#additional-rules)**: a choice that changes how every screen, change, action or table is made (what loads later, what is kept in cache, what is recorded) becomes a row, with how it is proved. From then on every task carries it.
+12. **A `FR` or `NFR` that cannot be met as written** is edited on the branch as a `deviation`, listed in the `Spec` section; the client decides it, since it changes the what.
 
 ## Research and recommendation [#research]
 
@@ -75,7 +76,7 @@ It opens when Business, Domain and Product are settled ([`ARCH-37`](../../founda
 | 3 | **Choices**: the needs left, joined when one answer settles several, the one that changes the rest the most first | A list, each as a question |
 | 4 | **Options** of each choice: two to four, what exists extended always among them. Three references that solved it, one of them read in its code and its issues; each fact with its source and date, or marked *from memory* | A table: option · how it meets each need · what it costs, today and at the expected size · what it breaks |
 | 5 | **Recommendation**: the simplest option that meets every need, why, what would change it, and what undoing it costs | One per choice |
-| 6 | **Confirmation**: all together, in one sheet; the team answers | An `ADR` for each choice, with the discarded ones; the item's row in the checklist |
+| 6 | **Confirmation**: all together, in one sheet; the team answers | An `ADR` for each choice, with the discarded ones; the rule it leaves for every task, if any; the item's row in the checklist |
 
 A need with no number is asked before researching: without it, options cannot be told apart. **No choice is taken from a
 technology**: one that answers no need is left out.
@@ -87,6 +88,7 @@ technology**: one that answers no need is left out.
 | Decisions: rows in the area's table, and `ADR`s | `decisions/`, citing the `NFR`s they answer |
 | Sequences | Under each flow's `#### Sequence`, or the integration's `ADR` |
 | The data model and the updated `ARCH` documents | The schema in the code; `foundations/architecture/` |
+| The project's Additional Rules | `foundations/architecture/rules.md` |
 | Fitness functions and contract checks | For `build` to load into the pipeline |
 | `deviation` edits to the PRD | Listed in the pull request's `Spec` section |
 

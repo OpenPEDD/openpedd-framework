@@ -2,8 +2,8 @@
 title: build
 description: Stage 4 · build·tests writes the tasks and the red tests from the criteria and locks them; build·code, in other sessions, makes them pass, one task, one pack
 owner: Kevin
-version: "1.21"
-updated: "2026-12-22"
+version: "1.22"
+updated: "2026-12-27"
 status: draft
 ---
 
@@ -45,7 +45,7 @@ It translates the spec and decides nothing about the product, as [plan](../plan/
 | Step | Does |
 |---|---|
 | Dependencies | A requirement whose `depends_on` is not `live` is left out, or its tasks wait blocked by it |
-| Tasks | Vertical slices, hardest-first, each fitting one reviewable commit, written as a checklist in the change's issue ([`ARCH-15`](../../foundations/architecture/tracker.md#the-tasks)) |
+| Tasks | Vertical slices, hardest-first, each fitting one reviewable commit, written in `tasks.md` with what each touches; `pedd task DEV-nnn steps` gives each [its steps](../../foundations/architecture/task-steps.md), ours and the project's; one line for each in the change's issue ([`ARCH-15`](../../foundations/architecture/tracker.md#the-tasks)) |
 | Empty contracts | The signatures, the endpoints and the real version of the seam, answering *not implemented* |
 | Red tests | One per `AC`, **named with its ID**, at the cheapest level that proves it ([`ARCH-10`](../../foundations/architecture/testing.md)); one per contract × error × role and per cell of the permission matrix. Each is seen failing on an assertion. Then `pedd lock` writes the path and hash of each test file that names a criterion in `tests.lock`, committed with them |
 | Packs | One per task ([`ENT-13`](../../foundations/domain/context-pack.md)), with the files and line ranges it touches |
@@ -59,7 +59,7 @@ It never opens the session that wrote the tests. Each task:
 0. **Runs where the workspace says**: by default, one cloud session per task, launched by `pedd` once the quota allows ([`ARCH-12`](../../foundations/architecture/running.md#where-agents-run)). **Works on the change branch**. A task run in parallel works on a short branch of its own and merges it locally into the change branch ([`ARCH-06`](../../foundations/architecture/branches.md#the-tasks-are-commits)). With screens in scope, it starts from the mockup the design left on the branch, and wires it by filling the real version of the seam, the one file its data goes through, left empty by the plan.
 1. **Reads the pack**, nothing else, and **one task per session**: never the next one in the same context ([`ARCH-12`](../../foundations/architecture/running.md#keeping-the-context-small)). If something is missing to build, it is an `assumption` (product) or a technical question to whoever runs the stage (technical).
 2. **Makes the tests pass in small, steady steps**, one criterion at a time, and cleans up. Unit tests are its call: where the logic deserves them, without a ritual around them.
-3. **Runs the `Delivery Pipeline` checks**: lint, types, tests, fitness functions.
+3. **Settles its [steps](../../foundations/architecture/task-steps.md#settled)**, in order: `pedd status DEV-nnn` says the next one, `pedd task … prove` runs those a command proves, lint, types, tests and fitness functions among them. Then `pedd task … close`.
 4. **Edits the spec where it had to**: a `deviation` when the spec cannot be met as written (with the technical reason and the alternative); an `assumption` when it had to fill a gap ([`RULE-13`](../../foundations/rules/cycle.md#rule-13)). Each is an edit to `spec/` on the change branch, added to the pull request's `Spec` section with what backs it and what changes if it is rejected.
 5. **Commits the task, once, and pushes**: the task's ID first in the title (`feat(automations): 1.1 triggers`), and the **Spec** section in the body: IDs covered, deviations, assumptions, as `## Spec` and one line each, even if it says there are none. The check fails on a commit without the section ([`ARCH-11`](../../foundations/architecture/pipeline.md#nothing-left-unrecorded)). It opens no PR: the change's one pull request is already open, and it is marked ready when `verify` passes ([`ARCH-06`](../../foundations/architecture/branches.md)).
 6. **Ticks the task** in the change issue's checklist when its commit is pushed, naming the commit ([`ARCH-15`](../../foundations/architecture/tracker.md#the-tasks)).
@@ -95,7 +95,7 @@ Every finding gets an answer in its thread; one left unanswered keeps the check 
 
 | What | Anchored to |
 |---|---|
-| The tasks, a checklist in the change's issue | Their `FR` / `NFR` |
+| The tasks, in `tasks.md`, each with its steps; one line each in the change's issue | Their `FR` / `NFR` |
 | Red tests and `tests.lock`, from `build·tests`; green from `build·code` | Each named with its `AC`'s ID |
 | One commit per task on the change branch, with its Spec section | The task's IDs |
 | `deviation` and `assumption` edits to the spec | Listed in the pull request's `Spec` section |
@@ -104,7 +104,7 @@ Every finding gets an answer in its thread; one left unanswered keeps the check 
 ## Judge
 
 The task's tests, the `Delivery Pipeline` checks, and `pedd check`, which fails on a criterion with no
-test named with its ID and on a locked test that changed. There is no agent judge here: the product judge is `verify`. Passes when
+test named with its ID, on a locked test that changed and on a task closed with a step open. There is no agent judge here: the product judge is `verify`. Passes when
 everything is green.
 
 ## Keep in mind
@@ -125,7 +125,7 @@ everything is green.
 
 | Kind | Name | For | Reads | Leaves |
 |---|---|---|---|---|
-| Skill | `/build-tests` | `build·tests`, its own session | The approved spec in scope, the `ADR`s and the mockups | The checklist in the change's issue, the red tests and `tests.lock`, a pack per task |
+| Skill | `/build-tests` | `build·tests`, its own session | The approved spec in scope, the `ADR`s and the mockups | `tasks.md` and its lines in the change's issue, the red tests and `tests.lock`, a pack per task |
 | Skill | `/build` | `build·code`: one whole task | One task's context pack and its locked red tests | The code; the tests green; the task's commit with its Spec section, pushed; `deviation` and `assumption` edits to the spec, listed |
 | Skill | `/build-batch` | Several tasks with no dependencies between them and no file in common, each in its own session | The tasks with no blockers between them | One session per task, each on a short branch merged locally into the change branch; no PR |
 | Skill | `/build-findings` | The findings that came back: fix, answer or stop ([above](#when-findings-come-back)) | The findings that came back, one at a time | A fix with its test, an answer that cites the code or the measurement, or a `deviation` |

@@ -95,7 +95,9 @@ export function readItems(model: Spec, { inCode = [] }: ItemsOptions = {}): Item
   const system = c.foundation('Brand System');
   const map = c.docOf.get(`${f}/architecture/screen-map.md`);
   const screens = map ? (tableUnder(map, 'Screens')?.rows.filter((r) => r.cells.some((x) => clean(x))) ?? []) : [];
-  const architecture = under('architecture').find((d) => !isGuide(d) && d !== map && d !== access);
+  // The rules of each task say how it is built, not which blocks there are.
+  const rulesOfTasks = c.foundation('Architecture Rules');
+  const architecture = under('architecture').find((d) => !isGuide(d) && d !== map && d !== access && d !== rulesOfTasks);
   const policy = c.foundation('Security Policy');
   const integrations = c.foundation('Integrations');
 

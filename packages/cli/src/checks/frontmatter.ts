@@ -4,7 +4,9 @@ import type { Check, Context, Finding } from './index.js';
 
 const FIELDS = ['title', 'description', 'owner', 'version', 'updated'];
 
-const isDefinition = (path: string, spec: string): boolean => new RegExp(`^${spec}/changes/(archive/)?(?:DEV|CHG)-\\d+/definition\\.md$`).test(path);
+/** A development's definition and its tasks keep fields of their own. */
+const isDefinition = (path: string, spec: string): boolean =>
+  new RegExp(`^${spec}/changes/(archive/)?(?:DEV|CHG)-\\d+/(definition|tasks)\\.md$`).test(path);
 
 function frontmatterCheck(model: Spec, { spec }: Context) {
   const failures: Finding[] = [],

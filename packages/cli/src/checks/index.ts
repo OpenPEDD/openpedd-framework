@@ -19,6 +19,7 @@ import { rules } from './rules.js';
 import { screens } from './screens.js';
 import { size } from './size.js';
 import { status } from './status.js';
+import { tasks } from './tasks.js';
 import { team } from './team.js';
 import { useCases } from './use-cases.js';
 
@@ -120,6 +121,7 @@ export const ALL: Check[] = [
   complete,
   coverage,
   loose,
+  tasks,
   team,
   commits,
 ];
