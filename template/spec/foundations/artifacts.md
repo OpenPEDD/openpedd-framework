@@ -2,9 +2,9 @@
 title: Artifacts
 description: Every artifact of an OpenPEDD project — what it defines, where it lives, who writes it and how
 owner: <owner>
-version: "1.5"
-updated: "2026-12-20"
-source: spec/foundations/artifacts.md@2.3
+version: "1.6"
+updated: "2026-12-27"
+source: spec/foundations/artifacts.md@2.4
 ---
 
 Every kind of artifact a project has, in one table. **Each one defines one thing, and only that.**
@@ -43,6 +43,8 @@ Git and the change's pull request are the record: who changed what, when and why
 | Artifact | Records | Lives in | ID | Written by | How |
 |---|---|---|---|---|---|
 | Change | One unit of work: one branch, one pull request, its definition | `changes/<DEV>/definition.md` | `DEV-nnn` | `specify` | [`ENT-06`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/change.md) |
+| Tasks | Each task of a change, what it touches and its steps, each open or settled with its proof | `changes/<DEV>/tasks.md` | — | `build` | [`ARCH-38`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/task-steps.md) |
+| Rules of each stage | What the project's Additional Rules asked of each stage but `build`, settled with its proof | `changes/<DEV>/stages.md` | — | Each stage | [`ARCH-38`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/task-steps.md#stages) |
 | Architecture research | What the definition asks of the how, the options of each choice with their sources, and one recommendation per choice | `changes/<DEV>/architecture.md` | — | `architect` | [`architect`](https://github.com/openpedd/openpedd/blob/main/spec/modules/architect/prd.md#research) |
 | Research study | One study with people: its question, method, participants by ID, tasks, metrics and findings with their evidence; recordings and consent stay outside | `changes/<DEV>/research/` | — | `design` | [`ARCH-26`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/research.md) |
 | Detected stack | The technologies in the code, each with the file that proves it | `.pedd/stack.json` | — | The CLI | [`DEC-12`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-12-stack-derived.md) |

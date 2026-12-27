@@ -20,6 +20,10 @@ in one line, then ask.
 - Acknowledge an answer in a few words at most. Do not summarize after every answer.
 - Never ask the same question twice. Never ask what the spec, the code or an earlier answer already settles.
 
+## What this project asks of a definition
+
+**First, what this project asks**: `pedd rules specify`, and the documents it names. They win over what follows. With a `DEV-nnn`, `pedd rules specify DEV-nnn --touches <screen, write, action, data, service, job>` writes them in its `stages.md`; settle each before you end, with `--prove` for those a script proves (ARCH-38). Without `pedd`, read the rows of `specify` in `foundations/architecture/rules.md`. Ask what they need in the client's words; never name the rule.
+
 ## Before the first question
 
 1. **Resume if there is something to resume.** Look for `changes/*/definition.md` with `status: in progress`. If the client is continuing, read it, say in two lines where you left off, and go on from the first missing item.

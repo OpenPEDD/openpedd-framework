@@ -1,5 +1,5 @@
 // `pedd status`: where the definition stands, item by item, what comes next, and each requirement's (TRC F1);
-// and with a development, what that one has left to define (ARCH-37).
+// and with a development, what that one has left to define (ARCH-37), then to build (ARCH-38).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Derivation, ItemPart, ItemRead, Spec } from '@openpedd/reader';
@@ -7,10 +7,13 @@ import { DELIVERIES, DERIVATIONS, isChangeId, readChecklist, readItems, readSpec
 import { readFiles } from '@openpedd/reader/files';
 import { readTests } from '../checks/index.js';
 import { UsageError } from '../lib/errors.js';
+import type { Workspace } from '../lib/workspace.js';
 import { readWorkspace } from '../lib/workspace.js';
 import { heldInCode } from '../sources.js';
+import { stagesOf, tasksOf } from '../tasks.js';
 import type { Command, Io } from './command.js';
 import { green, options, projectRoot, yellow } from './command.js';
+import { taskReport } from './task.js';
 
 /** The first derivation whose sources are there and whose item is not written. */
 export function nextStep(items: ItemRead[]) {
@@ -33,15 +36,33 @@ const RESEARCH = '  Architecture opens: /architect-research turns what is define
 const nextLine = (d: Derivation) => `Next: ${d.name} · ${d.decides.toLowerCase()}`;
 
 /** What a development has left to define, and its next step (ARCH-37). */
-function development(id: string, path: string, { json, write }: { json?: boolean; write?: boolean }, out: Io['out']): number {
+function development(root: string, ws: Workspace, id: string, { json, write }: { json?: boolean; write?: boolean }, out: Io['out']): number {
+  const path = join(root, ws.spec, 'changes', id, 'definition.md');
   if (!existsSync(path)) throw new UsageError(`${id} has no definition.md here: is this its branch?`);
   const raw = readFileSync(path, 'utf8');
   const text = raw.replace(/\r\n/g, '\n');
   const started = write ? startChecklist(text) : text;
   if (started !== text) writeFileSync(path, raw.includes('\r\n') ? started.replace(/\n/g, '\r\n') : started);
   const list = readChecklist(started);
+  const tasks = tasksOf(root, ws, id);
+  const stages = stagesOf(root, ws, id);
+  const openRules = () => {
+    for (const s of stages.filter((x) => x.lacks.length || x.steps.some((y) => !y.settled)))
+      out(
+        yellow(
+          `! ${s.id}: ${[...s.steps.filter((x) => !x.settled), ...s.lacks].map((x) => x.name).join(', ')} · a rule of this project still open: pedd rules ${s.id} ${id}`,
+        ),
+      );
+  };
   if (json) {
-    out(JSON.stringify(list, null, 2));
+    out(JSON.stringify(list || tasks ? { ...list, tasks: tasks?.read ?? null, stages } : null, null, 2));
+    return 0;
+  }
+  // Once it has tasks, what is asked is where the building stands: a settled definition takes one line.
+  if (tasks && (!list || !list.next)) {
+    if (list) out(green(`✓ ${id} · definition: ${list.items.length} of ${list.items.length} items settled`));
+    for (const l of taskReport(id, tasks)) out(l);
+    openRules();
     return 0;
   }
   if (!list) throw new UsageError(`${id} lists no item to define yet: pedd status ${id} --write adds them all`);
@@ -59,6 +80,7 @@ function development(id: string, path: string, { json, write }: { json?: boolean
       out(`  ${i.settled ? green('✓') : yellow('○')} ${i.name.padEnd(24)}${i.state}${says ? ` · ${says}` : ''}`);
     }
   }
+  openRules();
   if (list.others.length) out(`\nAlso open: ${list.others.join(' · ')}`);
   if (list.early.length) out(yellow(`\n! Answered before the rest was: ${list.early.join(', ')}. Look at it again when Architecture opens`));
   // In the order they are to be done: Architecture last, the PRD of a development before it.
@@ -72,6 +94,7 @@ function development(id: string, path: string, { json, write }: { json?: boolean
   out(`Missing (${left.length}): ${left.map((i) => i.name).join(', ')}`);
   out(nextLine(list.next));
   out(`  ${list.next.confirms} confirms it`);
+  if (tasks) out(yellow(`\n! ${id} has ${tasks.read.tasks.length} task(s) already, with its definition still open`));
   if (left[0].part === 'Architecture') out(RESEARCH);
   return 0;
 }
@@ -82,7 +105,7 @@ function status(args: string[], { cwd, out }: Io): number {
   if (more || (id && !isChangeId(id)) || (opts.write && !id)) throw new UsageError('pedd status, or pedd status DEV-nnn [--write]');
   const root = projectRoot(cwd, opts);
   const ws = readWorkspace(root);
-  if (id) return development(id, join(root, ws.spec, 'changes', id, 'definition.md'), opts, out);
+  if (id) return development(root, ws, id, opts, out);
   const model = readSpec(readFiles(root), { root: ws.spec });
   const items = readItems(model, { inCode: heldInCode(root, ws) });
   const next = nextStep(items);
@@ -126,6 +149,7 @@ export const statusCommand: Command = {
       criterion named by a test. It says what is written, never whether it is right.
   pedd status DEV-nnn [--write] [--root <dir>] [--json]
       What that development has left to define: each item of its definition.md with its state, what is missing
-      and the next step. Architecture opens last. --write adds every item to one that lists none.`,
+      and the next step. Architecture opens last. --write adds every item to one that lists none.
+      Once it has tasks and nothing left to define: each task, the steps it lacks, and the next one.`,
   run: status,
 };

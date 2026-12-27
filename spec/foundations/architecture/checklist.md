@@ -2,14 +2,15 @@
 title: The definition checklist
 description: ARCH-37 · What a product or a development has to define, when each item is settled, how the next step is computed, and when Architecture opens
 owner: Kevin
-version: "1.0"
-updated: "2026-12-23"
+version: "1.1"
+updated: "2026-12-27"
 ---
 
 # ARCH-37 · The definition checklist
 
 What is left to define, and what comes next, at any moment ([`DEC-79`](../../decisions/DEC-79-definition-checklist.md)). Its items are
-those of [the map of a definition](definition-map.md#the-items), and nothing else is added to it.
+those of [the map of a definition](definition-map.md#the-items), and nothing else is added to it. Once nothing is left to define, each task has
+[its own steps](task-steps.md).
 
 | | A product | A development |
 |---|---|---|

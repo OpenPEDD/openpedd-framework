@@ -2,8 +2,8 @@
 title: verify
 description: Stage 5 · The product judge of the delegated block; its findings go in the pull request, and a person merges
 owner: Kevin
-version: "1.16"
-updated: "2026-12-22"
+version: "1.17"
+updated: "2026-12-27"
 status: draft
 ---
 
@@ -45,7 +45,7 @@ Per area, never the whole change: the area's `FR`s, `NFR`s and `AC`s · the diff
 4. **Processes**: a process whose planned version this change builds is walked step by step; proved, its planned version takes the place of the current one in `processes.md` ([`DEC-58`](../../decisions/DEC-58-goal-roles-processes.md)).
 5. **Tracking**: the `Tracking Plan` events the metric needs are instrumented.
 6. **Tries to refute what is serious**: every `high` finding goes to the refuter, a `verify-judge` session with the `judge_confirm` model, whose job is to prove it wrong from the code and the spec. Only what survives counts.
-7. **`pedd` decides, not a judge**: it first checks that every task is ticked with its commit on the change branch, and that every edit to `spec/` is listed in the `Spec` section ([`ARCH-11`](../../foundations/architecture/pipeline.md#nothing-left-unrecorded)). With blocking findings ([`ARCH-13`](../../foundations/architecture/review.md#what-blocks)), back to `build` with new tasks (three rounds at most). Without them, writes **its comment** on the pull request (below).
+7. **`pedd` decides, not a judge**: it first checks that every task is closed, with every step settled, and that the project's [rules for `verify`](../../foundations/architecture/task-steps.md#stages) are ([`ARCH-38`](../../foundations/architecture/task-steps.md#closing)), and ticked with its commit on the change branch, and that every edit to `spec/` is listed in the `Spec` section ([`ARCH-11`](../../foundations/architecture/pipeline.md#nothing-left-unrecorded)). With blocking findings ([`ARCH-13`](../../foundations/architecture/review.md#what-blocks)), back to `build` with new tasks (three rounds at most). Without them, writes **its comment** on the pull request (below).
 8. **Marks the pull request ready**: merges the base into the change branch, solves the conflicts there, and runs the pipeline again ([`ARCH-06`](../../foundations/architecture/branches.md)). Fixes `verify` asked for are commits on the change branch, never a PR of their own.
 9. **A person merges**, or sends it back ([`ARCH-13`](../../foundations/architecture/review.md#the-persons-last-step)): they decide each assumption and deviation in the `Spec` section, and the improvements. A change asked for becomes a task back in `build`; an edit rejected is reverted on the branch, with a `Q` if needed. A bug the spec already covered is recorded with the judge that let it through: it is the cycle metric ([cycle](../cycle/prd.md#the-cycle-metric)).
 

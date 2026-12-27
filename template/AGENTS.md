@@ -7,6 +7,12 @@ This project's spec lives in `spec/`, written in [OpenPEDD](https://github.com/o
 format. Read this before writing anything. It does not repeat the rules: it points to where each one
 lives. How the spec is laid out is in [spec/README.md](spec/README.md).
 
+### Before a stage
+
+Run `pedd rules <stage>` (`specify`, `architect`, `design`, `build-tests`, `build`, `verify`, `publish`, `measure`): what this project
+decided that stage must keep, from [Architecture Rules](spec/foundations/architecture/rules.md). It wins over the usual way. For a development,
+`pedd rules <stage> DEV-nnn` writes it down, and it is settled before the next stage.
+
 ### Before writing
 
 1. **Search the whole spec first.** If the thing already exists, reference it by ID; never define it twice ([`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01)).

@@ -2,8 +2,8 @@
 title: Cycle
 description: The stages in order, the one that runs only when needed, the two optional ones, the moments a person decides, and how the process is measured
 owner: Kevin
-version: "2.4"
-updated: "2026-12-20"
+version: "2.5"
+updated: "2026-12-27"
 status: draft
 ---
 
@@ -42,6 +42,11 @@ Outside the table, a person steps in only for a judge failing three rounds
 ([`RULE-15`](../../foundations/rules/cycle.md#rule-15)), or something irreversible or costly
 ([`RULE-14`](../../foundations/rules/cycle.md#rule-14)). If that happens often, the spec or the judge
 is wrong, and it is fixed there.
+
+## What the project asks of each stage [#rules]
+
+A project's own rules say the stage that keeps them. **Each stage reads its own before it starts and settles them before the next
+begins**: `pedd rules <stage>`, and `pedd check` fails on one left behind ([`ARCH-38`](../../foundations/architecture/task-steps.md#stages)).
 
 ## The cycle metric
 

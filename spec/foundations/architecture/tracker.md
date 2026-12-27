@@ -2,8 +2,8 @@
 title: The tracker
 description: ARCH-15 · The one issue of a change, its tasks, who creates them without duplicates, what moves their status, and how the tracker is kept clean
 owner: Kevin
-version: "1.4"
-updated: "2026-12-20"
+version: "1.5"
+updated: "2026-12-27"
 ---
 
 # ARCH-15 · The tracker
@@ -39,10 +39,10 @@ when both of its PRs merged ([`ARCH-08`](release.md#when-production-breaks)).
 
 ## The tasks
 
-**Each task is one item of a checklist in the change's issue, not an issue.** The item is
-one line: the task's ID and name, the spec IDs it covers and what blocks it. Its pack is not copied there: `build` asks
+**The tasks live in [`tasks.md`](task-steps.md#the-file), on the change's branch, each with its steps; the issue carries one line for
+each**, not an issue of its own. The line is the task's ID and name, the spec IDs it covers and what blocks it. Its pack is not copied there: `build` asks
 `get_context_for` for it by the task ([`ENT-13`](../domain/context-pack.md)). `build` writes the
-list at its start, then each session's link next to its item and ticks it when the task's commit is pushed
+list at its start, then each session's link next to its item and ticks it when the task is [closed](task-steps.md#closing) and its commit pushed
 to the change branch, naming the commit (`- [x] 1.1 triggers · a1b2c3d`). One issue per task would put ten or fifteen issues that live for a day into
 every change, in trackers with a cap on active issues (Linear's is 250).
 

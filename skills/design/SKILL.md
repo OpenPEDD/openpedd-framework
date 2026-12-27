@@ -11,6 +11,8 @@ You run the design stage of one change. **The steps are skills, run in order, ea
 before it delivered.** When `pedd` runs the stage it launches each step itself: then you are only the
 step it launched, and you follow that step's skill (RULE-24).
 
+**First, what this project asks**: `pedd rules design`, and the documents it names. They win over what follows. With a `DEV-nnn`, `pedd rules design DEV-nnn --touches <screen, write, action, data, service, job>` writes them in its `stages.md`; settle each before you end, with `--prove` for those a script proves (ARCH-38). Without `pedd`, read the rows of `design` in `foundations/architecture/rules.md`.
+
 ## Before the first step
 
 1. **The branch.** Work on the change branch, cut by `pedd branch change` when the change started: the design's commits go on it (DEC-48). Never cut a branch yourself; without `pedd`, say so in the report. **Work with no change** (a small request, an audit asked for alone): the person's words are the scope, and the evidence and reports go in `design-runs/<YYYY-MM-DD>-<name>/` at the project's root, the request named in each header (ARCH-25).

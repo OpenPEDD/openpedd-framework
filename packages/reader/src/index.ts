@@ -57,6 +57,8 @@ export { readSchema, SCHEMA_FORMATS, schemaFiles, schemaFolders } from './model/
 // The types of what the reader takes and gives, for a consumer that compiles against it (the Cloud).
 export type { Files, HistoryLine, Module, Prd, ReadProblem, Requirement, SectionTable, Spec, SpecDocument, UnmappedModule } from './model/spec.js';
 export { comparePaths, leastAdvanced, REQUIREMENT_STATUSES, readHistory, readSpec } from './model/spec.js';
+export type { Task, TaskList, TaskRule, TaskRules, TaskStep } from './model/tasks.js';
+export { addSteps, CYCLE_STAGES, closeTask, readStageSteps, readTaskRules, readTasks, TASK_KINDS, TASK_RULES, writeStep } from './model/tasks.js';
 export type { SizedChange, SystemUseCase, UseCaseFinding, UseCaseSize, UseCases } from './model/use-cases.js';
 export { readUseCases, sizeChange, sizeOf, USE_CASE_POINTS } from './model/use-cases.js';
 export type { BranchSource, Loose, Matrix, View, ViewEdge, ViewEmpty, ViewNode, ViewSources } from './views/common.js';
@@ -73,4 +75,4 @@ export type { OpenAt, RenderViewsOptions } from './views/render.js';
 export type { Scope, ScopeInput } from './views/scope.js';
 export type { Approval, ApprovedIn, Owner, Piece as StagePiece, PieceState, Stage, StageRead, StageState, Stages } from './views/stages.js';
 export { PIECE_STATES, readStages, STAGE_STATES, STAGES } from './views/stages.js';
-export const VERSION = '0.32.0';
+export const VERSION = '0.33.0';

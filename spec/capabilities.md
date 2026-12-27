@@ -2,14 +2,14 @@
 title: What OpenPEDD can do
 description: Every capability, procedure and tool of the framework in one place, for whoever wants to use it
 owner: Kevin
-version: "2.15"
-updated: "2026-12-23"
+version: "2.16"
+updated: "2026-12-27"
 ---
 
 # What OpenPEDD can do
 
 **Pre-release:** all of this is specified. What runs today is `pedd check`, `pedd view`, `pedd init`,
-`pedd install`, `pedd draft`, `pedd affected`, `pedd compare`, `pedd status`, `pedd branch`, `pedd lock`, `pedd step`, `pedd time`, `pedd size` and `pedd pieces`. Each row points to where it is defined;
+`pedd install`, `pedd draft`, `pedd affected`, `pedd compare`, `pedd status`, `pedd rules`, `pedd task`, `pedd branch`, `pedd lock`, `pedd step`, `pedd time`, `pedd size` and `pedd pieces`. Each row points to where it is defined;
 this page defines nothing. **The core keeps what someone reads to decide or a check uses to verify**
 ([`DEC-46`](decisions/DEC-46-lean-definition.md) · [`DEC-47`](decisions/DEC-47-lean-views.md) ·
 [`DEC-48`](decisions/DEC-48-lean-cycle.md) · [`DEC-49`](decisions/DEC-49-lean-records.md) ·
@@ -23,6 +23,8 @@ this page defines nothing. **The core keeps what someone reads to decide or a ch
 | Know every item of a definition and where it lives | The 19 items and 2 records in four parts, from the goal to the integrations, what each needs first and when it is done | [Map of a definition](foundations/architecture/definition-map.md) |
 | Know whether the definition says what the code does | `pedd compare`: tables, actions, routes and names of keys; and what is left for an agent or a person | [The definition against the code](foundations/architecture/comparison.md) |
 | Know what is left to define, and what comes next | `pedd status` for the product, `pedd status DEV-nnn` for a development: each item settled or open, and the next step. Architecture opens last | [The definition checklist](foundations/architecture/checklist.md) |
+| Know what each task still lacks, and have your own rules in every one | `pedd task DEV-nnn steps`: what a task must leave by what it touches, plus the project's Additional Rules; `prove` runs what a command can prove; it closes only with nothing open | [The steps of a task](foundations/architecture/task-steps.md) |
+| Have each stage keep what your project decided | `pedd rules <stage>`: the Additional Rules of that stage, read before it starts, settled in `stages.md`, and proved by the project's own scripts | [Additional Rules](foundations/architecture/task-steps.md#stages) |
 | Choose an architecture with its reasons | `/architect-research`: the needs, from what was defined; two to four options for each choice, with sources; one recommendation, which the team confirms | [architect](modules/architect/prd.md#research) |
 | Know what a change reaches | `pedd affected`: from what the branch changed, each element that uses it and nobody looked at; `--branches`, where it crosses another | [The development cycle](foundations/architecture/development.md) |
 | Know when a process or a flow needs a diagram | An activity for a process with hand-offs, decisions, loops or money; a sequence for a flow with outside services or anything asynchronous. `architect` proposes it and `pedd check` warns on a flow that needs one and has none | [When a diagram is drawn](foundations/architecture/definition-map.md#when-a-diagram-is-drawn) |
@@ -110,7 +112,9 @@ One branch and one pull request per change ([Branches](foundations/architecture/
 | `pedd draft tables` · `pedd draft entities` | The table of each entity that has none, and the entity of each table that is none, for a person to review ([the drafts](modules/views/data-model.md#the-drafts)) |
 | `pedd affected` | What this branch changed in the definition, the kind of development it is, and what is left to review ([the cycle](foundations/architecture/development.md)) |
 | `pedd compare` | Where the definition and the code differ, item by item, and what an agent or a person must look at ([ARCH-36](foundations/architecture/comparison.md)) |
-| `pedd status` · `pedd status DEV-nnn` | Where the definition of the product, or of a development, stands, item by item, and the next step; requirements by status, criteria without a test |
+| `pedd status` · `pedd status DEV-nnn` | Where the definition of the product, or of a development, stands, item by item, and the next step; once it is defined, its tasks and the steps they lack; requirements by status, criteria without a test |
+| `pedd rules [<stage>] [DEV-nnn]` | What this project asks of each stage; with a development, writes it in its `stages.md`, and `--prove` runs its scripts ([ARCH-38](foundations/architecture/task-steps.md#stages)) |
+| `pedd task DEV-nnn steps` · `prove` · `close` | The steps of each task, by what it touches and by the project's own rules; runs those a command proves; closes a task with none open ([ARCH-38](foundations/architecture/task-steps.md)) |
 | `pedd branch` | Creates a change's branch from the right base |
 | `pedd step start <stage>` · `deliver` · `pass` · `reject` | A step's clock, stamped by the tool ([steps](foundations/domain/trace-event.md#steps)) |
 | `pedd pieces` · `pedd pieces drill` | Each piece's uses, rounds and drills, and what they read as; records a drill ([reviewing the framework](foundations/architecture/framework-review.md)) |

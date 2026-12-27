@@ -3,7 +3,7 @@ name: build
 description: Build one task of an OpenPEDD change - read only its context pack, make its red tests pass in small steps, anchor the code to the IDs it implements, run the pipeline's checks, record what could not be built as written, and commit the task once with its Spec section. With screens, wire the design's mockup to the real data through its seam and measure it again against what the design merged. Use when a task of a change is ready to build ("build task 1.2", "/build", "implementá la tarea", "conectá el backend de esta pantalla"). One task per session; never the next one in the same context.
 ---
 
-<!-- Source: OpenPEDD spec build PRD v1.19, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.0, DEC-81 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
 
 # Build: one task, one pack, until its tests pass
 
@@ -28,6 +28,7 @@ steps were (build PRD, *Keep in mind*):
 | The change's branch | With no change, `feat/<name>` from the base (`origin/main` when `workspace.yaml` names none) |
 | `get_context_for <task>` | The task's PRD (its `FR`s and criteria), its red tests, and the files it names; with no PRD, the person's request quoted at the head of the report |
 | `pedd check` (locked tests) | `git diff <the commit that wrote tests.lock> -- <each file it lists>`: empty |
+| `pedd task` | Follow and settle by hand the steps `tasks.md` lists; with none, those of ARCH-38 for what the task touches |
 | The tick in the change's issue | The report names the commit of each task |
 
 ## Build
@@ -38,6 +39,19 @@ steps were (build PRD, *Keep in mind*):
 4. **The clock is an input**: code that depends on the time takes it as a parameter.
 5. **A flag goes at the entry points**: route, menu, assistant tool; hiding a screen is not enough.
 6. **Stop only for the irreversible or the costly** (RULE-14): deleting data, charging money, sending something outside. Everything else goes on.
+
+## The steps of the task
+
+`pedd status DEV-nnn` lists what this task must leave (ARCH-38): OpenPEDD's steps for what it touches, and this project's own rules for `build`; `pedd rules build` names the document that explains each. They
+are the way to its end, not a form to fill afterwards: read them all before the first line, and go in order.
+
+1. **Do the next open step**, as it says it is proved.
+2. **Settle it in `tasks.md`**: `done`, with its proof (the test, the file, what the check said); or `not applicable`, with why. A step you could not check stays `missing`, and the report says so (RULE-22).
+3. **What a command proves, the tool writes**: `pedd task DEV-nnn prove <task>`. Never write that one by hand.
+4. The task turns out to touch something else: add it to `Touches` and run `pedd task DEV-nnn steps`.
+5. **`pedd task DEV-nnn close <task>`** before the commit. It refuses while a step is open: finish it, or stop and say what is missing.
+
+Something every task should keep, and no rule says: propose it for `Additional Rules` in the report, with its stage; a person decides it.
 
 ## With screens
 
@@ -69,7 +83,7 @@ once installed; run every command from the project's root):
    ```
 
    `pedd check` must pass. Push. The change's pull request is already open; you open none.
-4. **Tick the task** in the change issue's checklist, naming the commit.
+4. **Tick the task** in the change's issue, naming the commit: it is closed, and pushed.
 
 ## Report
 
@@ -82,4 +96,5 @@ What was built, the edits to the spec with what each backs and changes if reject
 - Edit a locked test, a contract, or an applied migration.
 - Code around the spec: a `deviation` is an edit to the spec, listed, and a person decides it at the merge.
 - Add a screen, a field or a piece the spec does not ask for.
-- Report a check as passed that did not run.
+- Report a check as passed that did not run, or settle a step without its proof.
+- Close a task by hand, or take a step out of its list.
