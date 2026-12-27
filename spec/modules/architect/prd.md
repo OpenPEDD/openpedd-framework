@@ -61,7 +61,7 @@ The `NFR`s, `FR`s and flows in scope · `Architecture Rules` · `Security Policy
 8. **Designs how it fails**: every operation with more than one write says how it survives a crash between them (one transaction, an idempotent retry, or a compensation); every contract between modules gets a check that fails before production; each measurable `NFR` becomes a fitness function.
 9. **Updates the data model**: migrations and the schema `views.data-model` names, each table commented with its `ENT` when its name does not say it ([`DEC-71`](../../decisions/DEC-71-schema-read-from-the-orm.md)), who writes each column, the policies per role, retention and deletion.
 10. **Asks the team every open decision at once**, in one sheet, each with its options and a recommendation ([`RULE-26`](../../foundations/rules/cycle.md#rule-26)), and **records each** where it belongs: a row in the area's decisions table, or an `ADR` when it has real alternatives and lasting consequences.
-11. **Writes the project's [Additional Rules](../../foundations/architecture/task-steps.md#additional-rules)**: a choice that changes how every screen, change, action or table is made (what loads later, what is kept in cache, what is recorded) becomes a row, with how it is proved. From then on every task carries it.
+11. **Writes the project's [Additional Rules](../../foundations/architecture/task-steps.md#additional-rules)**: a choice that changes how every screen, change, action or table is made (what loads later, what is kept in cache, what is recorded) becomes a row, with the stage that keeps it and how it is proved. From then on that stage reads it every time.
 12. **A `FR` or `NFR` that cannot be met as written** is edited on the branch as a `deviation`, listed in the `Spec` section; the client decides it, since it changes the what.
 
 ## Research and recommendation [#research]
@@ -88,7 +88,7 @@ technology**: one that answers no need is left out.
 | Decisions: rows in the area's table, and `ADR`s | `decisions/`, citing the `NFR`s they answer |
 | Sequences | Under each flow's `#### Sequence`, or the integration's `ADR` |
 | The data model and the updated `ARCH` documents | The schema in the code; `foundations/architecture/` |
-| The project's Additional Rules | `foundations/architecture/rules.md` |
+| The project's Additional Rules | `foundations/architecture/rules.md`, and `rules/` for one that needs explaining |
 | Fitness functions and contract checks | For `build` to load into the pipeline |
 | `deviation` edits to the PRD | Listed in the pull request's `Spec` section |
 

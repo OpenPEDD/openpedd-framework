@@ -42,7 +42,7 @@ steps were (build PRD, *Keep in mind*):
 
 ## The steps of the task
 
-`pedd status DEV-nnn` lists what this task must leave (ARCH-38): OpenPEDD's steps for what it touches, and this project's own rules. They
+`pedd status DEV-nnn` lists what this task must leave (ARCH-38): OpenPEDD's steps for what it touches, and this project's own rules for `build`; `pedd rules build` names the document that explains each. They
 are the way to its end, not a form to fill afterwards: read them all before the first line, and go in order.
 
 1. **Do the next open step**, as it says it is proved.
@@ -51,7 +51,7 @@ are the way to its end, not a form to fill afterwards: read them all before the 
 4. The task turns out to touch something else: add it to `Touches` and run `pedd task DEV-nnn steps`.
 5. **`pedd task DEV-nnn close <task>`** before the commit. It refuses while a step is open: finish it, or stop and say what is missing.
 
-Something every task should keep, and no rule says: propose it for `Additional Rules` in the report; a person decides it.
+Something every task should keep, and no rule says: propose it for `Additional Rules` in the report, with its stage; a person decides it.
 
 ## With screens
 

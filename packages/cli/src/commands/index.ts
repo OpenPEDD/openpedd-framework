@@ -9,6 +9,7 @@ import { initCommand } from './init.js';
 import { installCommand } from './install.js';
 import { lockCommand } from './lock.js';
 import { piecesCommand } from './pieces.js';
+import { rulesCommand } from './rules.js';
 import { sizeCommand } from './size.js';
 import { statusCommand } from './status.js';
 import { stepCommand } from './step.js';
@@ -24,6 +25,7 @@ export const COMMANDS: Command[] = [
   affectedCommand,
   compareCommand,
   statusCommand,
+  rulesCommand,
   taskCommand,
   initCommand,
   branchCommand,

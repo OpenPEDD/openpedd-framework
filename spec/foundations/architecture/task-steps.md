@@ -1,6 +1,6 @@
 ---
 title: The steps of a task
-description: ARCH-38 · What each task must leave, by what it touches; a project's Additional Rules; how a step is proved and when a task closes
+description: ARCH-38 · What each task must leave, by what it touches; a project's Additional Rules, stage by stage; how a step is proved and when a task closes
 owner: Kevin
 version: "1.0"
 updated: "2026-12-27"
@@ -57,23 +57,61 @@ A step only this task needs is one more row. Whatever it touches, it also gets t
 
 ## Additional Rules [#additional-rules]
 
-**What this project decided about how it is built, and every task must keep.** They live in `foundations/architecture/rules.md`, the
-`Architecture Rules` ([`ENT-02`](../domain/foundation.md)), never in the framework's files.
+**What this project decided about how it is made, and the stage of the cycle that has to keep it.** They live in
+`foundations/architecture/rules.md`, the `Architecture Rules` ([`ENT-02`](../domain/foundation.md)), never in the framework's files.
 
-| Rule | Applies to | The task leaves | Proved by | Decided in |
-|---|---|---|---|---|
-| Lazy loading | screen | What is below the first view loads when it comes near | `pnpm perf` | `ADR-nn` |
-| Voided, never deleted | money | A deleted movement stays in sight, voided, with who and why | A test | `RULE-nn` |
+```markdown
+| Rule | Stage | Applies to | Leaves | Proved by | Decided in |
+|---|---|---|---|---|---|
+| [Lazy loading](rules/lazy-loading.md) | design, build | screen | What is below the first view loads when it comes near, with its skeleton | `pnpm rule:lazy-loading` | ADR-nn |
+| Voided, never deleted | specify, build | money | A deleted movement stays in sight, voided, with who and why | A test | RULE-nn |
+```
+
+**`Stage`** is one or more of `specify`, `architect`, `design`, `build-tests`, `build`, `verify`, `publish` and `measure`.
 
 | Case | Is written |
 |---|---|
-| One of ours, stricter or with its command | A row with its name: the cells it fills take the place of ours |
+| One of ours, stricter or with its command | A row with its name: the cells it fills take the place of ours; its `Stage` adds one, and it stays in `build` |
 | One of ours that this project does without | A row in `## Steps switched off`: the step, and why |
 | Something true of one task only | A row in that task, not here |
 
-**A rule enters when it changes what a task leaves, and someone can say whether it was met.** *Clean code* is not one. Optimistic
+**A rule enters when it changes what a stage leaves, and someone can say whether it was met.** *Clean code* is not one. Optimistic
 updates and skeletons are ours already. Usually asked of a project: what loads later, how much a list brings at once, what is kept in
 cache and until when, what is recorded of each change, which errors are reported, what sits behind a flag.
+
+### Where each part lives [#folders]
+
+```
+spec/foundations/architecture/
+  rules.md                    every rule, one row each
+  rules/lazy-loading.md       how it is done here, with an example: only for a rule its row does not explain
+scripts/rules/
+  lazy-loading.ts             what proves it: only for a rule a script can prove
+package.json                  "rule:lazy-loading": "node scripts/rules/lazy-loading.ts"
+spec/changes/DEV-nnn/
+  stages.md                   those of each stage but `build`, settled for this development
+  tasks.md                    those of `build`, in each task
+```
+
+An agent reads the rows of its stage, and opens only the documents they link. What a linter can check is a lint rule
+([`ARCH-13`](review.md)), and `Proved by` names it.
+
+### In each stage [#stages]
+
+| When | Runs | Does |
+|---|---|---|
+| Every stage, before anything else | `pedd rules <stage>` | Says what the project asks of it. **It wins over the stage's own way of doing it** |
+| A stage of a development, but `build` | `pedd rules design DEV-nnn --touches screen,write` | Writes in `stages.md`, under `## design`, those that apply to what it touches, each open |
+| Before it ends | `pedd rules design DEV-nnn --prove` | Runs their scripts. The rest are settled by hand, [as any step](#settled) |
+| `build` | `pedd task DEV-nnn steps` | Adds its own to each task |
+
+### The script of a rule [#script]
+
+| It | Is |
+|---|---|
+| Is called | By its name in `package.json`: `pnpm rule:lazy-loading`, alone in `Proved by` |
+| Knows what it runs for | `PEDD_CHANGE` (the development's ID), `PEDD_STAGE` (`design`), `PEDD_TASK` (`1.1`; empty outside `build`). Run by hand it has none, and looks at everything |
+| Answers | It ends with 0 when the rule is met. If not, with another number, and prints where and how to fix it |
 
 ## When a step is settled [#settled]
 
@@ -83,14 +121,14 @@ cache and until when, what is recorded of each change, which errors are reported
 | `not applicable` | Why |
 | `missing`, or any other | — |
 
-**When `Proved by` is only a script of the project's `package.json`, as `pnpm perf`, the tool runs it**: `pedd task DEV-nnn prove 1.1` writes
+**When `Proved by` is only a script of the project's `package.json`, the tool runs it**: `pedd task DEV-nnn prove 1.1`, or `pedd rules design DEV-nnn --prove`, writes
 `done`, with the script and the commit, or leaves it `missing` and shows why. It runs only when asked, and nothing else a document says:
 a spec is text, not code.
 
 ## The next step [#next-step]
 
 `pedd status DEV-nnn`, once the definition is settled: each task with how many steps it has settled, then the first open task that waits
-for none, step by step, with what the next asks and how it is proved. **The agent says it in the person's words.**
+for none, step by step, with what the next asks and how it is proved. A rule still open in any stage is said too. **The agent says it in the person's words.**
 
 ## Closing a task [#closing]
 
@@ -102,4 +140,6 @@ for none, step by step, with what the next asks and how it is proved. **The agen
 |---|---|
 | A closed task with a step open, or without one its rules ask for | A rule written later opens it again. What the base already had is not asked |
 | A task of this branch that does not say what it touches, or names what no rule applies to | It would get no steps |
+| A stage left behind, as `design` once there are tasks, with a rule of the project open, or never written, for what the tasks touch | It was not kept in mind when it had to be |
+| An additional rule proved by a script that `package.json` does not have | It would never run |
 | An additional rule with a cell missing, or a step switched off with no reason | Nobody could say whether it was met |

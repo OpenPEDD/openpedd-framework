@@ -22,6 +22,7 @@ before it, and brings one or several once it is taken ([`DEC-77`](../../decision
 | `origin` | Where it came from, in `definition.md`: a request, an issue, a review ([`ARCH-35`](../architecture/development.md#origin)) |
 | `definition.md` | What was asked for, copied from the request, before `specify` writes it ([`ARCH-18`](../architecture/definition.md#the-conversation)) |
 | `tasks.md` | Its tasks, each with what it touches and its steps ([`ARCH-38`](../architecture/task-steps.md)) |
+| `stages.md` | What the project's own rules asked of each stage, settled; only when there is one ([`ARCH-38`](../architecture/task-steps.md#stages)) |
 | `scope` | The IDs it touches |
 | `pull_request` | Its one pull request to the base. Its `Spec` section lists every edit to `spec/`, each with its reason ([`RULE-10`](../rules/cycle.md#rule-10)); its description and `verify`'s comment are what the person reads before merging |
 | `evidence/` | The screenshot of each `AC`, from `verify` |

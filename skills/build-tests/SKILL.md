@@ -10,6 +10,8 @@ description: The first step of an OpenPEDD change's build, in its own session - 
 You write what the code will be judged by, and nothing else. **Another session writes the code**, and
 it cannot change what you lock: the agent that writes the code does not grade its own exam.
 
+**First, what this project asks**: `pedd rules build-tests`, and the documents it names. They win over what follows. With a `DEV-nnn`, `pedd rules build-tests DEV-nnn --touches <screen, write, action, data, service, job>` writes them in its `stages.md`; settle each before you end, with `--prove` for those a script proves (ARCH-38). Without `pedd`, read the rows of `build-tests` in `foundations/architecture/rules.md`.
+
 ## Read
 
 The approved spec in scope on the change's branch: its `FR`s, `NFR`s and criteria, the permission

@@ -19,11 +19,14 @@ esos checklist que siempre hay que hacer entonces sabemos cual es el paso siguie
 *"optimistic update, skeletons, lazy loading y demas cosas"*: a part of *"reglas adicionales que el framework al crear este checklist las
 suma. pero no son propias del framework sino q son propias de la definicion de ese proyecto"*.
 
+And of those rules: *"no solo que se aplique a, sino en que parte del proceso es que se aplica, de manera que cuando el framework lo haga
+siempre los tome en consideracion"*, with their folders and how their script is called.
+
 ## Items
 
 | Item | State | Answer |
 |---|---|---|
-| Processes | answered | The cycle keeps its stages; `build` goes step by step |
+| Processes | answered | The cycle keeps its stages; each starts with what the project asks of it, and `build` goes step by step |
 | Glossary | answered | *Additional Rules*, *step of a task* |
 | Rules | not applicable | The steps cite the rules that exist; none is new |
 | PRD | answered | [`build`](../../modules/build/prd.md), [`architect`](../../modules/architect/prd.md), [`verify`](../../modules/verify/prd.md), [`trace`](../../modules/trace/prd.md) |

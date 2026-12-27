@@ -10,6 +10,8 @@ description: Research and recommend the architecture of a product or a developme
 You find out how to build what is already defined, and recommend it with its reasons. **The needs come
 from the definition, never from a technology you like.** The team chooses; you make choosing quick.
 
+**First, what this project asks**: `pedd rules architect`, and the documents it names. They win over what follows. With a `DEV-nnn`, `pedd rules architect DEV-nnn --touches <screen, write, action, data, service, job>` writes them in its `stages.md`; settle each before you end, with `--prove` for those a script proves (ARCH-38). Without `pedd`, read the rows of `architect` in `foundations/architecture/rules.md`.
+
 ## 0. Is it time
 
 Run `pedd status DEV-nnn` (`pedd status` for a product with no development).
@@ -76,7 +78,7 @@ wrong, and room to answer freely. Speak plainly: what it does for the product be
 An answer nobody gave is not a yes. For each confirmed choice:
 
 1. Write its `ADR` in `decisions/`, with the needs it answers and the discarded options.
-2. **When it changes how every screen, change, action or table is made, write its rule** in `Additional Rules` of `foundations/architecture/rules.md`: the rule, what it applies to, what a task leaves, how it is proved (a script of `package.json` alone, `pnpm perf`, when there is one) and the `ADR`. Every task then carries it (ARCH-38). OpenPEDD already asks for skeletons, optimistic updates, stories, permissions and accessibility: do not repeat them. Go through what is usually left unsaid, and propose only what a need asks for: what loads later, how much a list brings at once, what is kept in cache and until when, what is recorded of each change, which errors are reported, what sits behind a flag.
+2. **When it changes how every screen, change, action or table is made, write its rule** in `Additional Rules` of `foundations/architecture/rules.md`: the rule, **the stage that has to keep it**, what it applies to, what it leaves, how it is proved and the `ADR`. That stage then reads it every time (ARCH-38). The stage is the first one where getting it wrong costs: what loads later is `design, build`; what is recorded of a change, `specify, build`. When a script can prove it, write it in `scripts/rules/<rule>.ts`, name it `rule:<rule>` in `package.json`, and put `pnpm rule:<rule>` alone in *Proved by*. When a row does not explain it, link its name to `rules/<rule>.md`, with an example from this project. OpenPEDD already asks for skeletons, optimistic updates, stories, permissions and accessibility: do not repeat them. Go through what is usually left unsaid, and propose only what a need asks for: what loads later, how much a list brings at once, what is kept in cache and until when, what is recorded of each change, which errors are reported, what sits behind a flag.
 3. Settle its item in the checklist: `answered`, with the choice and its `ADR`.
 4. Run `pedd status DEV-nnn`, and say what is settled, what is missing and what comes next.
 

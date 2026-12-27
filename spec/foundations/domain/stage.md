@@ -2,8 +2,8 @@
 title: Stage
 description: ENT-10 · One step of the cycle
 owner: Kevin
-version: "1.2"
-updated: "2026-12-03"
+version: "1.3"
+updated: "2026-12-27"
 ---
 
 # ENT-10 · Stage
@@ -32,6 +32,9 @@ There are four, and two optional ([`DEC-48`](../../decisions/DEC-48-lean-cycle.m
 
 Every stage's PRD has the same sections: what it is, inputs, context pack, procedure, outputs, judge,
 what to keep in mind, skills, agents and tools, per track, and sources.
+
+**Every stage starts with what this project asks of it**: `pedd rules <stage>` reads its
+[Additional Rules](../architecture/task-steps.md#stages), and they are settled before the next stage begins.
 
 **Every input of a stage is read by at least one of its skills, and every output is left by at
 least one.** So each skill can be checked on its own, and a stage input that no skill reads is a gap

@@ -10,14 +10,19 @@
 //   |---|---|---|
 //   | Tests | done | FR-BIL-03.AC1 green |
 //   | Story per state | missing | |
+//
+// A rule of the project says the stage it belongs to. Those of `build` go to each task; those of any other stage, to its
+// section of `stages.md`, `## design`, written and settled the same way.
 import type { Doc, DocTable, Text } from '../markdown.js';
 import { clean, colOf, readDoc, sectionTables } from '../markdown.js';
 
 /** What a task has to leave, when it touches one of `appliesTo`. */
 export interface TaskRule {
   name: string;
+  /** The stages of the cycle that have to keep it. */
+  stages: string[];
   appliesTo: string[];
-  /** What the task leaves. */
+  /** What the task, or the stage, leaves. */
   asks: string;
   /** How it is proved, in words. */
   provedBy: string;
@@ -27,6 +32,8 @@ export interface TaskRule {
   origin: 'OpenPEDD' | 'project';
   /** Where it was decided: an ID, or a document. */
   from: string;
+  /** The document that explains it, as the rule links it: null when its row says it all. */
+  guide: string | null;
   line?: number;
 }
 export interface TaskRules {
@@ -66,6 +73,9 @@ export interface TaskList {
   next: { task: Task; step: TaskStep | null } | null;
 }
 
+/** The stages of the cycle, in their order: when a rule is kept. */
+export const CYCLE_STAGES = ['specify', 'architect', 'design', 'build-tests', 'build', 'verify', 'publish', 'measure'];
+
 /** What a task may touch, and what each means. `every` is said of a rule, never of a task. */
 export const TASK_KINDS: Record<string, string> = {
   screen: 'Something a person sees',
@@ -79,12 +89,14 @@ export const TASK_KINDS: Record<string, string> = {
 
 const rule = (name: string, appliesTo: string, asks: string, provedBy: string, from: string): TaskRule => ({
   name,
+  stages: ['build'],
   appliesTo: [appliesTo],
   asks,
   provedBy,
   command: null,
   origin: 'OpenPEDD',
   from,
+  guide: null,
 });
 
 /** The framework's steps, in the order they are done (ARCH-38). */
@@ -150,6 +162,8 @@ export const TASK_RULES: TaskRule[] = [
   ),
 ];
 
+/** A backslash of a step's cell, as it was before `inCell`; the reader of tables gives the pipes back. */
+const unescaped = (s: string) => s.replace(/\\\\/g, '\\');
 const key = (s: string) => clean(s).toLowerCase();
 const blank = (s: string) => clean(s).replace(/^[—–-]$/, '');
 const list = (s: string) =>
@@ -173,8 +187,9 @@ export function readTaskRules(text: Text): TaskRules {
   for (const t of under(doc, /^additional rules$/i)) {
     const at = {
       name: colOf(t.header, /^rule$/i),
+      stage: colOf(t.header, /^stage$/i),
       applies: colOf(t.header, /^applies to$/i),
-      asks: colOf(t.header, /^the task leaves$/i),
+      asks: colOf(t.header, /^leaves$/i),
       proof: colOf(t.header, /^proved by$/i),
       from: colOf(t.header, /^decided in$/i),
     };
@@ -190,30 +205,38 @@ export function readTaskRules(text: Text): TaskRules {
       seen.add(key(name));
       const known = rules.find((x) => key(x.name) === key(name));
       const provedBy = blank(cell(at.proof));
+      const stages = list(cell(at.stage)).map((k) => k.toLowerCase());
+      const guide = cell(at.name).match(/\]\(([^)\s]+)\)/)?.[1] ?? null;
+      const odd = stages.filter((s) => !CYCLE_STAGES.includes(s));
+      if (odd.length) problems.push({ line: r.line, message: `"${name}": ${odd.join(', ')} is no stage: ${CYCLE_STAGES.join(', ')}` });
       const wrote = {
         ...(blank(cell(at.applies)) ? { appliesTo: list(cell(at.applies)).map((k) => k.toLowerCase()) } : {}),
         ...(blank(cell(at.asks)) ? { asks: clean(cell(at.asks)) } : {}),
         ...(provedBy ? { provedBy, command: onlyCode(cell(at.proof)) } : {}),
       };
       if (known) {
-        Object.assign(known, wrote, { line: r.line });
+        // Ours always stay in the task: a project may ask them of another stage too.
+        Object.assign(known, wrote, { stages: [...new Set([...known.stages, ...stages])], guide, line: r.line });
         continue;
       }
       const lacks = [
+        ['Stage', stages.length],
         ['Applies to', wrote.appliesTo],
-        ['The task leaves', wrote.asks],
+        ['Leaves', wrote.asks],
         ['Proved by', provedBy],
       ].flatMap(([column, v]) => (v ? [] : [String(column)]));
       if (lacks.length) problems.push({ line: r.line, message: `"${name}" does not say \`${lacks.join('`, `')}\`` });
       // Before the two that end a task.
       rules.splice(rules.length - 2, 0, {
         name,
+        stages,
         appliesTo: wrote.appliesTo ?? [],
         asks: wrote.asks ?? '',
         provedBy,
         command: wrote.command ?? null,
         origin: 'project',
         from: blank(cell(at.from)),
+        guide,
         line: r.line,
       });
     }
@@ -236,15 +259,21 @@ export function readTaskRules(text: Text): TaskRules {
 
 const TITLE = /^`?([A-Za-z]?\d+(?:\.\d+)*[a-z]?)`?\s*·\s*(.+)$/;
 const SETTLED = ['done', 'not applicable'];
+/** What a heading opens: a task, `1.1 · Name`, or a stage, by its name. */
+const opens = (text: string): { id: string; name: string; stage: string } | null => {
+  const task = text.match(TITLE);
+  if (task) return { id: task[1], name: clean(task[2]), stage: 'build' };
+  const stage = key(text);
+  return CYCLE_STAGES.includes(stage) && stage !== 'build' ? { id: stage, name: stage, stage } : null;
+};
 
-/** The tasks of a development, from the text of its `tasks.md`; null when it lists none. */
-export function readTasks(text: Text, { rules }: TaskRules = readTaskRules('')): TaskList | null {
+/** Every task and every stage a text opens, with its steps. */
+function readAll(text: Text, { rules }: TaskRules): Task[] {
   const doc = readDoc('', (text || '').replace(/\r\n/g, '\n'));
   const kinds = new Set([...Object.keys(TASK_KINDS), ...rules.flatMap((r) => r.appliesTo)].filter((k) => k !== 'every'));
-  const heads = doc.headings.filter((h) => h.level === 2 && TITLE.test(h.text));
-  if (!heads.length) return null;
-  const tasks = heads.map((h): Task => {
-    const [, id, name] = h.text.match(TITLE)!;
+  const heads = doc.headings.filter((h) => h.level === 2 && opens(h.text));
+  return heads.map((h): Task => {
+    const { id, name, stage } = opens(h.text)!;
     const end = doc.headings.find((x) => x.line > h.line && x.level <= 2)?.line ?? doc.lines.length + 1;
     const field = (re: RegExp) => {
       const l = doc.lines.slice(h.line, end - 1).find((x) => re.test(x));
@@ -255,10 +284,10 @@ export function readTasks(text: Text, { rules }: TaskRules = readTaskRules('')):
       const at = [colOf(t.header, /^step$/i), colOf(t.header, /^state$/i), colOf(t.header, /^proof$/i)];
       if (at[0] < 0 || at[1] < 0) return [];
       return t.rows.flatMap((r): TaskStep[] => {
-        const step = clean(r.cells[at[0]]);
+        const step = unescaped(clean(r.cells[at[0]]));
         if (!step) return [];
         const state = key(r.cells[at[1]] ?? '') || 'missing';
-        const proof = blank(r.cells[at[2]] ?? '');
+        const proof = unescaped(blank(r.cells[at[2]] ?? ''));
         return [
           {
             name: step,
@@ -274,23 +303,33 @@ export function readTasks(text: Text, { rules }: TaskRules = readTaskRules('')):
     const has = new Set(steps.map((s) => key(s.name)));
     return {
       id,
-      name: clean(name),
+      name,
       covers: list(field(/^Covers:/i)),
       touches,
       blockedBy: list(field(/^Blocked by:/i)).filter((x) => !/^(none|[—–-])$/i.test(x)),
       closed: key(field(/^Status:/i)) === 'closed',
       steps,
-      lacks: rules.filter((r) => r.appliesTo.some((k) => k === 'every' || touches.includes(k)) && !has.has(key(r.name))),
+      lacks: rules.filter((r) => r.stages.includes(stage) && r.appliesTo.some((k) => k === 'every' || touches.includes(k)) && !has.has(key(r.name))),
       unknown: touches.filter((k) => !kinds.has(k)),
       line: h.line,
     };
   });
+}
+
+/** What each stage of a development must leave, from the text of its `stages.md`: a stage is read as a task, its `id` its name. */
+export const readStageSteps = (text: Text, rules: TaskRules = readTaskRules('')): Task[] =>
+  readAll(text, rules).filter((t) => CYCLE_STAGES.includes(t.id));
+
+/** The tasks of a development, from the text of its `tasks.md`; null when it lists none. */
+export function readTasks(text: Text, rules: TaskRules = readTaskRules('')): TaskList | null {
+  const tasks = readAll(text, rules).filter((t) => !CYCLE_STAGES.includes(t.id));
+  if (!tasks.length) return null;
   const open = new Set(tasks.filter((t) => !t.closed).map((t) => t.id));
   const task = tasks.find((t) => !t.closed && !t.blockedBy.some((b) => open.has(b)));
   return { tasks, next: task ? { task, step: task.steps.find((s) => !s.settled) ?? null } : null };
 }
 
-const inCell = (s: string) => s.replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|');
+const inCell = (s: string) => s.replace(/\s*\n\s*/g, ' ').replace(/[\\|]/g, '\\$&');
 const row = (...cells: string[]) => `| ${cells.map(inCell).join(' | ')} |`.replace(/ {2}\|/g, ' |');
 /** Edits the lines of a text, and gives it back with its own line endings. */
 function edit(text: string, change: (lines: string[]) => void): string {
@@ -308,15 +347,15 @@ function reopen(lines: string[], t: Task): void {
 }
 
 /**
- * The same text with each task's steps: those that apply to what it touches and it lacks, `missing`, in the order they
+ * The same text with the steps of each task, and of each stage: those that apply to what it touches and it lacks, `missing`, in the order they
  * are done. What is written stays. A closed task that lacks one opens again.
  */
 export function addSteps(text: string, rules: TaskRules = readTaskRules('')): string {
-  const read = readTasks(text, rules);
-  if (!read) return text;
+  const read = readAll(text, rules);
+  if (!read.length) return text;
   return edit(text, (lines) => {
     // From the last task up, so the lines above keep their number.
-    for (const t of [...read.tasks].reverse()) {
+    for (const t of [...read].reverse()) {
       if (!t.lacks.length) continue;
       const rows = t.lacks.map((r) => row(r.name, 'missing', ''));
       const last = t.steps.at(-1);
@@ -338,8 +377,8 @@ export function addSteps(text: string, rules: TaskRules = readTaskRules('')): st
 
 /** The same text with a step of a task in another state, with its proof or its reason. */
 export function writeStep(text: string, task: string, step: string, state: string, proof: string): string {
-  const s = readTasks(text)
-    ?.tasks.find((t) => t.id === task)
+  const s = readAll(text, readTaskRules(''))
+    .find((t) => t.id === task)
     ?.steps.find((x) => key(x.name) === key(step));
   if (!s) return text;
   return edit(text, (lines) => {

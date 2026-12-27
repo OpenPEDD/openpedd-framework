@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addSteps, closeTask, readTaskRules, readTasks, TASK_KINDS, TASK_RULES, writeStep } from '../dist/index.js';
+import { addSteps, CYCLE_STAGES, closeTask, readStageSteps, readTaskRules, readTasks, TASK_KINDS, TASK_RULES, writeStep } from '../dist/index.js';
 
 const RULES = `---
 title: Architecture Rules
@@ -8,11 +8,11 @@ title: Architecture Rules
 
 ## Additional Rules
 
-| Rule | Applies to | The task leaves | Proved by | Decided in |
-|---|---|---|---|---|
-| Lazy loading | screen | What is below the first view loads when it is near | \`pnpm perf\` | ADR-07 |
-| Voided, never deleted | money | A deleted movement stays in sight, voided | A test | [RULE-12](../rules/money.md) |
-| Story per state | | | \`pnpm stories\` | |
+| Rule | Stage | Applies to | Leaves | Proved by | Decided in |
+|---|---|---|---|---|---|
+| [Lazy loading](rules/lazy-loading.md) | design, build | screen | What is below the first view loads when it is near | \`pnpm perf\` | ADR-07 |
+| Voided, never deleted | build | money | A deleted movement stays in sight, voided | A test | [RULE-12](../rules/money.md) |
+| Story per state | | | | \`pnpm stories\` | |
 
 ## Steps switched off
 
@@ -42,7 +42,8 @@ test("readTaskRules: the project's own are added, one of ours is changed, one is
   assert.equal(of('Voided, never deleted')!.from, 'RULE-12');
   assert.equal(of('Voided, never deleted')!.command, null, 'words are no command');
   const story = of('Story per state')!;
-  assert.deepEqual([story.origin, story.command, story.appliesTo], ['OpenPEDD', 'pnpm stories', ['screen']]);
+  assert.deepEqual([story.origin, story.command, story.appliesTo, story.stages], ['OpenPEDD', 'pnpm stories', ['screen'], ['build']]);
+  assert.deepEqual([of('Lazy loading')!.stages, of('Lazy loading')!.guide], [['design', 'build'], 'rules/lazy-loading.md']);
   assert.equal(of('Phone'), undefined);
   assert.equal(off[0].name, 'Phone');
   assert.deepEqual(
@@ -54,13 +55,14 @@ test("readTaskRules: the project's own are added, one of ours is changed, one is
 
 test('readTaskRules: a rule with a cell missing, or a step switched off with no reason, is a problem', () => {
   const said = readTaskRules(
-    '## Additional Rules\n\n| Rule | Applies to | The task leaves | Proved by |\n|---|---|---|---|\n| Cache | screen | | |\n| Cache | screen | x | y |\n\n## Steps switched off\n\n| Step | Why |\n|---|---|\n| Phone | |\n| Nope | x |\n',
+    '## Additional Rules\n\n| Rule | Stage | Applies to | Leaves | Proved by |\n|---|---|---|---|---|\n| Cache | | screen | | |\n| Cache | build | screen | x | y |\n| Log | later | every | x | y |\n\n## Steps switched off\n\n| Step | Why |\n|---|---|\n| Phone | |\n| Nope | x |\n',
   );
   assert.deepEqual(
     said.problems.map((p) => p.message),
     [
-      '"Cache" does not say `The task leaves`, `Proved by`',
+      '"Cache" does not say `Stage`, `Leaves`, `Proved by`',
       '"Cache" is written twice',
+      `"Log": later is no stage: ${CYCLE_STAGES.join(', ')}`,
       '"Phone" is switched off with no reason: it still applies',
       '"Nope" is no step: nothing to switch off',
     ],
@@ -114,7 +116,7 @@ test('the next task is the first open one that waits for none; closing it opens 
 });
 
 test('a rule written later opens again the closed task it applies to', () => {
-  const text = closeTask(addSteps(doc('## 1.1 · A\n\nTouches: money, screen'), readTaskRules(RULES.replace(/^\| Lazy.*\n/m, ''))), '1.1');
+  const text = closeTask(addSteps(doc('## 1.1 · A\n\nTouches: money, screen'), readTaskRules(RULES.replace(/^\| \[Lazy.*\n/m, ''))), '1.1');
   const rules = readTaskRules(RULES);
   assert.deepEqual(
     readTasks(text, rules)!.tasks[0].lacks.map((r) => r.name),
@@ -122,4 +124,29 @@ test('a rule written later opens again the closed task it applies to', () => {
   );
   const again = readTasks(addSteps(text, rules), rules)!.tasks[0];
   assert.deepEqual([again.closed, again.lacks.length], [false, 0]);
+});
+
+test('a rule goes to the stage it says: to its section of stages.md, and to the tasks only when it is of build', () => {
+  const rules = readTaskRules(RULES.replace('| build | money |', '| specify, verify | money |'));
+  const text = addSteps(doc('## design\n\nTouches: screen, money', '## verify\n\nTouches: money'), rules);
+  const [design, verify] = readStageSteps(text, rules);
+  assert.deepEqual(
+    [design, verify].map((s) => [s.id, s.steps.map((x) => x.name)]),
+    [
+      ['design', ['Lazy loading']],
+      ['verify', ['Voided, never deleted']],
+    ],
+  );
+  assert.equal(readTasks(text, rules), null, 'a stage is no task');
+  assert.ok(!names(addSteps(doc('## 1.1 · A\n\nTouches: money'), rules)).includes('Voided, never deleted'));
+  const done = readStageSteps(writeStep(text, 'design', 'Lazy loading', 'done', 'seen'), rules);
+  assert.deepEqual([done[0].steps[0].settled, done[1].steps[0].settled], [true, false]);
+});
+
+test('a proof with pipes and backslashes is read back as it was written', () => {
+  for (const proof of ['C:\\logs\\a.txt', 'a\\|b', 'ends in \\', 'a | b']) {
+    const text = writeStep(addSteps(doc('## 1.1 · A\n\nTouches: none')), '1.1', 'Tests', 'done', proof);
+    const step = readTasks(text)!.tasks[0].steps[0];
+    assert.deepEqual([step.proof, step.settled], [proof, true]);
+  }
 });

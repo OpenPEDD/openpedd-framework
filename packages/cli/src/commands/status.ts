@@ -10,7 +10,7 @@ import { UsageError } from '../lib/errors.js';
 import type { Workspace } from '../lib/workspace.js';
 import { readWorkspace } from '../lib/workspace.js';
 import { heldInCode } from '../sources.js';
-import { tasksOf } from '../tasks.js';
+import { stagesOf, tasksOf } from '../tasks.js';
 import type { Command, Io } from './command.js';
 import { green, options, projectRoot, yellow } from './command.js';
 import { taskReport } from './task.js';
@@ -45,14 +45,24 @@ function development(root: string, ws: Workspace, id: string, { json, write }: {
   if (started !== text) writeFileSync(path, raw.includes('\r\n') ? started.replace(/\n/g, '\r\n') : started);
   const list = readChecklist(started);
   const tasks = tasksOf(root, ws, id);
+  const stages = stagesOf(root, ws, id);
+  const openRules = () => {
+    for (const s of stages.filter((x) => x.lacks.length || x.steps.some((y) => !y.settled)))
+      out(
+        yellow(
+          `! ${s.id}: ${[...s.steps.filter((x) => !x.settled), ...s.lacks].map((x) => x.name).join(', ')} · a rule of this project still open: pedd rules ${s.id} ${id}`,
+        ),
+      );
+  };
   if (json) {
-    out(JSON.stringify(list || tasks ? { ...list, tasks: tasks?.read ?? null } : null, null, 2));
+    out(JSON.stringify(list || tasks ? { ...list, tasks: tasks?.read ?? null, stages } : null, null, 2));
     return 0;
   }
   // Once it has tasks, what is asked is where the building stands: a settled definition takes one line.
   if (tasks && (!list || !list.next)) {
     if (list) out(green(`✓ ${id} · definition: ${list.items.length} of ${list.items.length} items settled`));
     for (const l of taskReport(id, tasks)) out(l);
+    openRules();
     return 0;
   }
   if (!list) throw new UsageError(`${id} lists no item to define yet: pedd status ${id} --write adds them all`);
@@ -70,6 +80,7 @@ function development(root: string, ws: Workspace, id: string, { json, write }: {
       out(`  ${i.settled ? green('✓') : yellow('○')} ${i.name.padEnd(24)}${i.state}${says ? ` · ${says}` : ''}`);
     }
   }
+  openRules();
   if (list.others.length) out(`\nAlso open: ${list.others.join(' · ')}`);
   if (list.early.length) out(yellow(`\n! Answered before the rest was: ${list.early.join(', ')}. Look at it again when Architecture opens`));
   // In the order they are to be done: Architecture last, the PRD of a development before it.
