@@ -51,10 +51,13 @@ test('what is wrong in the list is said, with its line', () => {
   );
   assert.match(said(one, '| `EVT-09` | | record | x | | | |\n')[0], /EVT-09: it causes something, and is no event/);
   assert.match(said(one, '| `EVT-01` | | shout | x | | | |\n')[0], /"shout" is nothing an event does: record, task/);
-  assert.match(said(one, '| `EVT-01` | | task | Ask | | | |\n').join('\n'), /to whom[\s\S]*say when[\s\S]*what closes it/);
+  assert.match(said(one, '| `EVT-01` | | task | Ask | | | |\n').join('\n'), /to whom[\s\S]*say when[\s\S]*what completes it/);
   assert.match(said(one, '| `EVT-01` | | task | Ask | Billing | Today | `invoice.lost` |\n')[0], /waits for `invoice\.lost`, which is no event/);
   assert.deepEqual(said(one, '| `EVT-01` | | task | Ask | Billing | Today | By hand |\n'), []);
-  assert.match(said(one, '| `EVT-01` | | task | Ask | Billing | Today | `invoice.sent` | `invoice.sent` |\n')[0], /both completes its task and drops it/);
+  assert.match(
+    said(one, '| `EVT-01` | | task | Ask | Billing | Today | `invoice.sent` | `invoice.sent` |\n')[0],
+    /both completes its task and drops it/,
+  );
   assert.match(said(one, '| `EVT-01` | | mail | Hi | Billing | In 2 days | `invoice.sent` | |\n')[0], /only a task is completed/);
 });
 

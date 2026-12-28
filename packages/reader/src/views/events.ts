@@ -9,7 +9,16 @@ import { view } from './common.js';
 const said = (e: ProductEvent): string =>
   e.effects
     .map((x) =>
-      [`${x.does}: ${x.what}`, x.to && `to ${x.to}`, x.when, x.untilSays && `until ${x.untilSays}`, x.dropped.length && `dropped with ${x.dropped.join(', ')}`, x.if && `if ${x.if}`].filter(Boolean).join(' · '),
+      [
+        `${x.does}: ${x.what}`,
+        x.to && `to ${x.to}`,
+        x.when,
+        x.untilSays && `until ${x.untilSays}`,
+        x.dropped.length && `dropped with ${x.dropped.join(', ')}`,
+        x.if && `if ${x.if}`,
+      ]
+        .filter(Boolean)
+        .join(' · '),
     )
     .join('; ');
 
