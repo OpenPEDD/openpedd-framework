@@ -1,68 +1,96 @@
-// readEvents · toldEvents · eventsIn: what happens in a product and what each thing causes, read from the `events.md` of
-// each module; and which of them the code tells (ARCH-39, DEC-82). A product with none has no events.
+// readEvents · timingOf · emittedEvents: what happens in a product and what each thing causes, read from the `events.md` of
+// each module; and which of them the code emits (ARCH-39, DEC-82). A product with none has no events.
 //
-//   | ID | Event | When | Of | By |
+//   | ID | Event | Trigger | Actor | Subject |
 //   |---|---|---|---|---|
-//   | `EVT-01` | `invoice.sent` | An invoice is sent | Invoice | Billing |
+//   | `EVT-01` | `invoice.sent` | An invoice is sent | billing | invoice |
 //
-//   | Event | If | Does | What | To | When | Until |
-//   |---|---|---|---|---|---|---|
-//   | `EVT-01` | It has no due date | task | Ask for the date | Billing | In 1 working day | `invoice.dated` |
+//   | Event | Condition | Action | Template | Recipient | Timing | Completed by | Cancelled by |
+//   |---|---|---|---|---|---|---|---|
+//   | `EVT-01` | invoice.undated | create_task | Ask for the date | billing | 1 business day | `invoice.dated` | `invoice.voided` |
 import type { DocTable } from '../markdown.js';
 import { clean, code, colOf, readDoc } from '../markdown.js';
 import type { Spec } from './spec.js';
 
-/** What an event may cause: a closed list, one engine for all (ARCH-39). */
-export const EVENT_DOES: Record<string, string> = {
-  record: 'A line in the history of what it is of',
-  task: 'Something a person has to do, until another event closes it',
-  notify: 'A notification to a person, in the product',
-  mail: 'A mail to a person',
-  send: 'A message to another system',
-  run: 'An action of the product',
-  track: 'A measure for the metrics',
+/** What a rule may do: a closed list, one engine for all (ARCH-39). */
+export const EVENT_ACTIONS: Record<string, string> = {
+  log_activity: 'A line in the history of its subject',
+  create_task: 'Something a person has to do, until an event completes it',
+  send_notification: 'A notification to a person, in the product',
+  send_email: 'An email to a person',
+  call_integration: 'A message to another system',
+  run_action: 'An action of the product',
+  track_metric: 'A measure for the metrics',
 };
 
-/** One thing an event causes. */
-export interface EventEffect {
-  if: string;
-  does: string;
-  what: string;
-  to: string;
-  when: string;
-  /** For a task: the events that close it. */
-  until: string[];
-  untilSays: string;
+/** When a rule acts, read from its cell. */
+export type Timing =
+  | { at: 'immediate' | 'daily_digest' | 'month_end' }
+  /** Days after the event, today being 0. More than one: once in each. */
+  | { days: number[] }
+  | { businessDays: number[] }
+  | { monthDays: number[] }
+  /** A date only the event knows, by its name; `before`, business days earlier. */
+  | { on: string; before?: number };
+
+/** The timing a cell says, or null when it is not one of the forms. */
+export function timingOf(text: string): Timing | null {
+  const t = text.trim();
+  if (t === 'immediate' || t === 'daily_digest' || t === 'month_end') return { at: t };
+  if (t === 'same_day') return { days: [0] };
+  const list = (s: string): number[] => s.split(',').map(Number);
+  let m = t.match(/^(\d+(?:, \d+)*) (business )?days?$/);
+  if (m) return m[2] ? { businessDays: list(m[1]!) } : { days: list(m[1]!) };
+  m = t.match(/^month days? (\d+(?:, \d+)*)$/);
+  if (m) return list(m[1]!).every((n) => n >= 1 && n <= 28) ? { monthDays: list(m[1]!) } : null;
+  m = t.match(/^(?:(\d+) business days? before|on) \{([a-z][a-z0-9_]*)\}$/);
+  if (m) return m[1] ? { on: m[2]!, before: Number(m[1]) } : { on: m[2]! };
+  return null;
+}
+
+/** One thing an event causes: if its condition holds, its action. */
+export interface EventRule {
+  condition: string;
+  action: string;
+  template: string;
+  recipient: string;
+  timing: string;
+  /** For a task: the events that complete it. Empty, with `manual`, when a person marks it. */
+  completedBy: string[];
+  manual: boolean;
+  /** For a task, or an email that waits for its day: the events that make it no longer needed. */
+  cancelledBy: string[];
   line: number;
 }
 /** One thing that happens. */
-export interface ProductEvent {
+export interface EventDefinition {
   id: string;
-  key: string;
-  when: string;
-  of: string;
-  by: string;
+  event: string;
+  trigger: string;
+  actor: string;
+  subject: string;
   module: string;
   path: string;
   line: number;
-  effects: EventEffect[];
+  rules: EventRule[];
 }
 export interface ProductEvents {
-  events: ProductEvent[];
+  events: EventDefinition[];
   problems: { path: string; line: number; message: string }[];
 }
 
 const FILE = /\/modules\/([\w-]+)\/events(?:-[\w-]+)?\.md$/;
 const KEY = /^[a-z][a-z0-9_-]*(?:\.[a-z0-9_-]+)+$/;
+const PEOPLE = ['create_task', 'send_notification', 'send_email'];
 const cell = (cells: string[], i: number): string => (i < 0 ? '' : clean(cells[i] ?? '').replace(/^[—-]$/, ''));
 const cols = (t: DocTable, ...names: string[]): number[] => names.map((n) => colOf(t.header, new RegExp(`^${n}$`, 'i')));
 
-/** Every event of a spec, in the order written, each with what it causes. */
+/** Every event of a spec, in the order written, each with its rules. */
 export function readEvents(model: Spec): ProductEvents {
-  const events: ProductEvent[] = [];
+  const events: EventDefinition[] = [];
   const problems: ProductEvents['problems'] = [];
-  const byId = new Map<string, ProductEvent>();
-  const byKey = new Map<string, ProductEvent>();
+  const byId = new Map<string, EventDefinition>();
+  const byKey = new Map<string, EventDefinition>();
   const docs = model.documents
     .flatMap((d) => {
       const module = d.path.match(FILE)?.[1];
@@ -71,28 +99,35 @@ export function readEvents(model: Spec): ProductEvents {
     .sort((a, b) => (a.doc.path < b.doc.path ? -1 : 1));
   for (const { module, doc } of docs)
     for (const t of doc.tables) {
-      const [id, key, when, of, by, does] = cols(t, 'id', 'event', 'when', 'of', 'by', 'does');
-      if (id < 0 || key < 0 || does >= 0) continue;
+      const [id, key, trigger, actor, subject, action] = cols(t, 'id', 'event', 'trigger', 'actor', 'subject', 'action');
+      if (key < 0 || action >= 0) continue;
+      if (id < 0) {
+        // A table of rules with no Action would be read as nothing, and what it causes lost without a word.
+        if (t.rows[0])
+          problems.push({ path: doc.path, line: t.rows[0].line, message: 'a table of events has neither `ID` nor `Action`: it is not read' });
+        continue;
+      }
       for (const r of t.rows) {
-        const e: ProductEvent = {
+        const e: EventDefinition = {
           id: cell(r.cells, id),
-          key: cell(r.cells, key),
-          when: cell(r.cells, when),
-          of: cell(r.cells, of),
-          by: cell(r.cells, by),
+          event: cell(r.cells, key),
+          trigger: cell(r.cells, trigger),
+          actor: cell(r.cells, actor),
+          subject: cell(r.cells, subject),
           module,
           path: doc.path,
           line: r.line,
-          effects: [],
+          rules: [],
         };
-        const bad = (message: string) => problems.push({ path: doc.path, line: r.line, message: `${e.id || e.key || 'a row'}: ${message}` });
+        const bad = (message: string) => problems.push({ path: doc.path, line: r.line, message: `${e.id || e.event || 'a row'}: ${message}` });
         if (!/^EVT-\d+$/.test(e.id)) bad('its ID is not `EVT-nn`');
-        if (!KEY.test(e.key)) bad(`"${e.key}" is no name of an event: write \`thing.done\``);
-        if (!e.when) bad('it does not say when it happens');
-        if (!e.by) bad('it does not say who makes it happen');
+        if (!KEY.test(e.event)) bad(`"${e.event}" is no name of an event: write \`thing.done\``);
+        if (!e.trigger) bad('it has no trigger: when it happens');
+        if (!e.actor) bad('it has no actor: who makes it happen');
+        if (!e.subject) bad('it has no subject: what it is of');
         for (const [same, map] of [
           [e.id, byId],
-          [e.key, byKey],
+          [e.event, byKey],
         ] as const) {
           const other = map.get(same);
           if (same && other) bad(`\`${same}\` is already in ${other.path}:${other.line}`);
@@ -103,51 +138,86 @@ export function readEvents(model: Spec): ProductEvents {
     }
   for (const { doc } of docs)
     for (const t of doc.tables) {
-      const [event, cond, does, what, to, when, until] = cols(t, 'event', 'if', 'does', 'what', 'to', 'when', 'until');
-      if (event < 0 || does < 0) continue;
+      const [event, condition, action, template, recipient, timing, completed, cancelled] = cols(
+        t,
+        'event',
+        'condition',
+        'action',
+        'template',
+        'recipient',
+        'timing',
+        'completed by',
+        'cancelled by',
+      );
+      if (event < 0 || action < 0) continue;
       for (const r of t.rows) {
         const name = cell(r.cells, event);
         const e = byId.get(name) ?? byKey.get(name);
         const bad = (message: string) => problems.push({ path: doc.path, line: r.line, message: `${name || 'a row'}: ${message}` });
         if (!e) {
-          bad('it causes something, and is no event of the list');
+          bad('it has a rule, and is no event of the list');
           continue;
         }
-        const x: EventEffect = {
-          if: cell(r.cells, cond),
-          does: cell(r.cells, does).toLowerCase(),
-          what: cell(r.cells, what),
-          to: cell(r.cells, to),
-          when: cell(r.cells, when),
-          until: code(until < 0 ? '' : r.cells[until]),
-          untilSays: cell(r.cells, until),
+        const x: EventRule = {
+          condition: cell(r.cells, condition),
+          action: cell(r.cells, action),
+          template: cell(r.cells, template),
+          recipient: cell(r.cells, recipient),
+          timing: cell(r.cells, timing),
+          completedBy: code(completed < 0 ? '' : r.cells[completed]),
+          manual: cell(r.cells, completed).toLowerCase() === 'manual',
+          cancelledBy: code(cancelled < 0 ? '' : r.cells[cancelled]),
           line: r.line,
         };
-        if (!(x.does in EVENT_DOES)) bad(`"${x.does}" is nothing an event does: ${Object.keys(EVENT_DOES).join(', ')}`);
-        if (!x.what) bad(`its ${x.does} does not say what`);
-        if (['task', 'notify', 'mail', 'send'].includes(x.does) && !x.to) bad(`its ${x.does} does not say to whom`);
-        if (['task', 'notify', 'mail'].includes(x.does) && !x.when) bad(`its ${x.does} does not say when`);
-        if (x.does === 'task' && !x.untilSays) bad('its task does not say what closes it: an event, or *by hand*');
-        for (const k of x.until) if (!byKey.has(k)) bad(`its task waits for \`${k}\`, which is no event of the list`);
-        e.effects.push(x);
+        const task = x.action === 'create_task';
+        const when = timingOf(x.timing);
+        if (!(x.action in EVENT_ACTIONS)) bad(`"${x.action}" is no action: ${Object.keys(EVENT_ACTIONS).join(', ')}`);
+        if (!x.template) bad(`its ${x.action} has no template`);
+        if ([...PEOPLE, 'call_integration'].includes(x.action) && !x.recipient) bad(`its ${x.action} has no recipient`);
+        if (PEOPLE.includes(x.action) && !x.timing) bad(`its ${x.action} has no timing`);
+        else if (x.timing && !when)
+          bad(`"${x.timing}" is no timing: immediate, daily_digest, same_day, 2 business days, 7 days, month day 5, month_end or on {date}`);
+        else if (when && 'at' in when && when.at !== 'month_end' && task) bad(`a task is due on a day, not \`${x.timing}\``);
+        else if (x.action === 'send_notification' && when && !('at' in when && when.at !== 'month_end'))
+          bad('a notification is sent `immediate` or in the `daily_digest`');
+        if (task && !x.completedBy.length && !x.manual) bad('its task does not say what completes it: an event, or `manual`');
+        for (const k of [...x.completedBy, ...x.cancelledBy])
+          if (!byKey.has(k)) bad(`its ${x.action} waits for \`${k}\`, which is no event of the list`);
+        for (const k of x.completedBy) if (x.cancelledBy.includes(k)) bad(`\`${k}\` both completes its task and cancels it`);
+        if (x.completedBy.length && !task) bad(`only a task is completed: what stops its ${x.action} goes in *Cancelled by*`);
+        if (x.cancelledBy.length && !task && x.action !== 'send_email') bad(`its ${x.action} is done at once: nothing can cancel it`);
+        e.rules.push(x);
       }
     }
   return { events, problems };
 }
 
-/** The tasks an event closes, wherever they were asked. */
-export const closedBy = (events: ProductEvent[], key: string): { event: ProductEvent; task: EventEffect }[] =>
-  events.flatMap((event) => event.effects.filter((x) => x.until.includes(key)).map((task) => ({ event, task })));
+/** The tasks an event completes, wherever they were created. */
+export const completedBy = (events: EventDefinition[], key: string): { event: EventDefinition; task: EventRule }[] =>
+  events.flatMap((event) => event.rules.filter((x) => x.completedBy.includes(key)).map((task) => ({ event, task })));
+
+/** A rule in one line: what it does, to whom, when, and what ends it. */
+export const ruleSays = (x: EventRule): string =>
+  [
+    `${x.action}: ${x.template}`,
+    x.recipient && `to ${x.recipient}`,
+    x.timing,
+    x.completedBy.length ? `completed by ${x.completedBy.join(', ')}` : x.manual && 'completed by hand',
+    x.cancelledBy.length && `cancelled by ${x.cancelledBy.join(', ')}`,
+    x.condition && `if ${x.condition}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
 /**
- * The events the code tells: each name given to the one function that tells them, with the first place it is.
+ * The events the code emits: each name given to the one function that emits them, with the first place it is.
  *
- * @param code    the code's files, as path → text.
- * @param toldBy  the name of that function: `happened`, or what workspace.yaml `events.told_by` says.
+ * @param code     the code's files, as path → text.
+ * @param emitter  the name of that function: `emitEvent`, or what workspace.yaml `events.emitter` says.
  */
-export function toldEvents(code: Map<string, string>, toldBy = 'happened'): Map<string, string> {
+export function emittedEvents(code: Map<string, string>, emitter = 'emitEvent'): Map<string, string> {
   const call = new RegExp(
-    `\\b${toldBy.replace(/[^\w$]/g, '\\$&')}\\s*\\(\\s*(?:[^()'"\`]*,\\s*)?['"\`]([a-z][a-z0-9_-]*(?:\\.[a-z0-9_-]+)+)['"\`]`,
+    `\\b${emitter.replace(/[^\w$]/g, '\\$&')}\\s*\\(\\s*(?:[^()'"\`]*,\\s*)?['"\`]([a-z][a-z0-9_-]*(?:\\.[a-z0-9_-]+)+)['"\`]`,
     'g',
   );
   const out = new Map<string, string>();

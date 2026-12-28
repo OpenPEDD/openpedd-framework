@@ -15,31 +15,31 @@ async function run(cwd: string, args: string[], yes = '') {
   return { code, out: out.join('\n').replace(/\x1b\[\d+m/g, '') };
 }
 const fm = (title: string) => `---\ntitle: ${title}\ndescription: d\nowner: K\nversion: "1.0"\nupdated: "2026-12-28"\n---\n\n`;
-const EVENTS = `${fm('Events')}| ID | Event | When | Of | By |\n|---|---|---|---|---|\n| \`EVT-01\` | \`sale.won\` | It is won | Sale | Seller |\n| \`EVT-02\` | \`sale.lost\` | It is lost | Sale | Seller |\n\n| Event | If | Does | What | To | When | Until |\n|---|---|---|---|---|---|---|\n| \`EVT-01\` | | notify | Won | Management | Daily | |\n| \`EVT-02\` | | record | Lost | | | |\n`;
+const EVENTS = `${fm('Events')}| ID | Event | Trigger | Subject | Actor |\n|---|---|---|---|---|\n| \`EVT-01\` | \`sale.won\` | It is won | Sale | Seller |\n| \`EVT-02\` | \`sale.lost\` | It is lost | Sale | Seller |\n\n| Event | Condition | Action | Template | Recipient | Timing | Completed by |\n|---|---|---|---|---|---|---|\n| \`EVT-01\` | | send_notification | Won | management | daily_digest | |\n| \`EVT-02\` | | log_activity | Lost | | | |\n`;
 const text = (dir: string, p: string) => readFileSync(join(dir, p), 'utf8');
 const RULES = 'spec/foundations/architecture/rules.md';
 
-test('pedd events and its check: written, told, and told by the code with nobody writing it', async () => {
+test('pedd events and its check: written, emitted, and emitted by the code with nobody writing it', async () => {
   const { work } = repo({
     'spec/modules/sales/events.md': EVENTS,
-    'src/sales.ts': "happened('sale.won', sale);\n",
-    'src/sales.test.ts': "happened('sale.test', sale);\n",
+    'src/sales.ts': "emitEvent('sale.won', sale);\n",
+    'src/sales.test.ts': "emitEvent('sale.test', sale);\n",
   });
   let r = await run(work, ['events']);
-  assert.match(r.out, /sales · 1 of 2 told by the code\n {2}✓ EVT-01 sale\.won[\s\S]*○ EVT-02 sale\.lost/);
+  assert.match(r.out, /sales · 1 of 2 emitted by the code\n {2}✓ EVT-01 sale\.won[\s\S]*○ EVT-02 sale\.lost/);
   r = await run(work, ['events', '--missing', '--json']);
   assert.deepEqual(
-    JSON.parse(r.out).map((e: { key: string }) => e.key),
+    JSON.parse(r.out).map((e: { event: string }) => e.event),
     ['sale.lost'],
   );
   assert.equal((await run(work, ['check', '--only', 'events'])).code, 0);
-  write(work, { 'src/more.ts': "\nhappened('sale.paused', sale);\n", 'db/migrations/1.sql': "select happened('sale.old', 1);\n" });
+  write(work, { 'src/more.ts': "\nemitEvent('sale.paused', sale);\n", 'db/migrations/1.sql': "select emitEvent('sale.old', 1);\n" });
   r = await run(work, ['check', '--only', 'events']);
   assert.equal(r.code, 1);
-  assert.match(r.out, /✗ events · src\/more\.ts:2: the code tells `sale\.paused`, which no events\.md has/);
-  assert.match(r.out, /! events · db\/migrations\/1\.sql:1: the code tells `sale\.old`/);
-  write(work, { 'workspace.yaml': `${text(work, 'workspace.yaml')}events: { told_by: emit }\n` });
-  assert.match((await run(work, ['events'])).out, /0 of 2 told/);
+  assert.match(r.out, /✗ events · src\/more\.ts:2: the code emits `sale\.paused`, which no events\.md has/);
+  assert.match(r.out, /! events · db\/migrations\/1\.sql:1: the code emits `sale\.old`/);
+  write(work, { 'workspace.yaml': `${text(work, 'workspace.yaml')}events: { emitter: tell }\n` });
+  assert.match((await run(work, ['events'])).out, /0 of 2 emitted/);
 });
 
 test('FR-WSP-21.AC1 · FR-WSP-21.AC3: init brings events only when they are wanted', async () => {
@@ -49,10 +49,10 @@ test('FR-WSP-21.AC1 · FR-WSP-21.AC3: init brings events only when they are want
   let r = await run(asked, ['init'], 'events piece');
   assert.equal(r.code, 0, r.out);
   assert.ok(existsSync(join(asked, DOC)));
-  assert.match(text(asked, 'workspace.yaml'), /^events: \{ told_by: happened \}/m);
+  assert.match(text(asked, 'workspace.yaml'), /^events: \{ emitter: emitEvent \}/m);
   assert.equal(text(asked, RULES).match(/ARCH-39/g)?.length, 3);
   assert.match(text(asked, 'spec/foundations/architecture/README.md'), /\[Events\]\(events\.md\)/);
-  assert.match((await run(asked, ['rules', 'build'])).out, /One way to tell it/);
+  assert.match((await run(asked, ['rules', 'build'])).out, /One way to emit it/);
   assert.equal((await run(asked, ['check'])).code, 0);
 
   const named = dir();

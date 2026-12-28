@@ -116,7 +116,7 @@ One branch and one pull request per change ([Branches](foundations/architecture/
 | `pedd status` · `pedd status DEV-nnn` | Where the definition of the product, or of a development, stands, item by item, and the next step; once it is defined, its tasks and the steps they lack; requirements by status, criteria without a test |
 | `pedd rules [<stage>] [DEV-nnn]` | What this project asks of each stage; with a development, writes it in its `stages.md`, and `--prove` runs its scripts ([ARCH-38](foundations/architecture/task-steps.md#stages)) |
 | `pedd task DEV-nnn steps` · `prove` · `close` | The steps of each task, by what it touches and by the project's own rules; runs those a command proves; closes a task with none open ([ARCH-38](foundations/architecture/task-steps.md)) |
-| `pedd events` | What happens in the product, what each thing causes and which the code does not tell yet ([ARCH-39](foundations/architecture/events.md)) |
+| `pedd events` | What happens in the product, what each thing causes and which the code does not emit yet ([ARCH-39](foundations/architecture/events.md)) |
 | `pedd add <piece>` | Brings an optional piece to a project already on OpenPEDD ([the pieces](modules/workspace/baseline.md#optional-pieces)) |
 | `pedd branch` | Creates a change's branch from the right base |
 | `pedd step start <stage>` · `deliver` · `pass` · `reject` | A step's clock, stamped by the tool ([steps](foundations/domain/trace-event.md#steps)) |

@@ -1,17 +1,9 @@
 // events: what happens in the product and what each thing causes, module by module (FR-VEW-44, ARCH-39). Optional: a
 // product that has no `events.md` has no such view.
-import type { ProductEvent } from '../model/events.js';
-import { closedBy, readEvents } from '../model/events.js';
+import { completedBy, readEvents, ruleSays } from '../model/events.js';
 import type { Spec } from '../model/spec.js';
 import type { Loose, Matrix, View } from './common.js';
 import { view } from './common.js';
-
-const said = (e: ProductEvent): string =>
-  e.effects
-    .map((x) =>
-      [`${x.does}: ${x.what}`, x.to && `to ${x.to}`, x.when, x.untilSays && `until ${x.untilSays}`, x.if && `if ${x.if}`].filter(Boolean).join(' · '),
-    )
-    .join('; ');
 
 export function build(model: Spec): { view: View; loose: Loose[] } {
   const { events } = readEvents(model);
@@ -29,15 +21,15 @@ export function build(model: Spec): { view: View; loose: Loose[] } {
       id: `events:${m}`,
       title: m,
       group: 'events',
-      rows: mine.map((e) => e.key),
-      cols: ['When', 'Of', 'By', 'Causes', 'Closes'],
+      rows: mine.map((e) => e.event),
+      cols: ['Trigger', 'Actor', 'Subject', 'Rules', 'Completes'],
       cells: mine.map((e) => [
-        e.when,
-        e.of,
-        e.by,
-        said(e),
-        closedBy(events, e.key)
-          .map((x) => x.task.what)
+        e.trigger,
+        e.actor,
+        e.subject,
+        e.rules.map(ruleSays).join('; '),
+        completedBy(events, e.event)
+          .map((x) => x.task.template)
           .join('; '),
       ]),
       at: mine[0].path,
@@ -48,15 +40,15 @@ export function build(model: Spec): { view: View; loose: Loose[] } {
   const nodes = events.map((e) => ({
     id: e.id,
     type: 'event',
-    label: e.when,
+    label: e.trigger,
     group: e.module,
     at: e.path,
     line: e.line,
-    key: e.key,
-    of: e.of || undefined,
-    by: e.by,
-    effects: e.effects,
-    closes: closedBy(events, e.key).map((x) => ({ event: x.event.id, what: x.task.what })),
+    event: e.event,
+    actor: e.actor,
+    subject: e.subject,
+    rules: e.rules,
+    completes: completedBy(events, e.event).map((x) => ({ event: x.event.id, template: x.task.template })),
   }));
   return { view: view({ sources: events.map((e) => e.path), nodes, matrix }), loose: [] };
 }
