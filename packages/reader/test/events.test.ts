@@ -6,14 +6,14 @@ import { closedBy, readEvents, readSpec, toldEvents, viewData } from '../dist/in
 import { product } from './views-fixture.ts';
 
 const HEAD = '| ID | Event | When | Of | By |\n|---|---|---|---|---|\n';
-const DOES = '| Event | If | Does | What | To | When | Until |\n|---|---|---|---|---|---|---|\n';
+const DOES = '| Event | If | Does | What | To | When | Until | Dropped with |\n|---|---|---|---|---|---|---|---|\n';
 const doc = (events: string, effects: string) =>
   `---\ntitle: Events\ndescription: d\nowner: Ana\nversion: "1.0"\nupdated: "2026-12-28"\n---\n\n## Sending\n\n${HEAD}${events}\n${DOES}${effects}`;
 const spec = (files: Record<string, string>) => readSpec(new Map(Object.entries({ ...product(), ...files })));
 const GOOD = {
   'spec/modules/billing/events.md': doc(
     '| `EVT-01` | `invoice.sent` | An invoice is sent | [Invoice](../../foundations/domain/invoice.md) | Billing |\n',
-    '| `EVT-01` | | record | {person} sent it | | | |\n| `EVT-01` | It has a due date | task | Ask for the payment | Billing | In 5 days | `invoice.paid` · `invoice.voided` |\n',
+    '| `EVT-01` | | record | {person} sent it | | | |\n| `EVT-01` | It has a due date | task | Ask for the payment | Billing | In 5 days | `invoice.paid` | `invoice.voided` |\n',
   ),
   'spec/modules/billing/events-money.md': doc(
     '| `EVT-02` | `invoice.paid` | It is paid | Invoice | The bank |\n| `EVT-03` | `invoice.voided` | It is voided | Invoice | Billing |\n',
@@ -30,7 +30,7 @@ test('events are read across the files of a module, with what each causes and th
     ['EVT-03', 'invoice.voided', 'Invoice', 'billing', 1],
   ]);
   const task = events.find((e) => e.id === 'EVT-01')!.effects[1];
-  assert.deepEqual([task.if, task.until], ['It has a due date', ['invoice.paid', 'invoice.voided']]);
+  assert.deepEqual([task.if, task.until, task.dropped], ['It has a due date', ['invoice.paid'], ['invoice.voided']]);
   assert.deepEqual(
     closedBy(events, 'invoice.paid').map((x) => x.task.what),
     ['Ask for the payment'],
@@ -54,6 +54,8 @@ test('what is wrong in the list is said, with its line', () => {
   assert.match(said(one, '| `EVT-01` | | task | Ask | | | |\n').join('\n'), /to whom[\s\S]*say when[\s\S]*what closes it/);
   assert.match(said(one, '| `EVT-01` | | task | Ask | Billing | Today | `invoice.lost` |\n')[0], /waits for `invoice\.lost`, which is no event/);
   assert.deepEqual(said(one, '| `EVT-01` | | task | Ask | Billing | Today | By hand |\n'), []);
+  assert.match(said(one, '| `EVT-01` | | task | Ask | Billing | Today | `invoice.sent` | `invoice.sent` |\n')[0], /both completes its task and drops it/);
+  assert.match(said(one, '| `EVT-01` | | mail | Hi | Billing | In 2 days | `invoice.sent` | |\n')[0], /only a task is completed/);
 });
 
 test('the events the code tells are found by the one function that tells them', () => {

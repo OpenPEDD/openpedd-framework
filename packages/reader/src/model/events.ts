@@ -5,9 +5,9 @@
 //   |---|---|---|---|---|
 //   | `EVT-01` | `invoice.sent` | An invoice is sent | Invoice | Billing |
 //
-//   | Event | If | Does | What | To | When | Until |
-//   |---|---|---|---|---|---|---|
-//   | `EVT-01` | It has no due date | task | Ask for the date | Billing | In 1 working day | `invoice.dated` |
+//   | Event | If | Does | What | To | When | Until | Dropped with |
+//   |---|---|---|---|---|---|---|---|
+//   | `EVT-01` | It has no due date | task | Ask for the date | Billing | In 1 working day | `invoice.dated` | `invoice.voided` |
 import type { DocTable } from '../markdown.js';
 import { clean, code, colOf, readDoc } from '../markdown.js';
 import type { Spec } from './spec.js';
@@ -30,9 +30,11 @@ export interface EventEffect {
   what: string;
   to: string;
   when: string;
-  /** For a task: the events that close it. */
+  /** For a task: the events that complete it. */
   until: string[];
   untilSays: string;
+  /** For a task, or a mail that waits for its day: the events that make it no longer needed. */
+  dropped: string[];
   line: number;
 }
 /** One thing that happens. */
@@ -103,7 +105,7 @@ export function readEvents(model: Spec): ProductEvents {
     }
   for (const { doc } of docs)
     for (const t of doc.tables) {
-      const [event, cond, does, what, to, when, until] = cols(t, 'event', 'if', 'does', 'what', 'to', 'when', 'until');
+      const [event, cond, does, what, to, when, until, dropped] = cols(t, 'event', 'if', 'does', 'what', 'to', 'when', 'until', 'dropped with');
       if (event < 0 || does < 0) continue;
       for (const r of t.rows) {
         const name = cell(r.cells, event);
@@ -121,21 +123,24 @@ export function readEvents(model: Spec): ProductEvents {
           when: cell(r.cells, when),
           until: code(until < 0 ? '' : r.cells[until]),
           untilSays: cell(r.cells, until),
+          dropped: code(dropped < 0 ? '' : r.cells[dropped]),
           line: r.line,
         };
         if (!(x.does in EVENT_DOES)) bad(`"${x.does}" is nothing an event does: ${Object.keys(EVENT_DOES).join(', ')}`);
         if (!x.what) bad(`its ${x.does} does not say what`);
         if (['task', 'notify', 'mail', 'send'].includes(x.does) && !x.to) bad(`its ${x.does} does not say to whom`);
         if (['task', 'notify', 'mail'].includes(x.does) && !x.when) bad(`its ${x.does} does not say when`);
-        if (x.does === 'task' && !x.untilSays) bad('its task does not say what closes it: an event, or *by hand*');
-        for (const k of x.until) if (!byKey.has(k)) bad(`its task waits for \`${k}\`, which is no event of the list`);
+        if (x.does === 'task' && !x.untilSays) bad('its task does not say what completes it: an event, or *by hand*');
+        for (const k of [...x.until, ...x.dropped]) if (!byKey.has(k)) bad(`its ${x.does} waits for \`${k}\`, which is no event of the list`);
+        for (const k of x.until) if (x.dropped.includes(k)) bad(`\`${k}\` both completes its task and drops it`);
+        if (x.until.length && x.does !== 'task') bad(`only a task is completed: what drops its ${x.does} goes in *Dropped with*`);
         e.effects.push(x);
       }
     }
   return { events, problems };
 }
 
-/** The tasks an event closes, wherever they were asked. */
+/** The tasks an event completes, wherever they were asked. */
 export const closedBy = (events: ProductEvent[], key: string): { event: ProductEvent; task: EventEffect }[] =>
   events.flatMap((event) => event.effects.filter((x) => x.until.includes(key)).map((task) => ({ event, task })));
 

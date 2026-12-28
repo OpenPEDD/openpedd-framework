@@ -2,7 +2,7 @@
 title: Events
 description: ARCH-39 · What happens in a product and what each thing causes, written once and told by one function; the form, the engine and what checks it. Optional
 owner: Kevin
-version: "1.0"
+version: "1.1"
 updated: "2026-12-28"
 ---
 
@@ -26,10 +26,10 @@ Each module writes its own in `modules/<module>/events.md`, or `events-<part>.md
 |---|---|---|---|---|
 | `EVT-07` | `proposal.sent` | The proposal is sent | Sale | Seller |
 
-| Event | If | Does | What | To | When | Until |
-|---|---|---|---|---|---|---|
-| `EVT-07` | | record | {person} sent the proposal {n} | | | |
-| `EVT-07` | | task | Ask if they read it | Seller | In 2 working days | `proposal.accepted` · `proposal.rejected` |
+| Event | If | Does | What | To | When | Until | Dropped with |
+|---|---|---|---|---|---|---|---|
+| `EVT-07` | | record | {person} sent the proposal {n} | | | | |
+| `EVT-07` | | task | Ask if they read it | Seller | In 2 working days | `message.sent` | `proposal.accepted` · `proposal.rejected` |
 ```
 
 | Column | Holds |
@@ -41,7 +41,8 @@ Each module writes its own in `modules/<module>/events.md`, or `events-<part>.md
 | `Does` | One of [these](#what-it-does) |
 | `What` | What the person reads, with its data in braces |
 | `When` | `At once`, `Daily`, or a term. For a task, when it is due |
-| `Until` | Only for a task: the events that close it, or *by hand* |
+| `Until` | Only for a task: the events that **complete** it, or *by hand*. Someone did it |
+| `Dropped with` | For a task, or a mail of another day: the events after which it is **no longer needed**. Nobody did it |
 
 ### What an event does [#what-it-does]
 
@@ -53,7 +54,8 @@ metrics. **The list is closed**: one more is a change here, for every product.
 |---|---|
 | What has to be done is a `task`; what is only to be known, a `notify` | One asks, the other tells |
 | The same event never reaches a person as both | Two for one thing teach not to read |
-| A task is closed by an event, whoever does it and from wherever | Nobody marks what is already done |
+| A task is completed by an event, whoever does it and from wherever | Nobody marks what is already done |
+| Done and no longer needed are told apart | *Done* has to say what was done |
 | An event that causes nothing is not written | The list says what follows, not every click |
 
 ## How it runs [#the-engine]

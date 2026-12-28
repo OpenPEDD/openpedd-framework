@@ -34,7 +34,7 @@ function run(args: string[], { cwd, out }: Io): number {
       out(`  ${told.has(e.key) ? green('✓') : yellow('○')} ${e.id} ${e.key} · ${e.when}`);
       for (const x of e.effects)
         out(
-          `      ${x.does}: ${[x.what, x.to && `to ${x.to}`, x.when, x.untilSays && `until ${x.untilSays}`, x.if && `if ${x.if}`].filter(Boolean).join(' · ')}`,
+          `      ${x.does}: ${[x.what, x.to && `to ${x.to}`, x.when, x.untilSays && `until ${x.untilSays}`, x.dropped.length && `dropped with ${x.dropped.join(', ')}`, x.if && `if ${x.if}`].filter(Boolean).join(' · ')}`,
         );
       const closes = closedBy(events, e.key);
       if (closes.length) out(`      closes: ${closes.map((x) => x.task.what).join(' · ')}`);

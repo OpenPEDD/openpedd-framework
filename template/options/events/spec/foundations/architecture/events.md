@@ -4,7 +4,7 @@ description: How what happens in this product is told, and what this project dec
 owner: <owner>
 version: "1.0"
 updated: "2026-12-28"
-source: spec/foundations/architecture/events.md@1.0
+source: spec/foundations/architecture/events.md@1.1
 ---
 
 What happens, and what each thing causes, is written in each module: `modules/<module>/events.md`, in the form of
