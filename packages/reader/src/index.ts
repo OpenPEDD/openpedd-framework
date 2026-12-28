@@ -33,6 +33,8 @@ export type { DefiningStage, Delivery, Derivation } from './model/derivations.js
 export { DELIVERIES, DERIVATIONS, neededBy, reaches, stageOf } from './model/derivations.js';
 export type { EntitiesDraft, TablesDraft } from './model/drafts.js';
 export { draftEntities, draftTables } from './model/drafts.js';
+export type { EventEffect, ProductEvent, ProductEvents } from './model/events.js';
+export { closedBy, EVENT_DOES, readEvents, toldEvents } from './model/events.js';
 export type { FlowForm, FormEnd, FormPath, FormStep } from './model/flow-form.js';
 export { flowForm } from './model/flow-form.js';
 export type {
@@ -66,7 +68,7 @@ export type { DiffInput, KindDiff, ViewsDiff } from './views/diff.js';
 export { diffViews } from './views/diff.js';
 export { localesOf } from './views/glossary.js';
 export type { ViewsData } from './views/index.js';
-export { firstView, KINDS, renderViews, scopeView, toMermaid, VIEWS_FORMAT, viewData } from './views/index.js';
+export { firstView, KINDS, OPTIONAL, renderViews, scopeView, toMermaid, VIEWS_FORMAT, viewData } from './views/index.js';
 export type { MermaidInput } from './views/mermaid.js';
 export type { MountData, Mounted, MountOptions, Navigation } from './views/mount.js';
 export type { Localizable, Names } from './views/names.js';
@@ -75,4 +77,4 @@ export type { OpenAt, RenderViewsOptions } from './views/render.js';
 export type { Scope, ScopeInput } from './views/scope.js';
 export type { Approval, ApprovedIn, Owner, Piece as StagePiece, PieceState, Stage, StageRead, StageState, Stages } from './views/stages.js';
 export { PIECE_STATES, readStages, STAGE_STATES, STAGES } from './views/stages.js';
-export const VERSION = '0.33.0';
+export const VERSION = '0.34.0';

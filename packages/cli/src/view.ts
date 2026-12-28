@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, watch, writeFileSync } f
 import { createServer } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
 import type { OpenAt, ViewsData } from '@openpedd/reader';
-import { firstView, KINDS, localizeViews, readSpec, renderViews, scopeView, toMermaid, viewData } from '@openpedd/reader';
+import { firstView, KINDS, localizeViews, OPTIONAL, readSpec, renderViews, scopeView, toMermaid, viewData } from '@openpedd/reader';
 
 export type { OpenAt, ViewsData };
 
@@ -159,7 +159,8 @@ export async function watchViews(
 /** The arguments of `pedd view [<kind> [<id>]]`, checked. */
 export function viewTarget(rest: string[], opts: { format?: string; depth?: string; [flag: string]: string | boolean | undefined }): ViewTarget {
   const [kind, ...id] = rest;
-  if (kind && !KINDS.includes(kind)) throw new ViewError(`pedd view: no view named "${kind}". The views: ${KINDS.join(', ')}`);
+  if (kind && ![...KINDS, ...OPTIONAL].includes(kind))
+    throw new ViewError(`pedd view: no view named "${kind}". The views: ${[...KINDS, ...OPTIONAL].join(', ')}`);
   if (opts.format && opts.format !== 'mermaid') throw new ViewError(`pedd view: --format ${opts.format}: the one format is mermaid`);
   if (opts.format && !kind) throw new ViewError('pedd view --format mermaid prints one view: name it, pedd view <kind> [id] --format mermaid');
   return { kind: kind || null, id: id.join(' ') || null, depth: Number(opts.depth) || 1 };

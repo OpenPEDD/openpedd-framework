@@ -12,6 +12,7 @@ import { backup, stampOf } from './lib/backup.js';
 import { PeddError } from './lib/errors.js';
 import { gitOut } from './lib/git.js';
 import { VERSION } from './lib/version.js';
+import { PIECES, pieceWrites } from './options.js';
 import type { Member, ProductSignals, Recommended } from './team.js';
 import { ANALYTICS_DEPS, guessLogin, proposeRoles, ROLES, recommendRoles, SCREEN_DEPS, teamOf, teamYaml, uncovered } from './team.js';
 
@@ -28,6 +29,8 @@ export interface InitOptions {
   project?: string;
   language?: string;
   locales?: string[];
+  /** The optional pieces to bring (DEC-82); asked one by one when nothing is said. */
+  with?: string[];
   /** The template's folder; the one this CLI carries by default. */
   template?: string;
   now?: Date;
@@ -51,6 +54,8 @@ export interface InitReport {
   written: { path: string; action: 'create' | 'change' }[];
   kept: string[];
   gaps: string[];
+  /** The optional pieces it brought (DEC-82), and those left out, which `pedd add` brings later. */
+  options: { added: string[]; left: string[] };
   notRun: NotRun[];
   branch: string | null;
   /** The folder git runs hooks from, once init pointed it there (DEC-54); null when it did not. */
@@ -442,6 +447,7 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
     written: [],
     kept: [],
     gaps: [],
+    options: { added: [], left: [] },
     notRun: [],
     branch: null,
     hooks: null,
@@ -466,6 +472,8 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
     return report;
   }
   const newProduct = report.situation === 'new';
+  const wrong = (opts.with ?? []).filter((p) => !(p in PIECES));
+  if (wrong.length) throw new InitError(`${wrong.join(', ')} is no optional piece: ${Object.keys(PIECES).join(', ')}`);
 
   // Uncommitted changes: warn and ask; with --yes, stop unless --allow-dirty (FR-WSP-10).
   if (!hasGit()) report.notRun.push({ step: 'uncommitted changes', why: 'git is not installed' });
@@ -554,6 +562,11 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
     report.gaps.push(
       `the tables are in SQL (${inSql}) with no ORM: move them to Drizzle (ARCH-33), so they are read and compared with the entities; until then they are not comparable`,
     );
+  // The optional pieces: what only some products need (FR-WSP-21).
+  for (const [name, piece] of Object.entries(PIECES)) {
+    const yes = opts.with ? opts.with.includes(name) : /^(y|s)/i.test(await prompt(`${piece.asks}?`, 'no'));
+    report.options[yes ? 'added' : 'left'].push(name);
+  }
   // The team: the roles the product needs, recommended; who holds each, asked (FR-WSP-17, FR-WSP-18).
   const recommended = recommendRoles(productSignals(root, newProduct ? [] : components, newProduct, locales));
   const writesWorkspace = !existsSync(join(root, 'workspace.yaml'));
@@ -577,7 +590,7 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
   for (const source of filesUnder(tpl)) {
     // A packed template carries each .gitignore as gitignore: npm and pnpm never pack the dotfile.
     const path = source.replace(/(^|\/)gitignore$/, '$1.gitignore');
-    if (['AGENTS.md', 'CLAUDE.md'].includes(path)) continue;
+    if (['AGENTS.md', 'CLAUDE.md'].includes(path) || path.startsWith('options/')) continue;
     if (!newProduct && !SPEC_PART(path, specDir)) continue;
     const target = join(root, path);
     if (existsSync(target)) {
@@ -586,6 +599,19 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
     }
     // The template holds text only: guides, configs and scripts.
     writes.push({ path, action: 'create', before: null, after: fromTemplate(path, readFileSync(join(tpl, source), 'utf8'), answers, newProduct) });
+  }
+
+  // Each optional piece, over what is there and what init is about to write.
+  for (const name of report.options.added) {
+    const now = (p: string) => writes.find((w) => w.path === p)?.after ?? (existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : null);
+    for (const w of pieceWrites(name, tpl, specDir, now)) {
+      const mine = writes.find((x) => x.path === w.path);
+      if (mine) mine.after = w.after;
+      else {
+        writes.push({ ...w, action: w.before === null ? 'create' : 'change' });
+        report.kept = report.kept.filter((p) => p !== w.path);
+      }
+    }
   }
 
   // OpenPEDD's block in the agents' instructions, between its markers (FR-WSP-06).
@@ -757,6 +783,8 @@ export function reportText(r: InitReport): string[] {
   }
   if (r.kept.length) out.push(`Kept as they are (${r.kept.length}): ${r.kept.slice(0, 12).join(', ')}${r.kept.length > 12 ? ', …' : ''}`);
   if (r.gaps.length) out.push('', 'What it lacks, to plan:', ...r.gaps.map((g) => `  · ${g}`));
+  if (r.options.added.length) out.push('', 'Optional pieces:', ...r.options.added.map((n) => `  · ${n}: ${PIECES[n].next}`));
+  if (r.options.left.length) out.push('', `Left out, to add when needed: ${r.options.left.map((n) => `pedd add ${n}`).join(', ')}`);
   if (r.hooks) out.push('', `Before each push, git runs CI's checks (${r.hooks}/pre-push).`);
   if (r.team.recommended.length) {
     out.push('', 'The team (ENT-24):');

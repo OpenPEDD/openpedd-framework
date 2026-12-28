@@ -1,10 +1,12 @@
 // The commands of `pedd`, in the order `pedd help` lists them. A new command is a file of commands/ and a line here.
+import { addCommand } from './add.js';
 import { affectedCommand } from './affected.js';
 import { branchCommand } from './branch.js';
 import { checkCommand } from './check.js';
 import type { Command } from './command.js';
 import { compareCommand } from './compare.js';
 import { draftCommand } from './draft.js';
+import { eventsCommand } from './events.js';
 import { initCommand } from './init.js';
 import { installCommand } from './install.js';
 import { lockCommand } from './lock.js';
@@ -27,7 +29,9 @@ export const COMMANDS: Command[] = [
   statusCommand,
   rulesCommand,
   taskCommand,
+  eventsCommand,
   initCommand,
+  addCommand,
   branchCommand,
   stepCommand,
   timeCommand,

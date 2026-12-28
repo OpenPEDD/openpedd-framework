@@ -1,0 +1,116 @@
+// The optional pieces of a project (DEC-82): what only some products need. `pedd init` asks for each, and `pedd add` brings
+// one to a project already on OpenPEDD. A piece is its files in the template's options/<piece>/, its rules in the
+// project's Additional Rules, and its line in workspace.yaml.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Piece {
+  /** What `init` asks: yes or no. */
+  asks: string;
+  /** Its lines in workspace.yaml. */
+  workspace: string;
+  /** Its rows of Additional Rules: rule, stage, applies to, leaves, proved by, decided in. */
+  rules: string[][];
+  /** Its row in the index of architecture documents. */
+  index: string;
+  next: string;
+}
+
+const ARCH = '[`ARCH-39`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/events.md)';
+export const PIECES: Record<string, Piece> = {
+  events: {
+    asks: 'Does the product tell people what happens, or do things by itself when something does: notifications, tasks, mails? Adds the events piece (yes or no)',
+    workspace: 'events: { told_by: happened }            # the one function that tells what happened (ARCH-39)',
+    rules: [
+      [
+        'Every event is written',
+        'specify',
+        'every',
+        "Each thing that happens in what is defined has its row in its module's `events.md`: when, who makes it happen, and what it causes, to whom and when",
+        'The check `events`: no problem',
+        ARCH,
+      ],
+      [
+        'One way to tell it',
+        'build',
+        'action, job, service',
+        'What happens is told once, by the one function that does it, in the same transaction. No notification, task of the system or mail is written anywhere else',
+        'A test of each event: what it causes, once, also when it is told twice',
+        ARCH,
+      ],
+      [
+        'Every event is told',
+        'verify',
+        'action, job, service',
+        'The code tells each event of the development',
+        'The list `pedd events --missing`: none of them',
+        ARCH,
+      ],
+    ],
+    index: '| [Events](events.md) | — | How what happens is told, and what this project decided about it; the list is in each module |',
+    next: 'write what happens in each module, in its `events.md`: /specify asks for it, and `pedd events` lists it',
+  },
+};
+
+/** The file each piece adds a line to, when the project has it. */
+const at = (spec: string) => ({ rules: `${spec}/foundations/architecture/rules.md`, index: `${spec}/foundations/architecture/README.md` });
+const HEAD = '| Rule | Stage | Applies to | Leaves | Proved by | Decided in |';
+
+/** The rows a table lacks, at its end; the table itself, under its heading, when the document has none. */
+function withRules(text: string, rows: string[][]): string {
+  const lines = text.split('\n');
+  const head = lines.findIndex((l) => /^\|\s*Rule\s*\|\s*Stage\s*\|\s*Applies to\s*\|/i.test(l));
+  const mine = rows.filter((r) => !lines.some((l) => l.startsWith(`| ${r[0]} |`))).map((r) => `| ${r.join(' | ')} |`);
+  if (!mine.length) return text;
+  if (head < 0) return `${text.trimEnd()}\n\n## Additional Rules\n\n${HEAD}\n|---|---|---|---|---|---|\n${mine.join('\n')}\n`;
+  let end = head + 1;
+  while (lines[end]?.startsWith('|')) end++;
+  lines.splice(end, 0, ...mine);
+  return lines.join('\n');
+}
+
+const filesUnder = (dir: string, base = ''): string[] =>
+  existsSync(dir)
+    ? readdirSync(dir)
+        .sort()
+        .flatMap((n) => (statSync(join(dir, n)).isDirectory() ? filesUnder(join(dir, n), `${base}${n}/`) : [`${base}${n}`]))
+    : [];
+
+/**
+ * What a piece writes: each file with its text before (null: new) and after. What is already there stays.
+ *
+ * @param read  the text a path has now, or will have once `init` writes; null when there is none.
+ */
+export function pieceWrites(
+  name: string,
+  template: string,
+  spec: string,
+  read: (path: string) => string | null,
+): { path: string; before: string | null; after: string }[] {
+  const piece = PIECES[name];
+  const out: { path: string; before: string | null; after: string }[] = [];
+  const put = (path: string, before: string | null, after: string) => {
+    if (after !== before) out.push({ path, before, after });
+  };
+  const dir = join(template, 'options', name);
+  for (const f of filesUnder(dir)) {
+    const path = f.replace(/^spec\//, `${spec}/`);
+    if (read(path) === null) put(path, null, readFileSync(join(dir, f), 'utf8'));
+  }
+  const { rules, index } = at(spec);
+  const now = read(rules) ?? readFileSync(join(template, 'spec/foundations/architecture/rules.md'), 'utf8');
+  put(rules, read(rules), withRules(now, piece.rules));
+  const list = read(index);
+  if (list && !list.includes('](events.md)')) {
+    const lines = list.split('\n');
+    const row = lines.findIndex((l) => l.startsWith('|') && l.includes('](rules.md)'));
+    if (row >= 0) {
+      lines.splice(row + 1, 0, piece.index);
+      put(index, list, lines.join('\n'));
+    }
+  }
+  const ws = read('workspace.yaml');
+  const key = piece.workspace.match(/^\w+/)![0];
+  if (ws !== null && !new RegExp(`^${key}:`, 'm').test(ws)) put('workspace.yaml', ws, `${ws.trimEnd()}\n\n${piece.workspace}\n`);
+  return out;
+}

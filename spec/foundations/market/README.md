@@ -2,8 +2,8 @@
 title: Market
 description: How market documents are written — outside facts that expire
 owner: Kevin
-version: "1.38"
-updated: "2026-12-27"
+version: "1.39"
+updated: "2026-12-28"
 ---
 
 **Market holds what we measured outside**: competitors, tools, market size, studies, prices others
@@ -57,6 +57,7 @@ a market document carries the date it was surveyed and is reviewed when it goes 
 | [Glossaries and business rules](glossary-and-rules.md) | `MKT-43` | What a term and a business rule carry, how names no longer used are handled, and what tools check alone |
 | [Code checks and safeguards](code-checks.md) | `MKT-44` | What the fixed checks of a code review cost and allow, how a vulnerability is reported, and how a database is copied before a migration |
 | [Task checklists](task-checklists.md) | `MKT-47` | How tools attach a project's rules to each task, and who checks them |
+| [Events and what they cause](events.md) | `MKT-48` | How events, automations and notifications are described and sent, and what each guarantees |
 | [Definition status and architecture research](architecture-research.md) | `MKT-46` | How tools say what is left to define in a change, and how they research its architecture |
 | [One place per datum](one-place-per-datum.md) | `MKT-45` | Actions apart from who may do them, modules against screens, where display formats live, and how tools detect what is written twice |
 

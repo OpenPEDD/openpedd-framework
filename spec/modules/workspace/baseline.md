@@ -2,8 +2,8 @@
 title: Baseline
 description: What every project starts with, as a versioned baseline, and how a product already built keeps up with it
 owner: Kevin
-version: "1.6"
-updated: "2026-12-20"
+version: "1.7"
+updated: "2026-12-28"
 status: draft
 ---
 
@@ -36,6 +36,14 @@ has it**.
 | Safety | `--dry-run`, backups, secrets denied | Required | [workspace](prd.md#writing-safely) |
 | Branches and tracker | One branch, one issue and one PR per change, the branch cut by `pedd branch`, the tasks as commits | Required | [`ARCH-06`](../../foundations/architecture/branches.md) · [`ARCH-15`](../../foundations/architecture/tracker.md) |
 | Pipeline | The moments of the pipeline, and the judges on every PR | Required | [`ARCH-11`](../../foundations/architecture/pipeline.md) |
+
+### Optional pieces [#optional-pieces]
+
+What only some products need: `init` asks for each, `--with` names them, and `pedd add` brings one later. Without it, nothing is missing.
+
+| Piece | Brings | Asked | Defined in |
+|---|---|---|---|
+| `events` | The document of how what happens is told, three Additional Rules, and the checks of the list | If the product tells people what happens, or does things by itself | [`ARCH-39`](../../foundations/architecture/events.md) |
 
 ## The version [#the-version]
 
