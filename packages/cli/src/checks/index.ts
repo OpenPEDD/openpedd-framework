@@ -9,6 +9,7 @@ import { complete } from './complete.js';
 import { coverage } from './coverage.js';
 import { criteria } from './criteria.js';
 import { diagrams } from './diagrams.js';
+import { events } from './events.js';
 import { frontmatter } from './frontmatter.js';
 import { items } from './items.js';
 import { links } from './links.js';
@@ -70,6 +71,8 @@ export interface CheckOptions {
   locked?: LockedTest[] | null;
   /** For `coverage`: what the branch changed since it left the base; null skips the check. */
   affected?: Affected | null;
+  /** For `events`: the events the code tells, each with where; null skips what compares them. */
+  told?: Map<string, string> | null;
   /** For `commits`: the commits the change adds, merges aside; null skips the check. */
   commits?: CommitTitle[] | null;
 }
@@ -92,6 +95,7 @@ export interface Context {
   team: unknown;
   commits: CommitTitle[] | null;
   affected: Affected | null;
+  told: Map<string, string> | null;
   locales: string[];
   inCode: string[];
 }
@@ -122,6 +126,7 @@ export const ALL: Check[] = [
   coverage,
   loose,
   tasks,
+  events,
   team,
   commits,
 ];
@@ -156,6 +161,7 @@ export function runChecks(
     team = null,
     commits = null,
     affected = null,
+    told = null,
     locales = [],
     inCode = [],
   }: CheckOptions = {},
@@ -165,7 +171,7 @@ export function runChecks(
     if (!check) throw new Error(`unknown check "${name}": ${CHECKS.join(', ')}`);
     return {
       name,
-      ...check.run(model, { root: root as string, spec, budgets, before, loose, tests, locked, team, commits, affected, locales, inCode }),
+      ...check.run(model, { root: root as string, spec, budgets, before, loose, tests, locked, team, commits, affected, told, locales, inCode }),
     };
   });
 }

@@ -6,7 +6,7 @@ import type { Command, Io } from './command.js';
 import { green, options, yellow } from './command.js';
 
 async function initCmd(args: string[], io: Io): Promise<number> {
-  const { opts } = options(args, ['project', 'language', 'locales', 'root'], ['yes', 'json', 'dry-run', 'allow-dirty']);
+  const { opts } = options(args, ['project', 'language', 'locales', 'with', 'root'], ['yes', 'json', 'dry-run', 'allow-dirty']);
   const now = new Date();
   const report = await init(
     {
@@ -19,6 +19,12 @@ async function initCmd(args: string[], io: Io): Promise<number> {
       language: opts.language,
       locales: opts.locales
         ? String(opts.locales)
+            .split(',')
+            .map((x) => x.trim())
+            .filter(Boolean)
+        : undefined,
+      with: opts.with
+        ? String(opts.with)
             .split(',')
             .map((x) => x.trim())
             .filter(Boolean)
@@ -45,11 +51,12 @@ async function initCmd(args: string[], io: Io): Promise<number> {
 export const initCommand: Command = {
   name: 'init',
   usage: `  pedd init [--yes] [--json] [--dry-run] [--allow-dirty] [--project <name>] [--language <code>]
-            [--locales es,pt] [--root <dir>]
+            [--locales es,pt] [--with <piece>,…] [--root <dir>]
       Takes a folder to a project ready for specify or map (modules/workspace/init.md): an empty one
       gets the whole template, a running product only the spec's part, its own files kept. Writes only
       what is missing, the agents' block between its markers after a backup, and .pedd/manifest.json.
       --dry-run prints each file and its difference; --yes takes the proposals; --json prints the report.
+      --with events brings an optional piece without asking: what happens in the product and what it causes.
       It installs the human clock too: the UserPromptSubmit hook in .claude/settings.json,
       .pedd/hooks/human.mjs and the union merge for .pedd/trace/events.jsonl.`,
   run: initCmd,

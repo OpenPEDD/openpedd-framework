@@ -456,6 +456,7 @@ test("pedd init prints the base's protection and runs none of it: merge commits 
     written: [],
     kept: [],
     gaps: [],
+    options: { added: [], left: ['events'] },
     notRun: [],
     branch: 'dev',
     hooks: null,

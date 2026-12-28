@@ -12,6 +12,7 @@ import * as context from './context.js';
 import * as dataModel from './data-model.js';
 import * as decisions from './decisions.js';
 import * as entities from './entities.js';
+import * as events from './events.js';
 import * as glossary from './glossary.js';
 import type { Names } from './names.js';
 import * as prd from './prd.js';
@@ -26,6 +27,8 @@ import * as useCases from './use-cases.js';
 
 /** The kinds, in the order the page lists them ([views](spec/modules/views/prd.md#the-views), DEC-47). */
 export const KINDS = ['stages', 'entities', 'data-model', 'states', 'activity', 'sequence', 'security', 'context', 'prd', 'glossary'];
+/** Kinds only some products have (DEC-82): with nothing written, the view is not there. */
+export const OPTIONAL = ['events'];
 /** Kinds built only for their loose items: their checks stay in `pedd check`, their views are gone (DEC-47). */
 export const CHECK_ONLY = ['decisions', 'business', 'use-cases', 'rules', 'stories', 'risks'];
 /** What each view module gives: its view and the loose items it found. */
@@ -62,6 +65,7 @@ const BUILDERS: Record<string, Builder> = {
   rules,
   stories,
   risks,
+  events,
 } as unknown as Record<string, Builder>;
 
 /** The format of `views.json`; a change to its shape is a major of the reader (ARCH-20). */
@@ -75,6 +79,7 @@ function viewOfPath(c: Prep, path: string): string {
   if (rel.startsWith('foundations/domain/')) return 'entities';
   if (rel === 'foundations/business-map/stories.md') return 'stories';
   if (rel.startsWith('foundations/business-map/')) return 'business';
+  if (/^modules\/[\w-]+\/events(-[\w-]+)?\.md$/.test(rel)) return 'events';
   if (rel.startsWith('modules/')) return 'prd';
   if (rel === 'foundations/glossary.md') return 'glossary';
   if (rel === 'open/risks.md') return 'risks';
@@ -108,6 +113,10 @@ export function viewData(model: Spec, sources: ViewSources = {}): ViewsData {
     if (KINDS.includes(kind)) views[kind] = view;
     all.push(...found);
   }
+  for (const kind of OPTIONAL) {
+    const { view } = BUILDERS[kind].build(model, sources);
+    if (!view.empty) views[kind] = view;
+  }
   // An ID cited and defined nowhere, once per item that cites it.
   const seen = new Set<string>();
   for (const x of c.ids.cited) {
@@ -128,7 +137,7 @@ export function viewData(model: Spec, sources: ViewSources = {}): ViewsData {
   }
   all.sort(
     (a, b) =>
-      cmp([...KINDS, ...CHECK_ONLY].indexOf(a.view), [...KINDS, ...CHECK_ONLY].indexOf(b.view)) ||
+      cmp([...KINDS, ...OPTIONAL, ...CHECK_ONLY].indexOf(a.view), [...KINDS, ...OPTIONAL, ...CHECK_ONLY].indexOf(b.view)) ||
       cmp(a.at, b.at) ||
       a.line - b.line ||
       cmp(a.kind, b.kind) ||
@@ -149,7 +158,8 @@ export function viewData(model: Spec, sources: ViewSources = {}): ViewsData {
 }
 
 /** The view a page opens on: the first with loose items, or `context` (F1.3). */
-export const firstView = (data: Pick<ViewsData, 'loose'>): string => KINDS.find((k) => data.loose.some((l) => l.view === k)) ?? 'context';
+export const firstView = (data: Pick<ViewsData, 'loose'>): string =>
+  [...KINDS, ...OPTIONAL].find((k) => data.loose.some((l) => l.view === k)) ?? 'context';
 
 export { toMermaid } from './mermaid.js';
 export { renderViews } from './render.js';

@@ -2,9 +2,9 @@
 title: Artifacts
 description: Every artifact of an OpenPEDD project — what it defines, where it lives, who writes it and how
 owner: <owner>
-version: "1.6"
-updated: "2026-12-27"
-source: spec/foundations/artifacts.md@2.4
+version: "1.7"
+updated: "2026-12-28"
+source: spec/foundations/artifacts.md@2.5
 ---
 
 Every kind of artifact a project has, in one table. **Each one defines one thing, and only that.**
@@ -20,9 +20,10 @@ How each is written in detail lives in the guide of its folder (*How* column).
 | Entity | What a concept is: fields, states, transitions | `foundations/domain/` | `ENT-nn` | `specify` | 2,000 | [Domain](domain/index.md) |
 | Rule | What every module or document must follow | `foundations/rules/` | `RULE-nn` | `specify` | 2,000 per file | [Rules](rules/README.md) |
 | Glossary | What each thing is called, in code and on screen | `foundations/glossary.md` | — | `specify` | 4,000 | [Glossary](glossary.md) |
-| Other foundations | Business map, brand, voice, security, quality, integrations, pipeline, tracking plan, test data | `foundations/<name>/` | `PRC` · `SEC` · `INT` · `EVT` | `specify` | 2,000 | [`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md) |
+| Other foundations | Business map, brand, voice, security, quality, integrations, pipeline, tracking plan, test data | `foundations/<name>/` | `PRC` · `SEC` · `INT` | `specify` | 2,000 | [`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md) |
 | Architecture document | How the product is built and run | `foundations/architecture/` | `ARCH-nn` | `architect` | 2,000 | [Architecture](architecture/README.md) |
 | PRD | What a module does: frame, flows, functional and non-functional requirements, criteria, permissions | `modules/<module>/` | `FR` · `NFR` · `AC` | `specify` | 4,000 | [Modules](../modules/README.md) |
+| Events (optional) | What happens in a module and what each thing causes | `modules/<module>/events.md` | `EVT-nn` | `specify` | 4,000 | [`ARCH-39`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/events.md) |
 | Decision | The answer to a question, and why | `decisions/` | `DEC-nn` | `specify` · `verify` | 1,000 | [Decisions](../decisions/README.md) |
 | Architecture decision | A technical choice: context, options, decision, consequences | `decisions/` | `ADR-nn` | `architect` | 1,000 | [Decisions](../decisions/README.md) |
 

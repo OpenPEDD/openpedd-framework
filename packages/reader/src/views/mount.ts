@@ -109,7 +109,7 @@ export function mountViews(root: Element, data: MountData, opts?: MountOptions |
   data = localizeViews(raw, locale);
   const useHash = options.hash !== false;
   if (options.sourceBase == null) options = { ...options, sourceBase: '' };
-  const KINDS = ['stages', 'entities', 'data-model', 'states', 'activity', 'sequence', 'security', 'context', 'prd', 'glossary'];
+  const KINDS = ['stages', 'entities', 'data-model', 'states', 'activity', 'sequence', 'security', 'context', 'prd', 'glossary', 'events'];
   const SHOWS0: Record<string, string> = {
     stages: 'The stages of the work with the client: where it stands, what each delivers, what is missing and what is next',
     entities: 'Each entity with its fields, its relations, and the modules that use it',
@@ -123,6 +123,7 @@ export function mountViews(root: Element, data: MountData, opts?: MountOptions |
       'Each flow that talks to an outside service or runs asynchronously: its parties, its messages in order, and what happens when one fails',
     prd: 'Modules and their PRDs; a PRD opens to its flows, use cases, transitions, requirements and criteria',
     glossary: 'Every name: what it is, how it is said, and where it is defined',
+    events: 'Everything that happens in the product, and what each thing causes: tasks, notifications, mails and the rest',
   };
   const SHOWS = Object.fromEntries(Object.entries(SHOWS0).map(([k, v]) => [k, L(`shows.${k}`, v)]));
   const TITLES: Record<string, string> = { prd: L('kind.prd', 'PRDs'), 'data-model': L('kind.data-model', 'Data model') };
