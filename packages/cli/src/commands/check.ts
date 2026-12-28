@@ -8,7 +8,7 @@ import { ALL, CHECKS, readLock, readTests, runChecks } from '../checks/index.js'
 import { Git, gitOut } from '../lib/git.js';
 import type { Workspace, WorkspaceData } from '../lib/workspace.js';
 import { parseYaml, readWorkspace } from '../lib/workspace.js';
-import { changedPaths, filesAt, heldInCode, schemaSources, toldBy, viewSources } from '../sources.js';
+import { changedPaths, emittedIn, filesAt, heldInCode, schemaSources, viewSources } from '../sources.js';
 import type { Command, Io } from './command.js';
 import { green, options, red, yellow } from './command.js';
 
@@ -75,7 +75,7 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
   const locked = only.includes('locked') ? readLock(root) : null;
   const commits = only.includes('commits') ? commitsSince(root, against) : null;
   // The code is read only for a product that has events.
-  const told = only.includes('events') && readEvents(model).events.length ? toldBy(root, ws) : null;
+  const emitted = only.includes('events') && readEvents(model).events.length ? emittedIn(root, ws) : null;
   // What workspace.yaml `views` reads from the code is not missing in the spec (ENT-02).
   const inCode = heldInCode(root, ws);
   const results = runChecks(model, {
@@ -90,7 +90,7 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     team: ws.data.team,
     commits,
     affected: opts.against && only.includes('coverage') ? affectedBy(root, ws, against, model) : null,
-    told,
+    emitted,
     locales: localesOf(ws.data),
     inCode,
   });

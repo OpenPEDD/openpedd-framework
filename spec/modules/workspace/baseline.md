@@ -43,7 +43,7 @@ What only some products need: `init` asks for each, `--with` names them, and `pe
 
 | Piece | Brings | Asked | Defined in |
 |---|---|---|---|
-| `events` | The document of how what happens is told, three Additional Rules, and the checks of the list | If the product tells people what happens, or does things by itself | [`ARCH-39`](../../foundations/architecture/events.md) |
+| `events` | The document of how what happens is emitted, three Additional Rules, and the checks of the list | If the product tells people what happens, or does things by itself | [`ARCH-39`](../../foundations/architecture/events.md) |
 
 ## The version [#the-version]
 

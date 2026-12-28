@@ -20,34 +20,34 @@ const ARCH = '[`ARCH-39`](https://github.com/openpedd/openpedd/blob/main/spec/fo
 export const PIECES: Record<string, Piece> = {
   events: {
     asks: 'Does the product tell people what happens, or do things by itself when something does: notifications, tasks, mails? Adds the events piece (yes or no)',
-    workspace: 'events: { told_by: happened }            # the one function that tells what happened (ARCH-39)',
+    workspace: 'events: { emitter: emitEvent }            # the one function that says something happened (ARCH-39)',
     rules: [
       [
         'Every event is written',
         'specify',
         'every',
-        "Each thing that happens in what is defined has its row in its module's `events.md`: when, who makes it happen, and what it causes, to whom and when",
+        "Each thing that happens in what is defined has its row in its module's `events.md`: its trigger, its actor, its subject and its rules",
         'The check `events`: no problem',
         ARCH,
       ],
       [
-        'One way to tell it',
+        'One way to emit it',
         'build',
         'action, job, service',
-        'What happens is told once, by the one function that does it, in the same transaction. No notification, task of the system or mail is written anywhere else',
-        'A test of each event: what it causes, once, also when it is told twice',
+        'What happens is emitted once, by the function that does it, in the same transaction. No notification, task of the system or email is written anywhere else, and the database refuses it',
+        'A test of each event: what its rules say, once, also when it is emitted twice; and one that writes past the engine, refused',
         ARCH,
       ],
       [
-        'Every event is told',
+        'Every event is emitted',
         'verify',
         'action, job, service',
-        'The code tells each event of the development',
+        'The code emits each event of the development',
         'The list `pedd events --missing`: none of them',
         ARCH,
       ],
     ],
-    index: '| [Events](events.md) | — | How what happens is told, and what this project decided about it; the list is in each module |',
+    index: '| [Events](events.md) | — | How what happens is emitted, and what this project decided about it; the list is in each module |',
     next: 'write what happens in each module, in its `events.md`: /specify asks for it, and `pedd events` lists it',
   },
 };

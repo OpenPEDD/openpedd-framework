@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import type { SchemaSource, ViewSources } from '@openpedd/reader';
-import { schemaFiles, schemaFolders, toldEvents } from '@openpedd/reader';
+import { emittedEvents, schemaFiles, schemaFolders } from '@openpedd/reader';
 
 export type { ViewSources };
 
@@ -98,9 +98,9 @@ export function codeFiles(root: string, { migrations = false } = {}): Map<string
   return out;
 }
 
-/** The events the code tells, each with where (ARCH-39): in the migrations too, where a function in SQL may tell one. */
-export const toldBy = (root: string, ws: Workspace): Map<string, string> =>
-  toldEvents(codeFiles(root, { migrations: true }), String(ws.data.events?.told_by ?? 'happened'));
+/** The events the code emits, each with where (ARCH-39): in the migrations too, where a function in SQL may emit one. */
+export const emittedIn = (root: string, ws: Workspace): Map<string, string> =>
+  emittedEvents(codeFiles(root, { migrations: true }), String(ws.data.events?.emitter ?? 'emitEvent'));
 
 /** The items the code holds, as `views` of workspace.yaml says: not written in the spec is not missing (ENT-02). */
 export function heldInCode(root: string, ws: Workspace): string[] {

@@ -33,8 +33,8 @@ export type { DefiningStage, Delivery, Derivation } from './model/derivations.js
 export { DELIVERIES, DERIVATIONS, neededBy, reaches, stageOf } from './model/derivations.js';
 export type { EntitiesDraft, TablesDraft } from './model/drafts.js';
 export { draftEntities, draftTables } from './model/drafts.js';
-export type { EventEffect, ProductEvent, ProductEvents } from './model/events.js';
-export { closedBy, EVENT_DOES, readEvents, toldEvents } from './model/events.js';
+export type { EventDefinition, EventRule, ProductEvents, Timing } from './model/events.js';
+export { completedBy, EVENT_ACTIONS, emittedEvents, readEvents, ruleSays, timingOf } from './model/events.js';
 export type { FlowForm, FormEnd, FormPath, FormStep } from './model/flow-form.js';
 export { flowForm } from './model/flow-form.js';
 export type {

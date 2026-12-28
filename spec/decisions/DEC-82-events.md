@@ -16,10 +16,11 @@ and nobody could say what a product tells, to whom, or what was missing.
 | Decided | Why |
 |---|---|
 | **One list of events, each with what it causes**, in the module where it happens ([`ARCH-39`](../foundations/architecture/events.md)) | It is read and approved before it is built, like a requirement |
-| **One function tells them, on the server; the screen only asks for the action** | Whatever way it is done, the same follows |
+| **One function emits them, on the server; the screen only asks for the action** | Whatever way it is done, the same follows |
 | **Event, condition and action, as data; what goes out, through an outbox** ([`MKT-48`](../foundations/market/events.md)) | Known patterns: one more event changes no code but its own |
-| **`pedd check` fails on an event the code tells and nobody wrote** | A list nobody checks stops being true |
-| **`EVT` is their ID**; the tracking plan names the same events, with `track` | One name for one thing |
+| **`pedd check` fails on an event the code emits and nobody wrote** | A list nobody checks stops being true |
+| **`EVT` is their ID**; the tracking plan names the same events, with `track_metric` | One name for one thing |
+| **The names are those of the industry**: trigger, actor, subject, condition, action; and CloudEvents for what is kept. Asked by Kevin, 2026-12-28 | Who comes to it already knows them |
 | **It is optional**, the first piece that is: `pedd init` asks, `pedd add` brings it later | A product that tells nobody anything would carry an empty document |
 | **It is no item of the definition** ([`ARCH-24`](../foundations/architecture/definition-map.md#when-something-is-an-item)) | An item applies to any project |
 | **OpenPEDD Cloud shows the list, and runs none of it** | A client's product cannot depend on ours to send its mails |

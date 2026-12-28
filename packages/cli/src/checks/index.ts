@@ -72,7 +72,7 @@ export interface CheckOptions {
   /** For `coverage`: what the branch changed since it left the base; null skips the check. */
   affected?: Affected | null;
   /** For `events`: the events the code tells, each with where; null skips what compares them. */
-  told?: Map<string, string> | null;
+  emitted?: Map<string, string> | null;
   /** For `commits`: the commits the change adds, merges aside; null skips the check. */
   commits?: CommitTitle[] | null;
 }
@@ -95,7 +95,7 @@ export interface Context {
   team: unknown;
   commits: CommitTitle[] | null;
   affected: Affected | null;
-  told: Map<string, string> | null;
+  emitted: Map<string, string> | null;
   locales: string[];
   inCode: string[];
 }
@@ -161,7 +161,7 @@ export function runChecks(
     team = null,
     commits = null,
     affected = null,
-    told = null,
+    emitted = null,
     locales = [],
     inCode = [],
   }: CheckOptions = {},
@@ -171,7 +171,7 @@ export function runChecks(
     if (!check) throw new Error(`unknown check "${name}": ${CHECKS.join(', ')}`);
     return {
       name,
-      ...check.run(model, { root: root as string, spec, budgets, before, loose, tests, locked, team, commits, affected, told, locales, inCode }),
+      ...check.run(model, { root: root as string, spec, budgets, before, loose, tests, locked, team, commits, affected, emitted, locales, inCode }),
     };
   });
 }
