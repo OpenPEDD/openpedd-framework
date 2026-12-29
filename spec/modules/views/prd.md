@@ -2,8 +2,8 @@
 title: views
 description: pedd view — every project's spec drawn as maps, generated on every change, and the check that fails on what is loose
 owner: Kevin
-version: "1.21"
-updated: "2026-12-22"
+version: "1.22"
+updated: "2026-12-29"
 status: draft
 ---
 
@@ -153,7 +153,7 @@ its view and listed by `pedd check`. **A module listed `unmapped` in the modules
 | `FR-VEW-09.AC1` | A PR adding an entity no PRD cites | `pedd check` runs in CI | It fails, naming the entity as written and its file |
 | `FR-VEW-09.AC2` | A spec with an old loose decision the PR does not touch | `pedd check` runs | It passes, and lists the decision as pressure |
 | `FR-VEW-10.AC1` | A product with 13 modules, 15 PRDs and 150 requirements | The `prd` view opens; a PRD is clicked | 13 modules and 15 PRDs, no requirement; then that PRD's flows, use cases, transitions, requirements and criteria |
-| `FR-VEW-11.AC1` | An entity citing `openpedd:ENT-20`, and `references` naming `OpenPEDD/openpedd` | `pedd check` runs | Nothing loose for it; its node links to the public spec |
+| `FR-VEW-11.AC1` | An entity citing `openpedd:ENT-20`, and `references` naming `OpenPEDD/openpedd-framework` | `pedd check` runs | Nothing loose for it; its node links to the public spec |
 | `FR-VEW-12.AC1` | A requirement whose `Criteria` holds a criterion written `AC-<MOD>-nn`, a row of the criteria table | `pedd check` runs | The requirement is not loose for lacking a criterion |
 | `FR-VEW-18.AC1` | Two builds, the second with one entity more and one entity renamed | `diffViews` runs | `entities`: one node added and one changed; `security` changed where a rule cites the renamed entity; every other kind zero |
 | `FR-VEW-19.AC1` | An app that mounts the renderer with a link per node, a live state and a diff | A node is clicked | Its detail shows the app's link and the live state; added nodes are marked |

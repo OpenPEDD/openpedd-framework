@@ -2,8 +2,8 @@
 title: What OpenPEDD can do
 description: Every capability, procedure and tool of the framework in one place, for whoever wants to use it
 owner: Kevin
-version: "2.16"
-updated: "2026-12-27"
+version: "2.17"
+updated: "2026-12-29"
 ---
 
 # What OpenPEDD can do
@@ -126,7 +126,7 @@ One branch and one pull request per change ([Branches](foundations/architecture/
 
 ### Skills
 
-Installed by `pedd init`, or without the CLI with `npx skills add openpedd/openpedd`. Others publish
+Installed by `pedd init`, or without the CLI with `npx skills add openpedd/openpedd-framework`. Others publish
 theirs as [extensions](foundations/business/open-core.md#extensions).
 
 | Stage | Skills |

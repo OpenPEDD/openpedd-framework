@@ -2,8 +2,8 @@
 title: Open core
 description: BIZ-04 · What is free, what is paid, and the rule that draws the line
 owner: Kevin
-version: "1.5"
-updated: "2026-12-03"
+version: "1.6"
+updated: "2026-12-29"
 ---
 
 # BIZ-04 · Open core
@@ -43,7 +43,7 @@ and runs on the team's own subscription. The Cloud runs none ([`DEC-19`](../../d
 Someone can build their own CI job that runs `pedd status` and opens issues: that is the cost of an
 open platform, and the same line GitLab, Sentry and PostHog draw.
 
-Pricing and Cloud plans live in the private `openpedd-cloud` repo ([`DEC-11`](../../decisions/DEC-11-visibility.md)).
+Pricing and Cloud plans live in the private `openpedd/openpedd` repo ([`DEC-11`](../../decisions/DEC-11-visibility.md)).
 
 ## Extensions [#extensions]
 

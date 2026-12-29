@@ -16,7 +16,7 @@ interface Piece {
   next: string;
 }
 
-const ARCH = '[`ARCH-39`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/events.md)';
+const ARCH = '[`ARCH-39`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/events.md)';
 export const PIECES: Record<string, Piece> = {
   events: {
     asks: 'Does the product tell people what happens, or do things by itself when something does: notifications, tasks, mails? Adds the events piece (yes or no)',

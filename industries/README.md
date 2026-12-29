@@ -31,5 +31,5 @@ writes its own meaning only where the client differs.
 | Budget: 4,000 tokens per file | [`RULE-04`](../spec/foundations/rules/writing.md#rule-04) |
 
 A project links a term as
-`[industria](https://github.com/openpedd/openpedd/blob/main/industries/<industry>/glossary.md#<group>)`
+`[industria](https://github.com/openpedd/openpedd-framework/blob/main/industries/<industry>/glossary.md#<group>)`
 in its `Defined in`; the `glossary` view takes it as defined (`FR-VEW-24`).

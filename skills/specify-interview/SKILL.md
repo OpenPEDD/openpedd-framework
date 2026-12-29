@@ -77,7 +77,7 @@ words of the second:
 | Integrations | Outside services: payments, email, sign-in; and whether they already have an account with each | Client names the need; the provider is proposed. Only if there are any |
 | Seed Data | What they want to bring from before (spreadsheets, another system), and who checks it arrived right. If nothing, *not applicable* | Client |
 
-Each field, its question and what it is for are in the item's page: [Goal](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/items/goal.md#the-form), [Roles](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/items/roles.md#the-form), [Processes](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/items/processes.md#the-form), [Initial Assessment](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/items/initial-assessment.md#the-form). `pedd check --only business` says what is still missing.
+Each field, its question and what it is for are in the item's page: [Goal](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/goal.md#the-form), [Roles](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/roles.md#the-form), [Processes](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/processes.md#the-form), [Initial Assessment](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/initial-assessment.md#the-form). `pedd check --only business` says what is still missing.
 
 **New module**, one item per section of its PRD:
 

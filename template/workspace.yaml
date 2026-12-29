@@ -1,5 +1,5 @@
 # The workspace of this project: every field of ENT-16, at its default.
-# https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/workspace.md
+# https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/domain/workspace.md
 # Replace each <placeholder>; a field left at its default can stay as it is.
 
 project: <project>                      # the name, used as the repo prefix

@@ -3,12 +3,12 @@ project: openpedd
 mode: mono                              # DEC-11: spec in spec/, code and docs alongside
 language: en
 repos:
-  main: openpedd/openpedd               # this repo, public at trademark filing
+  main: openpedd/openpedd-framework     # this repo, public at trademark filing
 paths:
   spec: spec
   docs: docs                            # created at first publish
 referenced_by:
-  - openpedd/openpedd-cloud             # private; its spec references this one, never redefines it
+  - openpedd/openpedd                   # private; its spec references this one, never redefines it
 branches:                               # ARCH-06; the rest of the names at their defaults
   base: main                            # this repo lands on main
 models:

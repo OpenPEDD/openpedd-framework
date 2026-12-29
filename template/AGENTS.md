@@ -3,7 +3,7 @@
 <!-- pedd -->
 ## OpenPEDD
 
-This project's spec lives in `spec/`, written in [OpenPEDD](https://github.com/openpedd/openpedd)'s
+This project's spec lives in `spec/`, written in [OpenPEDD](https://github.com/openpedd/openpedd-framework)'s
 format. Read this before writing anything. It does not repeat the rules: it points to where each one
 lives. How the spec is laid out is in [spec/README.md](spec/README.md).
 
@@ -15,8 +15,8 @@ decided that stage must keep, from [Architecture Rules](spec/foundations/archite
 
 ### Before writing
 
-1. **Search the whole spec first.** If the thing already exists, reference it by ID; never define it twice ([`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01)).
-2. **Find where it goes**, top to bottom, and stop at the first match. Every kind of artifact, and how each is written, is in [Artifacts](spec/foundations/artifacts.md); the 19 items a product is defined with, in [the map of a definition](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/definition-map.md):
+1. **Search the whole spec first.** If the thing already exists, reference it by ID; never define it twice ([`RULE-01`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-01)).
+2. **Find where it goes**, top to bottom, and stop at the first match. Every kind of artifact, and how each is written, is in [Artifacts](spec/foundations/artifacts.md); the 19 items a product is defined with, in [the map of a definition](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/definition-map.md):
 
 | If it is… | It goes in | ID |
 |---|---|---|
@@ -35,26 +35,26 @@ decided that stage must keep, from [Architecture Rules](spec/foundations/archite
 
 | Rule | Where |
 |---|---|
-| One thing, one place | [`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01) |
-| The body states what governs; history lives apart | [`RULE-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-02) |
-| IDs are never recycled | [`RULE-03`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-03) |
-| Token budgets per document | [`RULE-04`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-04) |
-| Names in English, with the shape the code uses | [`RULE-05`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-05) |
-| Structure goes in tables; a reason is said once | [`RULE-06`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-06) |
-| Say what it does; negatives only in `Out of scope` and security | [`RULE-07`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-07) |
-| A `Q` closes only with a new `DEC` | [`RULE-08`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-08) |
-| A contradiction is resolved on the spot | [`RULE-09`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-09) |
-| The spec changes only where a person sees each edit: listed in the PR's `Spec` section | [`RULE-10`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-10) |
-| **To a person, say what an item says, not its ID**: the ID only in parentheses | [`RULE-20`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-20) |
-| A claim about the current system cites the code that proves it | [`RULE-21`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-21) |
-| A check that did not run is reported as not run | [`RULE-22`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-22) |
-| Nothing stands alone: every item linked by ID to what it governs | [`RULE-27`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-27) |
+| One thing, one place | [`RULE-01`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-01) |
+| The body states what governs; history lives apart | [`RULE-02`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-02) |
+| IDs are never recycled | [`RULE-03`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-03) |
+| Token budgets per document | [`RULE-04`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-04) |
+| Names in English, with the shape the code uses | [`RULE-05`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-05) |
+| Structure goes in tables; a reason is said once | [`RULE-06`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-06) |
+| Say what it does; negatives only in `Out of scope` and security | [`RULE-07`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-07) |
+| A `Q` closes only with a new `DEC` | [`RULE-08`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-08) |
+| A contradiction is resolved on the spot | [`RULE-09`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-09) |
+| The spec changes only where a person sees each edit: listed in the PR's `Spec` section | [`RULE-10`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/cycle.md#rule-10) |
+| **To a person, say what an item says, not its ID**: the ID only in parentheses | [`RULE-20`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/cycle.md#rule-20) |
+| A claim about the current system cites the code that proves it | [`RULE-21`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/cycle.md#rule-21) |
+| A check that did not run is reported as not run | [`RULE-22`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/cycle.md#rule-22) |
+| Nothing stands alone: every item linked by ID to what it governs | [`RULE-27`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-27) |
 
 ### Language
 
 Prose is in the language set in `workspace.yaml` (`language`); every name is in English
-([`RULE-05`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-05)). Every text the product shows a person is an i18n key, with English as the
-base locale ([`DEC-21`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-21-i18n-from-day-one.md)).
+([`RULE-05`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-05)). Every text the product shows a person is an i18n key, with English as the
+base locale ([`DEC-21`](https://github.com/openpedd/openpedd-framework/blob/main/spec/decisions/DEC-21-i18n-from-day-one.md)).
 
 ### Frontmatter
 
@@ -65,8 +65,8 @@ Every document starts with:
 title: <name>
 description: <one line>
 owner: <owner>
-version: "1.1"
-updated: "2026-12-17"
+version: "1.2"
+updated: "2026-12-29"
 status: draft                 # spec/modules/ only; the states are in ENT-03
 ---
 ```
@@ -74,12 +74,12 @@ status: draft                 # spec/modules/ only; the states are in ENT-03
 ### History
 
 A document's `version` goes up with each change to it; its history is git
-([`DEC-49`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-49-lean-records.md)). The commit says what
+([`DEC-49`](https://github.com/openpedd/openpedd-framework/blob/main/spec/decisions/DEC-49-lean-records.md)). The commit says what
 changed; the why lives in the document.
 
 ### The monorepo
 
-pnpm and Turborepo, always ([`ARCH-03`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/workspace.md#tooling)):
+pnpm and Turborepo, always ([`ARCH-03`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/workspace.md#tooling)):
 every package runs the same tasks (`dev`, `build`, `lint`, `check-types`, `test`) and the root runs
 them through `turbo run`; a package is `@<project>/<folder>`, imported by its subpath `exports`,
 never by a path into it; `ui` and `i18n` are read from their source, with no build; every `tsconfig`

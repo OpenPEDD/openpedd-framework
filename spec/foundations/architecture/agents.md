@@ -2,8 +2,8 @@
 title: Skills, agents and tools
 description: ARCH-04 · What each stage runs with, how judges run on a Claude Code subscription, and the MCP tools
 owner: Kevin
-version: "1.13"
-updated: "2026-12-03"
+version: "1.14"
+updated: "2026-12-29"
 ---
 
 # ARCH-04 · Skills, agents and tools
@@ -28,7 +28,7 @@ skill may carry `references/` and `scripts/` shared by its parts; **each part na
 and the step it reads it at**, because a reference left to be read "on demand" is not read
 ([`MKT-21`](../market/interface-design.md), [`DEC-37`](../../decisions/DEC-37-interface-quality.md)).
 
-The skills are also published to the `skills.sh` registry, so `npx skills add openpedd/openpedd`
+The skills are also published to the `skills.sh` registry, so `npx skills add openpedd/openpedd-framework`
 installs them without the CLI. `pedd doctor` finds skills installed that way and records them in the
 manifest.
 

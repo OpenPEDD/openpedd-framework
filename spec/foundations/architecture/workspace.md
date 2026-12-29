@@ -2,8 +2,8 @@
 title: Workspace repos
 description: ARCH-03 · One monorepo by default, split repos when a part must be apart, several specs, and hosting
 owner: Kevin
-version: "1.4"
-updated: "2026-12-03"
+version: "1.5"
+updated: "2026-12-29"
 ---
 
 # ARCH-03 · Workspace repos
@@ -71,8 +71,8 @@ spec per product** in every case ([`modules/workspace`](../../modules/workspace/
 
 A project may have **a public spec and a private one**. The private one references the public one by
 ID, read-only, and never redefines it. It is declared with `references` in `workspace.yaml`, and the
-MCP resolves IDs from both. OpenPEDD itself works this way: `openpedd/openpedd` is public with its spec
-in `spec/`, and `openpedd/openpedd-cloud` is private with the Cloud's spec in its own `spec/`
+MCP resolves IDs from both. OpenPEDD itself works this way: `openpedd/openpedd-framework` is public with its spec
+in `spec/`, and `openpedd/openpedd` is private with the Cloud's spec in its own `spec/`
 ([`DEC-11`](../../decisions/DEC-11-visibility.md)).
 
 ## Hosted
