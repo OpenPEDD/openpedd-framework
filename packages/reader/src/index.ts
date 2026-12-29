@@ -77,4 +77,4 @@ export type { OpenAt, RenderViewsOptions } from './views/render.js';
 export type { Scope, ScopeInput } from './views/scope.js';
 export type { Approval, ApprovedIn, Owner, Piece as StagePiece, PieceState, Stage, StageRead, StageState, Stages } from './views/stages.js';
 export { PIECE_STATES, readStages, STAGE_STATES, STAGES } from './views/stages.js';
-export const VERSION = '0.35.0';
+export const VERSION = '0.35.1';

@@ -2,20 +2,20 @@
 title: Architecture Rules
 description: How this project is built, and the rules each stage keeps
 owner: <owner>
-version: "1.0"
-updated: "2026-12-27"
+version: "1.1"
+updated: "2026-12-29"
 source: spec/foundations/architecture/task-steps.md@1.0
 ---
 
 Layers, conventions and patterns, why each exists, and what must not be touched
-([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
+([`ENT-02`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/domain/foundation.md)).
 
 **Empty.** No convention of its own is written yet.
 
 ## Additional Rules
 
 What this project decided, and the stage that has to keep it, besides OpenPEDD's own steps
-([`ARCH-38`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/task-steps.md#additional-rules)). Every stage reads its own first: `pedd rules <stage>`.
+([`ARCH-38`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/task-steps.md#additional-rules)). Every stage reads its own first: `pedd rules <stage>`.
 
 | Column | Holds |
 |---|---|

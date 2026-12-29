@@ -2,8 +2,8 @@
 title: Business
 description: How business documents are written — what we decided about the product as a business
 owner: <owner>
-version: "1.0"
-updated: "2026-11-20"
+version: "1.1"
+updated: "2026-12-29"
 source: spec/foundations/business/README.md@1.0
 ---
 
@@ -11,7 +11,7 @@ source: spec/foundations/business/README.md@1.0
 what is free and what is paid, how success is measured. What we measured outside goes in
 `foundations/market/`, when the project keeps one.
 
-**Empty.** No business document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
+**Empty.** No business document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/domain/foundation.md)).
 
 | Document | ID | Holds |
 |---|---|---|
@@ -31,7 +31,7 @@ what is free and what is paid, how success is measured. What we measured outside
 
 | Rule | Why |
 |---|---|
-| It states the decision and its reason, in the present | [`RULE-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-02) |
+| It states the decision and its reason, in the present | [`RULE-02`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-02) |
 | A figure from outside is cited from its source, not copied | One thing, one place |
 | A number that governs (a price, a limit) is written once, here | Modules reference it |
-| Budget: 2,000 tokens | [`RULE-04`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-04) |
+| Budget: 2,000 tokens | [`RULE-04`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-04) |

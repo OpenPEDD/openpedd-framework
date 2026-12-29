@@ -1,12 +1,12 @@
 {
   "name": "@openpedd/cli",
-  "version": "0.39.0",
+  "version": "0.39.1",
   "description": "pedd, the OpenPEDD command line: the spec checks, the project views, onboarding a project, installing the skills, the one way a work branch is cut, and the step and human clocks",
   "license": "Apache-2.0",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OpenPEDD/openpedd.git",
+    "url": "git+https://github.com/OpenPEDD/openpedd-framework.git",
     "directory": "packages/cli"
   },
   "bin": {

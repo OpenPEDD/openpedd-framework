@@ -2,8 +2,8 @@
 title: Architecture
 description: How architecture documents are written
 owner: <owner>
-version: "1.9"
-updated: "2026-12-27"
+version: "1.10"
+updated: "2026-12-29"
 source: spec/foundations/architecture/README.md@1.31
 ---
 
@@ -11,9 +11,9 @@ Architecture says **how the product is built and run**. What it is and what it m
 domain and the modules; a technical choice with options is an `ADR` in `decisions/`.
 
 A product with screens draws its [screen map](screen-map.md) here before any PRD: its modules are cut from it
-([`ARCH-30`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/screens.md)).
+([`ARCH-30`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/screens.md)).
 
-**Empty.** No other architecture document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
+**Empty.** No other architecture document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/domain/foundation.md)).
 
 | Document | ID | Holds |
 |---|---|---|
@@ -28,5 +28,5 @@ A product with screens draws its [screen map](screen-map.md) here before any PRD
 | A diagram at the C4 level that fits: context, container or component | The reader knows how deep it goes |
 | Every `NFR` it answers is cited by ID | A search by the ID finds it |
 | The area's document ends with its **decisions table**: one row per local decision, with what was discarded, status and date ([decisions](../../decisions/README.md#where-an-architecture-decision-goes)) | The implementing session starts with every decision, and nobody reopens what is closed |
-| The reason for a choice is in its `ADR` or its row; the document states what holds | [`RULE-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-02) |
-| Budget: 2,000 tokens | [`RULE-04`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-04) |
+| The reason for a choice is in its `ADR` or its row; the document states what holds | [`RULE-02`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-02) |
+| Budget: 2,000 tokens | [`RULE-04`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-04) |

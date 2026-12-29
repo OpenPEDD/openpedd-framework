@@ -294,7 +294,7 @@ test('business: a process with no mark or an unknown module is loose, though the
 test('an ID linked to another spec is defined there', () => {
   const f = product();
   f['spec/modules/README.md'] +=
-    '\nOne place ([`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01)).\n';
+    '\nOne place ([`RULE-01`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-01)).\n';
   assert.deepEqual(build(f).loose, []);
 });
 
@@ -405,7 +405,7 @@ test('FR-VEW-24.AC1: a name defined in an industry glossary links to it and is n
   const f = withBusiness();
   f['spec/foundations/glossary.md'] = f['spec/foundations/glossary.md'].replace(
     '[`ENT-01`](domain/job-post.md)',
-    '[industry](https://github.com/openpedd/openpedd/blob/main/industries/property-insurance-ar/glossary.md#la-plata)',
+    '[industry](https://github.com/openpedd/openpedd-framework/blob/main/industries/property-insurance-ar/glossary.md#la-plata)',
   );
   assert.deepEqual(kinds(build(f), 'glossary'), []);
 });

@@ -7,7 +7,7 @@ import { product } from './views-fixture.ts';
 const fm = (title: string) => `---\ntitle: ${title}\ndescription: ${title}\nowner: Ana\nversion: "1.0"\nupdated: "2026-11-24"\n---\n\n`;
 const stagesOf = (f: Record<string, string>) => readStages(readSpec(f));
 const pieces = (s: StageRead) => Object.fromEntries(s.items.map((p) => [p.key, p.state]));
-const INDUSTRY = 'https://github.com/openpedd/openpedd/blob/main/industries/staffing-ar/glossary.md#roles';
+const INDUSTRY = 'https://github.com/openpedd/openpedd-framework/blob/main/industries/staffing-ar/glossary.md#roles';
 
 /** A product whose diagnosis and project are whole: the as-is, the to-be, the business context, the roadmap. */
 const mapped = () => {

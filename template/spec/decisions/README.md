@@ -2,12 +2,12 @@
 title: Decisions
 description: How decisions and architecture decisions are written
 owner: <owner>
-version: "1.1"
-updated: "2026-11-22"
+version: "1.2"
+updated: "2026-12-29"
 source: spec/decisions/README.md@1.2
 ---
 
-One file per record, named `<ID>-<slug>.md` ([`ENT-18`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/decision.md)).
+One file per record, named `<ID>-<slug>.md` ([`ENT-18`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/domain/decision.md)).
 
 | Kind | ID | Closes | Written by |
 |---|---|---|---|
@@ -62,5 +62,5 @@ A row that grows a second option worth a table becomes an `ADR`, and the row poi
 | The title is the decision, not the topic: *"Invoices are kept for ten years"*, not *"Retention"* | It can be read without opening it |
 | The full reason lives in the document that implements it; here, a short why | A reason far from what it explains is not read |
 | A decision is not edited after it is merged: a new one supersedes it and names it in `Supersedes` | The record is history; the `decisions` view draws the chain from that field |
-| It cites by ID every requirement, entity, rule, architecture document or module it changes; `Closes`, `Supersedes` and fields left empty are left out | Those citations are its edges in the `decisions` view; one that cites none is loose ([`RULE-27`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-27)) |
-| Budget: 1,000 tokens | [`RULE-04`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-04) |
+| It cites by ID every requirement, entity, rule, architecture document or module it changes; `Closes`, `Supersedes` and fields left empty are left out | Those citations are its edges in the `decisions` view; one that cites none is loose ([`RULE-27`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-27)) |
+| Budget: 1,000 tokens | [`RULE-04`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-04) |

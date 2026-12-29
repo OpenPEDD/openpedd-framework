@@ -2,13 +2,13 @@
 title: Events
 description: How what happens in this product is emitted, and what this project decided about it
 owner: <owner>
-version: "1.0"
-updated: "2026-12-28"
+version: "1.1"
+updated: "2026-12-29"
 source: spec/foundations/architecture/events.md@2.0
 ---
 
 What happens, and what each thing causes, is written in each module: `modules/<module>/events.md`, in the form of
-[`ARCH-39`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/events.md#the-list). `pedd events` lists them all, with
+[`ARCH-39`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/events.md#the-list). `pedd events` lists them all, with
 those the code does not emit yet.
 
 **Empty.** Nothing is decided yet.
