@@ -38,7 +38,6 @@ test('FR-WSP-23.AC1: a project with none of it gets all of it, keeping what it h
   assert.match(text(work, 'package.json'), /^ {4}"name"/m);
   assert.match(text(work, CI), /branches: \[main\]/);
   assert.match(text(work, '.github/dependabot.yml'), /target-branch: main[\s\S]*allow: \[\{ dependency-name: "@openpedd\/\*" \}\]/);
-  assert.ok(existsSync(join(work, 'spec/foundations/artifacts.md')), 'its instructions link to it');
   assert.doesNotMatch(agents, /or `npx pedd/);
   for (const s of ['rules', 'tables']) assert.ok(existsSync(join(work, `spec/foundations/architecture/${s}.md`)));
   assert.ok(!existsSync(join(work, LIB)), 'a script it did not have is not brought');
@@ -149,4 +148,23 @@ test('what was owed before a change is said, and only what the change adds fails
   r = await against('--against', 'HEAD');
   assert.match(r.out, /FR-JOB-01\.AC1: no test/);
   assert.match(r.out, /changed after it was locked/);
+});
+
+test('branches.check: false leaves the branch check out of CI, and the rest is kept up as any', () => {
+  const { work } = repo({ 'workspace.yaml': 'project: t\nbranches:\n  base: main\n  check: false\n' });
+  go(work);
+  const ci = text(work, CI);
+  assert.doesNotMatch(ci, /Branch check|needs:|\*version|&version/);
+  assert.match(ci, / {6}- name: The pedd of this project\n {8}run: \|\n/);
+  assert.match(ci, /pedd check/);
+  assert.deepEqual(go(work).edited, []);
+});
+
+test('a skill in a project links to this repository, and the check leaves it alone', async () => {
+  const { work } = repo({ 'workspace.yaml': WS, 'spec/README.md': '# Spec\n' });
+  assert.equal((await run(work, ['install'])).code, 0);
+  const skill = text(work, '.claude/skills/design/SKILL.md');
+  assert.doesNotMatch(skill, /\]\(\.\.\/\.\.\/spec/);
+  assert.match(skill, /\]\(https:\/\/github\.com\/openpedd\/openpedd-framework\/blob\/main\/spec\//);
+  assert.equal((await run(work, ['check', '--only', 'links'])).code, 0);
 });
