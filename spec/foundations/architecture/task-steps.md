@@ -2,8 +2,8 @@
 title: The steps of a task
 description: ARCH-38 · What each task must leave, by what it touches; a project's Additional Rules, stage by stage; how a step is proved and when a task closes
 owner: Kevin
-version: "1.0"
-updated: "2026-12-27"
+version: "1.1"
+updated: "2026-12-30"
 ---
 
 # ARCH-38 · The steps of a task
@@ -37,10 +37,12 @@ A step only this task needs is one more row. Whatever it touches, it also gets t
 
 | Step | Applies to | The task leaves | Proved by | From |
 |---|---|---|---|---|
+| Shape of the table | `data` | Each table it adds or changes has its row in `tables.md`: what one row is, what tells it apart, its pattern | The check `tables`: nothing new | [`ARCH-40`](data-modeling.md) |
 | Migration | `data` | It goes forward, and works with the code before it and after it | It runs on a copy of the data | [`ARCH-08`](release.md#migrations) |
 | Access to the data | `data` | Each new table has its access rule, and its entity its fields and states | A test per role that reaches it | [`ARCH-10`](testing.md) |
 | Permissions | `action` | The server decides who may do it, not the screen | A test allowed and one denied, per role | [`ARCH-10`](testing.md) |
-| Valid data | `action` | Everything that comes in is checked and has a limit | A test with wrong data | [`ARCH-14`](review-lenses.md) |
+| Valid data | `action` | Everything that comes in is checked on the server, by the one schema of its kind of datum, and has a limit | A test of each kind with the values that break it, and one per access point | [`ARCH-41`](validation.md) |
+| Thousands of rows | `data`, `action` | What it reads arrives whole or fails, its totals are those of the list, and it answers in its time | A test with more rows than each tool in the way lets through | [`ARCH-10`](testing.md#by-case) |
 | Service failure | `service` | It says what happens when the service is slow, fails or answers twice | A test for each, on the provider's sandbox | [`ARCH-10`](testing.md) |
 | Repeated and cut runs | `job` | Run twice, or cut in the middle, it leaves the same result | A test of each | [`ARCH-10`](testing.md) |
 | Tests | `every` | The task's locked tests pass | The tests, green | [`ARCH-10`](testing.md) |

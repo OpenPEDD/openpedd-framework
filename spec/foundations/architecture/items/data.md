@@ -2,8 +2,8 @@
 title: Data
 description: An item of Architecture · whose each row is, and what protects it
 owner: Kevin
-version: "1.4"
-updated: "2026-12-22"
+version: "1.5"
+updated: "2026-12-30"
 ---
 
 # Data
@@ -54,6 +54,11 @@ The tables are read from the code, never written twice. The `Tables` of the `Sec
 | Many to many | A join table, an entity only when it has data of its own |
 | A fixed list | The values a column admits, controlled by the database |
 
+## Its shape [#shape]
+
+Before a table is made it answers [eight questions](../data-modeling.md#questions) and follows [a pattern](../data-modeling.md#patterns), written in
+`tables.md`. A product that exists is [gone over once](../data-modeling.md#existing).
+
 ## Two barriers [#two-barriers]
 
 Who sees each row is controlled in the system **and** in the database, with the same action of the matrix: it is a second barrier, not another rule.
@@ -88,5 +93,6 @@ A person resolves each difference; nothing is copied by itself.
 |---|---|
 | A table with no owner, once another says its own | `pedd check`, today |
 | A table with no protection | `pedd check`, fails |
+| What the shape of a table leaves open | `pedd check`, `tables`: a warning ([`ARCH-40`](../data-modeling.md#checks)) |
 | A table that is no entity, no join and not `system` | `pedd check`, fails |
 | The four answers above | [`pedd view data-model`](../../../modules/views/data-model.md), shown; only the two rows above fail ([`DEC-71`](../../../decisions/DEC-71-schema-read-from-the-orm.md)) |

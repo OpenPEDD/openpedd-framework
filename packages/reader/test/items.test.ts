@@ -55,6 +55,15 @@ test("readItems: the template's guides and empty tables are not written items", 
   );
 });
 
+test('readItems: the tables, the kinds of datum and the events do not say how the system is made', () => {
+  const said = ['tables', 'validation', 'events'].map((n) => [
+    `spec/foundations/architecture/${n}.md`,
+    `# ${n}\n\n| Table | One row is |\n|---|---|\n| a | b |\n`,
+  ]);
+  assert.equal(of(Object.fromEntries(said)).system, false);
+  assert.equal(of({ ...Object.fromEntries(said), 'spec/foundations/architecture/overview.md': '# ARCH-01 · Overview\n\nWords.\n' }).system, true);
+});
+
 test('readItems: each item is found where it lives today', () => {
   const r = of({
     'spec/foundations/business/context.md': '# BIZ-01 · Context\n',

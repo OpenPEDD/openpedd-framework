@@ -3,7 +3,7 @@ name: build-tests
 description: The first step of an OpenPEDD change's build, in its own session - turn the approved spec into tasks, empty contracts and one red test per acceptance criterion, named with its ID, then lock them with pedd lock so the session that writes the code cannot change them. Use when a change's definition is approved and build starts ("/build-tests", "escribí los tests de este cambio", "armá el plan y los tests en rojo"). Never write the code in this session.
 ---
 
-<!-- Source: OpenPEDD spec build PRD v1.22 (build·tests), plan PRD, ARCH-38 v1.0, DEC-81 v1.0, DEC-50, ARCH-10, RULE-13 and RULE-21. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec build PRD v1.22 (build·tests), plan PRD, ARCH-38 v1.1, DEC-81 v1.0, DEC-50, ARCH-10, RULE-13 and RULE-21. Change those first, then this file. -->
 
 # Build · tests: the exam, written before the code
 
@@ -48,6 +48,10 @@ them by hand. A step that does not apply stays, as `not applicable` with its rea
 
 **A test proves the rule, not the example.** It fails when the behavior the criterion describes breaks,
 not only when the code throws; it would catch code that answers the example's exact data.
+
+**Besides the criteria, what breaks it**: for what the task touches, the rows of
+[*By what is tried*](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/testing.md#by-case) (ARCH-10): the values that break each kind of datum, each access point,
+thousands of rows, twice and at once, cut in the middle, undone. A row that does not apply is said, with why.
 
 ## Lock
 

@@ -2,9 +2,9 @@
 title: Architecture
 description: How architecture documents are written
 owner: <owner>
-version: "1.10"
-updated: "2026-12-29"
-source: spec/foundations/architecture/README.md@1.31
+version: "1.11"
+updated: "2026-12-30"
+source: spec/foundations/architecture/README.md@1.32
 ---
 
 Architecture says **how the product is built and run**. What it is and what it must do live in the
@@ -18,6 +18,7 @@ A product with screens draws its [screen map](screen-map.md) here before any PRD
 | Document | ID | Holds |
 |---|---|---|
 | [Architecture Rules](rules.md) | — | Conventions, and the Additional Rules each stage keeps |
+| [Tables](tables.md) | — | What one row of each table is, what tells it apart, and its pattern |
 | [Screen map](screen-map.md) | — | Section, screen, module, tabs, permission, and where each role lands |
 
 ## How an architecture document is written

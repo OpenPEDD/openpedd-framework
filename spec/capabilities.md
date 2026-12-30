@@ -2,8 +2,8 @@
 title: What OpenPEDD can do
 description: Every capability, procedure and tool of the framework in one place, for whoever wants to use it
 owner: Kevin
-version: "2.17"
-updated: "2026-12-29"
+version: "2.18"
+updated: "2026-12-30"
 ---
 
 # What OpenPEDD can do
@@ -117,6 +117,7 @@ One branch and one pull request per change ([Branches](foundations/architecture/
 | `pedd rules [<stage>] [DEV-nnn]` | What this project asks of each stage; with a development, writes it in its `stages.md`, and `--prove` runs its scripts ([ARCH-38](foundations/architecture/task-steps.md#stages)) |
 | `pedd task DEV-nnn steps` · `prove` · `close` | The steps of each task, by what it touches and by the project's own rules; runs those a command proves; closes a task with none open ([ARCH-38](foundations/architecture/task-steps.md)) |
 | `pedd events` | What happens in the product, what each thing causes and which the code does not emit yet ([ARCH-39](foundations/architecture/events.md)) |
+| `pedd check --only tables` | What the shape of each table leaves open, and whether something validates the data that comes in ([ARCH-40](foundations/architecture/data-modeling.md)) |
 | `pedd add <piece>` | Brings an optional piece to a project already on OpenPEDD ([the pieces](modules/workspace/baseline.md#optional-pieces)) |
 | `pedd branch` | Creates a change's branch from the right base |
 | `pedd step start <stage>` · `deliver` · `pass` · `reject` | A step's clock, stamped by the tool ([steps](foundations/domain/trace-event.md#steps)) |

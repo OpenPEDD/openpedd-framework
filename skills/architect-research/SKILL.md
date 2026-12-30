@@ -3,7 +3,7 @@ name: architect-research
 description: Research and recommend the architecture of a product or a development once its business, domain and product are defined - turn what was defined into needs, compare real options with sources, and leave one recommendation per choice for the team to confirm. Use when someone asks "how should we build this", "which architecture", "qué arquitectura me recomendás", "cómo lo armamos", which provider, queue, permission model or database to use, or when `pedd status` says Architecture opens. It never runs before the rest is settled, and never decides for the team.
 ---
 
-<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.4 (research and recommendation), ARCH-38 v1.0 (Additional Rules), DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.1 (Additional Rules), ARCH-40 v1.0, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
 
 # Architecture: researched knowing what is needed
 
@@ -45,6 +45,13 @@ files: *met* carries the file that proves it. What is left is a **choice**.
 
 Join the choices one answer settles, and order them: the one that changes the rest the most goes first. **Few
 is good**: most developments leave one to four.
+
+### A table, new or changed
+
+Before its migration, answer the eight questions of [ARCH-40](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/data-modeling.md) and choose its pattern from there:
+what one row is, whether each is told apart or they are counted, what makes it unique, what happens with thousands, its types and limits, what is
+worked out, what must be remembered, and whether every column holds for every case. Write its row in `foundations/architecture/tables.md`; with no pattern, say why. Then
+`pedd check --only tables`: each warning is corrected, or accepted there with its reason. A product that exists is gone over as ARCH-40 says.
 
 ## 3. Options, with sources
 

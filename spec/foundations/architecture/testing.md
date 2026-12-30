@@ -2,8 +2,8 @@
 title: Testing
 description: ARCH-10 · What is tested at which level, and how permissions, contracts, languages, AI features and quality are proved
 owner: Kevin
-version: "1.6"
-updated: "2026-12-20"
+version: "1.7"
+updated: "2026-12-30"
 ---
 
 # ARCH-10 · Testing
@@ -21,6 +21,24 @@ project declares, with whichever tool it uses.
 
 An `AC` declares its `level`, set by `plan`. `e2e` is for the main flow of each PRD and for what only
 shows across layers. `verify` captures a screenshot only of criteria with a screen.
+
+## By what is tried [#by-case]
+
+A criterion proves the good path. **What breaks a product is tried apart**, at the cheapest level, for what the task touches:
+
+| It touches | Tried | Level |
+|---|---|---|
+| A kind of datum | [The values that break it](validation.md#values), once per kind | `unit` |
+| A form | Its fields use their kinds; what is refused is said beside the field | `unit` of the piece, or its story |
+| An action | One wrong value from the UI, the API and the MCP: the same error, and nothing saved | `contract` |
+| A table | The database refuses what does not fit, and a second row that is the same thing | `integration` |
+| A list, a total, a report | None, one, and thousands: more than each tool in the way lets through in one answer. The total is that of the list | `integration` |
+| A write | Twice in a row, two people at once, and cut in the middle | `integration` |
+| A step of a process | None of it, less, more, cancelled meanwhile, and undone: what it was before | `integration` |
+| Something with dates | The end of a day, a month and a year, in the business's time zone | `unit` |
+| A mail, a payment, a file | That it went out, not that the screen says so; and the service failing | `integration` |
+
+The thousands are made by a script, on a local database only, and never by hand. What does not apply is said, with its reason.
 
 ## Permissions
 

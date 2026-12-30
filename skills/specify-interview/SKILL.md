@@ -65,7 +65,7 @@ words of the second:
 | Processes | How the work will be done with the system: first what there is when it is finished, then what starts it, who answers if it is not done (one role), who else takes part, and the steps; then what happens when it goes another way. Read it back step by step to who does it, on another day, before writing who confirmed it | Proposed from how they work today; client confirms |
 | Glossary | What they call each thing, and whether two words mean the same | Client |
 | Rules | What must always hold, who says so (a law, a contract, the owner), and what happens when it does not | Client; those of the industry are proposed |
-| Entities | The things it handles and the states they go through | Client, in words; you name them |
+| Entities | The things it handles and the states they go through; **what *one* of each is, whether each is told apart or it is enough to know how many**, and how they would know two are the same one | Client, in words; you name them |
 | General Requirements | How many people and how much work at once; how long it may be down; which personal data it keeps, why and for how long | Client; the numbers are proposed |
 | Brand | Only if there are screens: *I have one* (a link, files), *make one* (the branding change: a brief, then two or three directions to pick from), or *later* (the UI library's default theme, `Brand System` marked `pending`) | Client. Before any module; it needs only the goal, so ask it earlier if it comes up (DEC-52) |
 | Design System | Nothing: its base comes from the brand | Team |

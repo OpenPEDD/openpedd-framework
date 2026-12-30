@@ -1,14 +1,14 @@
 // `pedd check`: the spec checks, run by `runChecks` (checks/), and their report.
 import { resolve } from 'node:path';
 import type { Loose as LooseItem, Spec } from '@openpedd/reader';
-import { localesOf, readEvents, readSpec, viewData } from '@openpedd/reader';
+import { localesOf, readEvents, readSchema, readSpec, viewData } from '@openpedd/reader';
 import { readFiles } from '@openpedd/reader/files';
 import { affectedBy } from '../affected.js';
 import { ALL, CHECKS, readLock, readTests, runChecks } from '../checks/index.js';
 import { Git, gitOut } from '../lib/git.js';
 import type { Workspace, WorkspaceData } from '../lib/workspace.js';
 import { parseYaml, readWorkspace } from '../lib/workspace.js';
-import { changedPaths, emittedIn, filesAt, heldInCode, schemaSources, viewSources } from '../sources.js';
+import { changedPaths, emittedIn, filesAt, heldInCode, schemaSources, tablesInSql, viewSources } from '../sources.js';
 import type { Command, Io } from './command.js';
 import { green, options, red, yellow } from './command.js';
 
@@ -78,6 +78,9 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
   const emitted = only.includes('events') && readEvents(model).events.length ? emittedIn(root, ws) : null;
   // What workspace.yaml `views` reads from the code is not missing in the spec (ENT-02).
   const inCode = heldInCode(root, ws);
+  const source = ws.data.views?.['data-model'];
+  const schema = only.includes('tables') ? readSchema(source, schemaSources(root, source)) : null;
+  const read = schema?.found && !schema.problem ? schema.tables : null;
   const results = runChecks(model, {
     root,
     spec: ws.spec,
@@ -91,6 +94,9 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     commits,
     affected: opts.against && only.includes('coverage') ? affectedBy(root, ws, against, model) : null,
     emitted,
+    tables: read,
+    inSql: only.includes('tables') && !read ? tablesInSql(root) : null,
+    validator: ws.data.validation?.library ? String(ws.data.validation.library) : null,
     locales: localesOf(ws.data),
     inCode,
   });

@@ -41,6 +41,12 @@ export interface Table {
   policies: TablePolicy[];
   /** Whether the database filters its rows; null when what the ORM keeps does not say. */
   guarded: boolean | null;
+  /** The columns of each index, a key's included; null when what the ORM keeps is not read for it. */
+  indexes?: string[][] | null;
+  /** The columns that together tell a row apart, besides its key; null as above. */
+  uniques?: string[][] | null;
+  /** What the database refuses, as SQL; null as above. */
+  limits?: string[] | null;
   /** What its comment says it is: `ENT-nn`, or `ENT-nn, ENT-nn` when it keeps several, or `system`. */
   comment: string | null;
 }

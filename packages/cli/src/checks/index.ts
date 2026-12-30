@@ -1,6 +1,6 @@
 // pedd check: the spec checks, on the model @openpedd/reader gives (DEC-26). Each check is a file of
 // checks/ with its name and what it looks for; this one runs them in order.
-import type { Loose, Spec } from '@openpedd/reader';
+import type { Loose, SchemaTable, Spec } from '@openpedd/reader';
 import type { Affected } from '../affected.js';
 import type { LockedTest } from '../lock.js';
 import { business } from './business.js';
@@ -20,6 +20,7 @@ import { rules } from './rules.js';
 import { screens } from './screens.js';
 import { size } from './size.js';
 import { status } from './status.js';
+import { tables } from './tables.js';
 import { tasks } from './tasks.js';
 import { team } from './team.js';
 import { useCases } from './use-cases.js';
@@ -73,6 +74,12 @@ export interface CheckOptions {
   affected?: Affected | null;
   /** For `events`: the events the code tells, each with where; null skips what compares them. */
   emitted?: Map<string, string> | null;
+  /** For `tables`: the product's tables, read from its ORM; null when none reads them. */
+  tables?: SchemaTable[] | null;
+  /** For `tables`: a migration in SQL that makes a table, when no ORM reads them. */
+  inSql?: string | null;
+  /** For `tables`: workspace.yaml's `validation`, what checks the data that comes in. */
+  validator?: string | null;
   /** For `commits`: the commits the change adds, merges aside; null skips the check. */
   commits?: CommitTitle[] | null;
 }
@@ -96,6 +103,9 @@ export interface Context {
   commits: CommitTitle[] | null;
   affected: Affected | null;
   emitted: Map<string, string> | null;
+  tables: SchemaTable[] | null;
+  inSql: string | null;
+  validator: string | null;
   locales: string[];
   inCode: string[];
 }
@@ -125,6 +135,7 @@ export const ALL: Check[] = [
   complete,
   coverage,
   loose,
+  tables,
   tasks,
   events,
   team,
@@ -162,6 +173,9 @@ export function runChecks(
     commits = null,
     affected = null,
     emitted = null,
+    tables: held = null,
+    inSql = null,
+    validator = null,
     locales = [],
     inCode = [],
   }: CheckOptions = {},
@@ -171,7 +185,24 @@ export function runChecks(
     if (!check) throw new Error(`unknown check "${name}": ${CHECKS.join(', ')}`);
     return {
       name,
-      ...check.run(model, { root: root as string, spec, budgets, before, loose, tests, locked, team, commits, affected, emitted, locales, inCode }),
+      ...check.run(model, {
+        root: root as string,
+        spec,
+        budgets,
+        before,
+        loose,
+        tests,
+        locked,
+        team,
+        commits,
+        affected,
+        emitted,
+        tables: held,
+        inSql,
+        validator,
+        locales,
+        inCode,
+      }),
     };
   });
 }

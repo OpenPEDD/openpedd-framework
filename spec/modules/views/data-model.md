@@ -2,8 +2,8 @@
 title: The data model's view
 description: pedd view — the tables as the ORM keeps them in the code, each beside its entity, with the four answers, and what fails pedd check
 owner: Kevin
-version: "1.3"
-updated: "2026-12-22"
+version: "1.4"
+updated: "2026-12-30"
 status: draft
 ---
 
@@ -106,6 +106,7 @@ A field's type is not compared: the spec says *text* or *money*, not Postgres' o
 | `FR-VEW-43` | When a person runs `pedd draft entities`, the system shall give the entity of each table that is none, or of those named, with the next free ID, and with `--write` leave each in a new file, never changing one that is there | A product that exists has its entities in its tables ([Data](../../foundations/architecture/items/data.md)) | Team | `AC1` · `AC2` | F6 | `draft` |
 | `FR-VEW-37` | When `--format mermaid` prints `entities` or `data-model`, the system shall draw each relation's end with its cardinality: exactly one, zero or one, or many | `ENT-nn?` is drawn today as exactly one | Team | `AC1` | F6 | `draft` |
 | `FR-VEW-41` | While `views.data-model` is declared and `views.security.policies` is not, the system shall take each table and its policies for `security` from the same schema, and as loose a table whose rows the database does not filter | A table with no protection stops the PR ([Data](../../foundations/architecture/items/data.md#two-barriers)) | Team | `AC1` · `AC2` | F6 | `draft` |
+| `FR-VEW-45` | When `pedd check` runs, the system shall warn, in `tables`, of each table with no row in `tables.md` or with one that leaves a question open, of [what its shape leaves open](../../foundations/architecture/data-modeling.md#checks) and nobody accepted, of tables in SQL no ORM reads, and of a product with tables and no validator; it shall fail for none | What a table lacks is seen without anyone remembering to look ([`DEC-83`](../../decisions/DEC-83-data-model-and-validation.md)) | Team | `AC1` · `AC2` · `AC3` | F6 | `draft` |
 
 ## Permissions
 
@@ -141,6 +142,9 @@ A field's type is not compared: the spec says *text* or *money*, not Postgres' o
 | `FR-VEW-37.AC1` | An entity with `quote: ENT-11?`, `supplier: ENT-16` and `lines: ENT-15[]` | `pedd view entities --format mermaid` | The three relations end in zero or one, exactly one and many |
 | `FR-VEW-41.AC1` | A table with a policy, one with none and its row-level security on, and one with it off | The view is built | Only the last is loose, in `security` |
 | `FR-VEW-41.AC2` | A schema of Prisma 7 whose migrations turn the protection on for one table and not for another, and a table no migration makes | The view is built | The first is protected, with its policies; the second is loose; nothing is said of the third |
+| `FR-VEW-45.AC1` | Tables with only an invented key, a record in JSON, an amount with no limit, a relation with no index and most columns empty, and one with none of it | `pedd check` runs | One warning per question naming its table, none names the last, and it passes |
+| `FR-VEW-45.AC2` | The first with its row in `tables.md`, `apart` accepted with its reason, and another with no pattern | `pedd check` runs | `apart` no longer names the first; the other is said to lack its pattern |
+| `FR-VEW-45.AC3` | Tables in SQL migrations, no ORM named and no validator | `pedd check` runs | It warns of both, and passes |
 
 ## Sources
 

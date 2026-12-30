@@ -2,8 +2,8 @@
 title: Architecture
 description: How architecture documents are written
 owner: Kevin
-version: "1.31"
-updated: "2026-12-28"
+version: "1.32"
+updated: "2026-12-30"
 ---
 
 Architecture says **how the product is built and run**. What it is and what it must do live in the
@@ -38,6 +38,8 @@ domain and the modules; a technical choice with options is an `ADR` in `decision
 | [The definition checklist](checklist.md) | `ARCH-37` | What is left to define in a product or a development, the next step, and when Architecture opens |
 | [The steps of a task](task-steps.md) | `ARCH-38` | What each task must leave by what it touches, a project's Additional Rules, how a step is proved and when a task closes |
 | [Events](events.md) | `ARCH-39` | What happens in a product and what each thing causes: the list, the engine and what checks it. Optional |
+| [Modeling the data](data-modeling.md) | `ARCH-40` | The eight questions each table answers, the patterns, what is checked, and how a product that exists is gone over |
+| [Validating what comes in](validation.md) | `ARCH-41` | One schema per kind of datum for the UI, the API and the MCP, and the values that try to break it |
 | [The definition against the code](comparison.md) | `ARCH-36` | How each item is compared with the code, and where something new is written |
 | [The development cycle](development.md) | `ARCH-35` | The kinds of development, how a change propagates, what is left to review, and where two cross |
 | [Moving to Drizzle](drizzle.md) | `ARCH-33` | How a product whose tables are in SQL moves them to Drizzle without changing its database, and what stays in SQL |

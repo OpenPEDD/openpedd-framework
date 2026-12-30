@@ -2,8 +2,8 @@
 title: Review lenses
 description: ARCH-14 · What each hunter looks at, the default checklist of each lens, and how a project adds its own
 owner: Kevin
-version: "1.13"
-updated: "2026-12-27"
+version: "1.14"
+updated: "2026-12-30"
 ---
 
 # ARCH-14 · Review lenses
@@ -39,7 +39,8 @@ foundations of its lens, and nothing else. The defaults come from the correction
 | State | No empty value seeded before reading, and no invented default on screen (a year `0`) |
 | State | No mock or simulated data reaches the product; what reads after a write is refreshed |
 | Data | No business rule in the transport layer: an action or route validates and calls the use case |
-| Data | Every input is validated and bounded: a list without a maximum is an open door |
+| Data | Every input is validated on the server by the one schema of its kind ([`ARCH-41`](validation.md)), and bounded: a list without a maximum is an open door |
+| Data | A new or changed table follows the pattern its row in `tables.md` says, and alike things are one row with how many ([`ARCH-40`](data-modeling.md)) |
 | Data | The client never recomputes what the server computes; enums are the database's |
 | Data | Migrations go forward; an applied one is never edited; each works with the code before and after ([`ARCH-08`](release.md#migrations)) |
 | Data | Delete by ID, never by text; a changed function signature drops the old one |

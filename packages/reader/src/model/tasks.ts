@@ -90,7 +90,7 @@ export const TASK_KINDS: Record<string, string> = {
 const rule = (name: string, appliesTo: string, asks: string, provedBy: string, from: string): TaskRule => ({
   name,
   stages: ['build'],
-  appliesTo: [appliesTo],
+  appliesTo: appliesTo.split(', '),
   asks,
   provedBy,
   command: null,
@@ -101,6 +101,13 @@ const rule = (name: string, appliesTo: string, asks: string, provedBy: string, f
 
 /** The framework's steps, in the order they are done (ARCH-38). */
 export const TASK_RULES: TaskRule[] = [
+  rule(
+    'Shape of the table',
+    'data',
+    'Each table it adds or changes has its row in tables.md: what one row is, what tells it apart, its pattern',
+    'The check tables: nothing new',
+    'ARCH-40',
+  ),
   rule('Migration', 'data', 'It goes forward, and works with the code before it and after it', 'It runs on a copy of the data', 'ARCH-08'),
   rule(
     'Access to the data',
@@ -110,7 +117,20 @@ export const TASK_RULES: TaskRule[] = [
     'ARCH-10',
   ),
   rule('Permissions', 'action', 'The server decides who may do it, not the screen', 'A test allowed and one denied, per role', 'ARCH-10'),
-  rule('Valid data', 'action', 'Everything that comes in is checked and has a limit', 'A test with wrong data', 'ARCH-14'),
+  rule(
+    'Valid data',
+    'action',
+    'Everything that comes in is checked on the server, by the one schema of its kind of datum, and has a limit',
+    'A test of each kind with the values that break it, and one per access point',
+    'ARCH-41',
+  ),
+  rule(
+    'Thousands of rows',
+    'data, action',
+    'What it reads arrives whole or fails, its totals are those of the list, and it answers in its time',
+    'A test with more rows than each tool in the way lets through',
+    'ARCH-10',
+  ),
   rule(
     'Service failure',
     'service',

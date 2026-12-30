@@ -92,6 +92,7 @@ views: {}                               # files in the code a view reads instead
 #    policies: { path: <migrations dir>, format: sql }  # each CREATE POLICY … ON <table>
 #  data-model: { path: packages/db/drizzle, format: drizzle }   # where the ORM keeps the tables, or prisma with its contract.json or schema.prisma; schemas: [public], comments: <folder of SQL migrations> (DEC-71, DEC-72)
 
+# validation: { library: zod }         # what validates the data that comes in: zod, valibot or arktype; pedd init writes it (ARCH-41)
 # events: { told_by: happened }        # the one function that tells what happened; pedd add events writes it (ARCH-39)
 
 budgets:                                # tokens per document, by layer or by folder (RULE-04); a folder wins over its layer

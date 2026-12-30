@@ -97,7 +97,9 @@ export function readItems(model: Spec, { inCode = [] }: ItemsOptions = {}): Item
   const screens = map ? (tableUnder(map, 'Screens')?.rows.filter((r) => r.cells.some((x) => clean(x))) ?? []) : [];
   // The rules of each task say how it is built, not which blocks there are.
   const rulesOfTasks = c.foundation('Architecture Rules');
-  const architecture = under('architecture').find((d) => !isGuide(d) && d !== map && d !== access && d !== rulesOfTasks);
+  // Nor do what the tables, the kinds of datum and the events are (ARCH-39 to ARCH-41).
+  const apart = /\/architecture\/(tables|validation|events)\.md$/;
+  const architecture = under('architecture').find((d) => !isGuide(d) && d !== map && d !== access && d !== rulesOfTasks && !apart.test(d.path));
   const policy = c.foundation('Security Policy');
   const integrations = c.foundation('Integrations');
 

@@ -563,8 +563,17 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
       `the tables are in SQL (${inSql}) with no ORM: move them to Drizzle (ARCH-33), so they are read and compared with the entities; until then they are not comparable`,
     );
   // The optional pieces: what only some products need (FR-WSP-21).
+  const chosen: Record<string, string> = {};
   for (const [name, piece] of Object.entries(PIECES)) {
-    const yes = opts.with ? opts.with.includes(name) : /^(y|s)/i.test(await prompt(`${piece.asks}?`, 'no'));
+    // One that offers several is proposed: a product validates its data with one of them, or says it does without.
+    const said = opts.with
+      ? opts.with.includes(name)
+        ? 'yes'
+        : (piece.offers?.[0] ?? 'no')
+      : (await prompt(`${piece.asks}?`, piece.offers?.[0] ?? 'no')).trim();
+    const which = piece.offers?.find((o) => o === said.toLowerCase());
+    const yes = Boolean(which) || /^(y|s)/i.test(said);
+    if (which) chosen[name] = which;
     report.options[yes ? 'added' : 'left'].push(name);
   }
   // The team: the roles the product needs, recommended; who holds each, asked (FR-WSP-17, FR-WSP-18).
@@ -604,7 +613,7 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
   // Each optional piece, over what is there and what init is about to write.
   for (const name of report.options.added) {
     const now = (p: string) => writes.find((w) => w.path === p)?.after ?? (existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : null);
-    for (const w of pieceWrites(name, tpl, specDir, now)) {
+    for (const w of pieceWrites(name, tpl, specDir, now, chosen[name])) {
       const mine = writes.find((x) => x.path === w.path);
       if (mine) mine.after = w.after;
       else {

@@ -3,7 +3,7 @@ name: build
 description: Build one task of an OpenPEDD change - read only its context pack, make its red tests pass in small steps, anchor the code to the IDs it implements, run the pipeline's checks, record what could not be built as written, and commit the task once with its Spec section. With screens, wire the design's mockup to the real data through its seam and measure it again against what the design merged. Use when a task of a change is ready to build ("build task 1.2", "/build", "implementá la tarea", "conectá el backend de esta pantalla"). One task per session; never the next one in the same context.
 ---
 
-<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.0, DEC-81 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.1, DEC-81 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
 
 # Build: one task, one pack, until its tests pass
 
@@ -36,9 +36,10 @@ steps were (build PRD, *Keep in mind*):
 1. **One criterion at a time**, smallest step that makes its test pass, then clean up. Unit tests where the logic deserves them.
 2. **Follow the code that exists**: `Architecture Rules`, the patterns around the change, the web guides in the pack and the fallbacks its browser policy asks for. A claim about the code names the file that proves it (RULE-21).
 3. **Never touch** a test in `tests.lock` (`pedd check` fails on it), the contracts, or a migration already applied. A test you think is wrong is a `deviation`: say why, and the person decides; only once approved do the test and its line (`pedd lock`) change together. Unit tests of your own go in files that name no criterion.
-4. **The clock is an input**: code that depends on the time takes it as a parameter.
-5. **A flag goes at the entry points**: route, menu, assistant tool; hiding a screen is not enough.
-6. **Stop only for the irreversible or the costly** (RULE-14): deleting data, charging money, sending something outside. Everything else goes on.
+4. **What comes in goes through its kind's schema**, in the action, with the validator `validation` names in `workspace.yaml` (ARCH-41): begun from the table's column, completed by hand. A kind with no schema is added to `validation.md`, never written in the form.
+5. **The clock is an input**: code that depends on the time takes it as a parameter.
+6. **A flag goes at the entry points**: route, menu, assistant tool; hiding a screen is not enough.
+7. **Stop only for the irreversible or the costly** (RULE-14): deleting data, charging money, sending something outside. Everything else goes on.
 
 ## The steps of the task
 
