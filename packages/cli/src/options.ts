@@ -60,20 +60,13 @@ export const PIECES: Record<string, Piece> = {
     offers: ['zod', 'valibot', 'arktype'],
     workspace: 'validation: { library: zod }           # what validates the data that comes in, from a form, the API or the MCP (ARCH-41)',
     rules: [
+      // OpenPEDD's own step, by its name, so a task gets it once: what this project adds to it.
       [
-        'One schema per kind of datum',
-        'architect, build',
-        'action, write',
-        "Each kind of datum has one schema, begun from its table's column and completed by hand; the form, the API and the MCP use that one",
-        'A test of each kind with the values that break it',
-        VALID,
-      ],
-      [
-        'Checked in the server, whatever the access point',
+        'Valid data',
         'build',
         'action',
-        'The action validates what it is given before it does anything, and gives the same error to the UI, the API and the MCP',
-        'A test per access point with one wrong value: the same error, and nothing saved',
+        "Each kind of datum has one schema in `validation.md`, begun from its table's column and completed by hand; the action uses it, so the UI, the API and the MCP give the same error",
+        'A test of each kind with the values that break it, and one per access point with a wrong value: nothing saved',
         VALID,
       ],
     ],

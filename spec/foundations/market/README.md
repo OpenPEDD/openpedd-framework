@@ -60,6 +60,7 @@ a market document carries the date it was surveyed and is reviewed when it goes 
 | [Events and what they cause](events.md) | `MKT-48` | How events, automations and notifications are described and sent, and what each guarantees |
 | [Definition status and architecture research](architecture-research.md) | `MKT-46` | How tools say what is left to define in a change, and how they research its architecture |
 | [Modeling the tables of a product](data-modeling.md) | `MKT-49` | What is asked of a table before it is made, how known products keep stock, what a validator takes from a schema, and what is checked alone |
+| [What is checked in each part of a product](sectors-and-checks.md) | `MKT-50` | What OWASP ASVS asks of validation, logic, sessions, authorization, data and errors, and the limits that cut a read |
 | [One place per datum](one-place-per-datum.md) | `MKT-45` | Actions apart from who may do them, modules against screens, where display formats live, and how tools detect what is written twice |
 
 ## How a market document is written

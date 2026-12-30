@@ -3,7 +3,7 @@ name: architect-research
 description: Research and recommend the architecture of a product or a development once its business, domain and product are defined - turn what was defined into needs, compare real options with sources, and leave one recommendation per choice for the team to confirm. Use when someone asks "how should we build this", "which architecture", "qué arquitectura me recomendás", "cómo lo armamos", which provider, queue, permission model or database to use, or when `pedd status` says Architecture opens. It never runs before the rest is settled, and never decides for the team.
 ---
 
-<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.1 (Additional Rules), ARCH-40 v1.0, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.2 (Additional Rules), ARCH-40 v1.0, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
 
 # Architecture: researched knowing what is needed
 
@@ -38,6 +38,9 @@ Write them in `changes/<DEV>/architecture.md`: *need · what asks for it · its 
 line; a need nobody asked for goes out. **A need that depends on a number nobody gave**: ask it now, all of them
 together, each with the usual figure as your recommendation.
 
+**Then the sectors it touches**, from [ARCH-42](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md): for each, open the document of its rule, and write how
+this product keeps it and how it is proved. Only those it touches. What this product does otherwise is an Additional Rule, with why.
+
 ## 2. What exists
 
 Try each need on the product's code, or on the base of a new product (System Structure, *The base*). Open the
@@ -48,9 +51,10 @@ is good**: most developments leave one to four.
 
 ### A table, new or changed
 
-Before its migration, answer the eight questions of [ARCH-40](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/data-modeling.md) and choose its pattern from there:
-what one row is, whether each is told apart or they are counted, what makes it unique, what happens with thousands, its types and limits, what is
-worked out, what must be remembered, and whether every column holds for every case. Write its row in `foundations/architecture/tables.md`; with no pattern, say why. Then
+Of the eight questions of [ARCH-40](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/data-modeling.md), four come answered from the definition:
+what one row is, whether each is told apart or they are counted, what makes it unique, and what must be remembered. One that is missing is asked, never guessed.
+**The other four are answered here**, before its migration: what happens with thousands, its types and limits, what is worked out and lives in one
+place, and whether every column holds for every case. With the eight, choose its pattern. Write its row in `foundations/architecture/tables.md`; with no pattern, say why. Then
 `pedd check --only tables`: each warning is corrected, or accepted there with its reason. A product that exists is gone over as ARCH-40 says.
 
 ## 3. Options, with sources

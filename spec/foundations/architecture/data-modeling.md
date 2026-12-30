@@ -25,6 +25,8 @@ updated: "2026-12-30"
 | 7 | Must it be remembered how it was before? | The past changes when a price does | `specify` |
 | 8 | Do all its columns hold for every case? | Half are empty: a table per kind | `architect` |
 
+The four of `specify` are the client's, asked with their own cases; the four of `architect` are the team's.
+
 ## The patterns [#patterns]
 
 Chosen by the answers. **A table that follows none says why.** Sources in [`MKT-49`](../market/data-modeling.md).

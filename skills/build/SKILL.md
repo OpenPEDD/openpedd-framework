@@ -3,7 +3,7 @@ name: build
 description: Build one task of an OpenPEDD change - read only its context pack, make its red tests pass in small steps, anchor the code to the IDs it implements, run the pipeline's checks, record what could not be built as written, and commit the task once with its Spec section. With screens, wire the design's mockup to the real data through its seam and measure it again against what the design merged. Use when a task of a change is ready to build ("build task 1.2", "/build", "implementá la tarea", "conectá el backend de esta pantalla"). One task per session; never the next one in the same context.
 ---
 
-<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.1, DEC-81 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.2, DEC-81 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
 
 # Build: one task, one pack, until its tests pass
 

@@ -38,8 +38,10 @@ const nextLine = (d: Derivation) => `Next: ${d.name} · ${d.decides.toLowerCase(
 /** What a development has left to define, and its next step (ARCH-37). */
 function development(root: string, ws: Workspace, id: string, { json, write }: { json?: boolean; write?: boolean }, out: Io['out']): number {
   const path = join(root, ws.spec, 'changes', id, 'definition.md');
-  if (!existsSync(path)) throw new UsageError(`${id} has no definition.md here: is this its branch?`);
-  const raw = readFileSync(path, 'utf8');
+  // A small request has only its tasks (ARCH-38): what it lacks is in them.
+  const small = !existsSync(path) && !write && existsSync(join(root, ws.spec, 'changes', id, 'tasks.md'));
+  if (!small && !existsSync(path)) throw new UsageError(`${id} has no definition.md here: is this its branch?`);
+  const raw = small ? '' : readFileSync(path, 'utf8');
   const text = raw.replace(/\r\n/g, '\n');
   const started = write ? startChecklist(text) : text;
   if (started !== text) writeFileSync(path, raw.includes('\r\n') ? started.replace(/\n/g, '\r\n') : started);

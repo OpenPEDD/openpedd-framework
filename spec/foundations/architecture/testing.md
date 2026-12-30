@@ -24,7 +24,7 @@ shows across layers. `verify` captures a screenshot only of criteria with a scre
 
 ## By what is tried [#by-case]
 
-A criterion proves the good path. **What breaks a product is tried apart**, at the cheapest level, for what the task touches:
+A criterion proves the good path. **What breaks a product is tried apart**, by [the eight what-ifs](sectors.md#what-ifs), at the cheapest level, for what the task touches:
 
 | It touches | Tried | Level |
 |---|---|---|
@@ -35,6 +35,8 @@ A criterion proves the good path. **What breaks a product is tried apart**, at t
 | A list, a total, a report | None, one, and thousands: more than each tool in the way lets through in one answer. The total is that of the list | `integration` |
 | A write | Twice in a row, two people at once, and cut in the middle | `integration` |
 | A step of a process | None of it, less, more, cancelled meanwhile, and undone: what it was before | `integration` |
+| What a role receives | The answer, as it arrives, has no field that role may not see | `integration` |
+| A session | Expired, closed, and of who lost the access, on a screen still open | `contract` |
 | Something with dates | The end of a day, a month and a year, in the business's time zone | `unit` |
 | A mail, a payment, a file | That it went out, not that the screen says so; and the service failing | `integration` |
 

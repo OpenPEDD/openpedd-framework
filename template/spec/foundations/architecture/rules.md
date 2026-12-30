@@ -4,7 +4,7 @@ description: How this project is built, and the rules each stage keeps
 owner: <owner>
 version: "1.2"
 updated: "2026-12-30"
-source: spec/foundations/architecture/task-steps.md@1.1
+source: spec/foundations/architecture/task-steps.md@1.2
 ---
 
 Layers, conventions and patterns, why each exists, and what must not be touched

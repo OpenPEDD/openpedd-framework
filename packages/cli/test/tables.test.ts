@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { main } from '../dist/cli.js';
+import { init } from '../dist/init.js';
 import { repo, write } from './helpers.ts';
 
 type Row = Record<string, unknown>;
@@ -60,10 +61,9 @@ const DOC = 'spec/foundations/architecture/tables.md';
 const doc = (...rows: string[]) =>
   `---\ntitle: Tables\ndescription: d\nowner: K\nversion: "1.0"\nupdated: "2026-12-30"\n---\n\n| Table | One row is | Told apart by | Pattern | Accepted |\n|---|---|---|---|---|\n${rows.join('\n')}\n`;
 
-async function run(cwd: string, args: string[], answers: Record<string, string> = {}) {
+async function run(cwd: string, args: string[]) {
   const out: string[] = [];
-  const ask = async (q: string, proposal: string) => Object.entries(answers).find(([k]) => q.includes(k))?.[1] ?? proposal;
-  const code = await main(args, { cwd, out: (l) => out.push(l), err: (l) => out.push(l), ask });
+  const code = await main(args, { cwd, out: (l) => out.push(l), err: (l) => out.push(l) });
   // biome-ignore lint/suspicious/noControlCharactersInRegex: the colors of the terminal
   return { code, out: out.join('\n').replace(/\x1b\[\d+m/g, '') };
 }
@@ -116,23 +116,29 @@ const text = (dir: string, p: string) => readFileSync(join(dir, p), 'utf8');
 const RULES = 'spec/foundations/architecture/rules.md';
 const VALIDATION = 'spec/foundations/architecture/validation.md';
 const dir = () => mkdtempSync(join(tmpdir(), 'pedd-validation-'));
+// Named, since init.test.ts packs a copy into the package while it runs.
+const TEMPLATE = join(import.meta.dirname, '../../../template');
+const start = async (root: string, answer?: string) => {
+  return init({ root, yes: answer === undefined, template: TEMPLATE }, async (q, proposal) =>
+    answer !== undefined && q.includes('validates the data') ? answer : proposal,
+  );
+};
 
 test('FR-WSP-22.AC1: init proposes Zod, takes another, and leaves it out only when told none', async () => {
   const plain = dir();
-  assert.equal((await run(plain, ['init', '--yes'])).code, 0);
+  await start(plain);
   assert.ok(existsSync(join(plain, VALIDATION)) && existsSync(join(plain, DOC)));
   assert.match(text(plain, 'workspace.yaml'), /^validation: \{ library: zod \}/m);
-  assert.equal(text(plain, RULES).match(/ARCH-41/g)?.length, 2);
+  assert.equal(text(plain, RULES).match(/ARCH-41/g)?.length, 1);
   assert.match(text(plain, 'spec/foundations/architecture/README.md'), /\[Validation\]\(validation\.md\)/);
   assert.equal((await run(plain, ['check'])).code, 0);
 
   const other = dir();
-  assert.equal((await run(other, ['init'], { 'validates the data': 'valibot' })).code, 0);
+  await start(other, 'valibot');
   assert.match(text(other, 'workspace.yaml'), /^validation: \{ library: valibot \}/m);
 
   const none = dir();
-  const r = await run(none, ['init'], { 'validates the data': 'none' });
-  assert.match(r.out, /pedd add validation/);
+  assert.ok((await start(none, 'none')).options.left.includes('validation'));
   assert.ok(!existsSync(join(none, VALIDATION)));
   assert.doesNotMatch(text(none, 'workspace.yaml'), /^validation:/m);
 });
@@ -141,6 +147,21 @@ test('FR-WSP-22.AC2: pedd add validation brings it once to a project that exists
   const { work } = repo({ 'workspace.yaml': 'project: t\n' });
   assert.equal((await run(work, ['add', 'validation'])).code, 0);
   assert.match(text(work, 'workspace.yaml'), /^validation: \{ library: zod \}/m);
-  assert.match(text(work, RULES), /One schema per kind of datum/);
+  assert.match(text(work, RULES), /\| Valid data \| build \|/);
   assert.match((await run(work, ['add', 'validation'])).out, /already here/);
+});
+
+test('ARCH-38, a small request: only its tasks, each with its steps once, and it does not close with one open', async () => {
+  const small = dir();
+  await start(small);
+  const TASKS = 'spec/changes/DEV-001/tasks.md';
+  write(small, { [TASKS]: '# DEV-001 · Tasks\n\n## 1.1 · The amount accepts a comma\n\nCovers: none\nTouches: action\nBlocked by: none\n' });
+  assert.equal((await run(small, ['task', 'DEV-001', 'steps'])).code, 0);
+  assert.equal(text(small, TASKS).match(/\| Valid data \|/g)?.length, 1);
+  const r = await run(small, ['status', 'DEV-001']);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /The amount accepts a comma/);
+  assert.notEqual((await run(small, ['task', 'DEV-001', 'close', '1.1'])).code, 0);
+  assert.equal((await run(small, ['check'])).code, 0);
+  assert.notEqual((await run(small, ['status', 'DEV-002'])).code, 0);
 });

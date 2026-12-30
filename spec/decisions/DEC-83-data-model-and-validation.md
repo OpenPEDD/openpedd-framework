@@ -29,4 +29,4 @@ table. Products came out with a row for each alike thing, records with no types,
 | How many rows in three years | Nobody knows; *what happens with thousands* has an answer |
 | `pedd check` fails | Some tables are right as they are: a person says so |
 
-The other parts of a product (access, saving, reading, publishing, errors) follow, one at a time.
+The other parts of a product are in [`DEC-84`](DEC-84-sectors-and-what-ifs.md).

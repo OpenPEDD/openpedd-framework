@@ -2,7 +2,7 @@
 title: The steps of a task
 description: ARCH-38 · What each task must leave, by what it touches; a project's Additional Rules, stage by stage; how a step is proved and when a task closes
 owner: Kevin
-version: "1.1"
+version: "1.2"
 updated: "2026-12-30"
 ---
 
@@ -43,6 +43,10 @@ A step only this task needs is one more row. Whatever it touches, it also gets t
 | Permissions | `action` | The server decides who may do it, not the screen | A test allowed and one denied, per role | [`ARCH-10`](testing.md) |
 | Valid data | `action` | Everything that comes in is checked on the server, by the one schema of its kind of datum, and has a limit | A test of each kind with the values that break it, and one per access point | [`ARCH-41`](validation.md) |
 | Thousands of rows | `data`, `action` | What it reads arrives whole or fails, its totals are those of the list, and it answers in its time | A test with more rows than each tool in the way lets through | [`ARCH-10`](testing.md#by-case) |
+| Whole, once, only that | `action`, `job` | It is saved whole or not at all, once though it is sent twice, and changes only what was asked | A test twice in a row, one at the same time, and one cut in the middle | [`ARCH-43`](reading-and-saving.md#saving) |
+| Only what they may see | `data`, `action` | What arrives has no field the role may not see, nor one it is worked out from | A test per role that looks at what arrived | [`ARCH-44`](access.md#fields) |
+| The way back | `action` | What it does can be undone or corrected, and leaves it as it was; or it says it cannot | A test that does it and goes back | [`ARCH-45`](failures.md#ways-out) |
+| Fails in sight | `action`, `service`, `job` | What fails leaves its trace, and the person reads what to do | A test that makes it fail | [`ARCH-45`](failures.md#in-sight) |
 | Service failure | `service` | It says what happens when the service is slow, fails or answers twice | A test for each, on the provider's sandbox | [`ARCH-10`](testing.md) |
 | Repeated and cut runs | `job` | Run twice, or cut in the middle, it leaves the same result | A test of each | [`ARCH-10`](testing.md) |
 | Tests | `every` | The task's locked tests pass | The tests, green | [`ARCH-10`](testing.md) |
@@ -126,6 +130,12 @@ An agent reads the rows of its stage, and opens only the documents they link. Wh
 **When `Proved by` is only a script of the project's `package.json`, the tool runs it**: `pedd task DEV-nnn prove 1.1`, or `pedd rules design DEV-nnn --prove`, writes
 `done`, with the script and the commit, or leaves it `missing` and shows why. It runs only when asked, and nothing else a document says:
 a spec is text, not code.
+
+## A small request [#small]
+
+A fix or a request with no definition also starts by its list: it takes the next `DEV-nnn`, with only its `tasks.md`; one task is enough, with what it touches.
+**Nothing is written before the list, and nothing is said to be done with a step open.** The agent may keep a list of its own in the session, to
+order itself: it goes with the session. The issue of the tracker shows people how far it is, one line per task, and never the steps.
 
 ## The next step [#next-step]
 

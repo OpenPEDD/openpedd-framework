@@ -29,9 +29,10 @@ validator of data and forms when a project starts, *"que sea como la opción rec
 
 ## Decisions
 
-[`DEC-83`](../../decisions/DEC-83-data-model-and-validation.md), after [`MKT-49`](../../foundations/market/data-modeling.md).
+[`DEC-83`](../../decisions/DEC-83-data-model-and-validation.md), after [`MKT-49`](../../foundations/market/data-modeling.md), and
+[`DEC-84`](../../decisions/DEC-84-sectors-and-what-ifs.md), the other sectors, after [`MKT-50`](../../foundations/market/sectors-and-checks.md).
 
 ## Left for later
 
 The code of each kind of datum and the script that makes thousands of rows, once two projects use the same ones. The indexes of Prisma. The sources of
-`MKT-49` read only by search. The other parts of a product: access, saving, reading, publishing and errors.
+`MKT-49` read only by search. The chapters of OWASP ASVS `MKT-50` did not read.

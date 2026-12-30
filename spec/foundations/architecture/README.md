@@ -40,6 +40,10 @@ domain and the modules; a technical choice with options is an `ADR` in `decision
 | [Events](events.md) | `ARCH-39` | What happens in a product and what each thing causes: the list, the engine and what checks it. Optional |
 | [Modeling the data](data-modeling.md) | `ARCH-40` | The eight questions each table answers, the patterns, what is checked, and how a product that exists is gone over |
 | [Validating what comes in](validation.md) | `ARCH-41` | One schema per kind of datum for the UI, the API and the MCP, and the values that try to break it |
+| [The sectors of a product](sectors.md) | `ARCH-42` | The 13 parts that are checked, the rule of each, and the eight what-ifs |
+| [Reading and saving](reading-and-saving.md) | `ARCH-43` | A query that arrives whole whatever there is; a change saved whole, once, and touching only what was asked |
+| [Who gets in, and what reaches them](access.md) | `ARCH-44` | UI, API and MCP as ways in to one action; the session, permissions, and data not everyone may see |
+| [When it goes another way](failures.md) | `ARCH-45` | The way out of each step, what is outside, what was published, and no failure in silence |
 | [The definition against the code](comparison.md) | `ARCH-36` | How each item is compared with the code, and where something new is written |
 | [The development cycle](development.md) | `ARCH-35` | The kinds of development, how a change propagates, what is left to review, and where two cross |
 | [Moving to Drizzle](drizzle.md) | `ARCH-33` | How a product whose tables are in SQL moves them to Drizzle without changing its database, and what stays in SQL |

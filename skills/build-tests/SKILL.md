@@ -3,7 +3,7 @@ name: build-tests
 description: The first step of an OpenPEDD change's build, in its own session - turn the approved spec into tasks, empty contracts and one red test per acceptance criterion, named with its ID, then lock them with pedd lock so the session that writes the code cannot change them. Use when a change's definition is approved and build starts ("/build-tests", "escribí los tests de este cambio", "armá el plan y los tests en rojo"). Never write the code in this session.
 ---
 
-<!-- Source: OpenPEDD spec build PRD v1.22 (build·tests), plan PRD, ARCH-38 v1.1, DEC-81 v1.0, DEC-50, ARCH-10, RULE-13 and RULE-21. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec build PRD v1.22 (build·tests), plan PRD, ARCH-38 v1.2, DEC-81 v1.0, DEC-50, ARCH-10, RULE-13 and RULE-21. Change those first, then this file. -->
 
 # Build · tests: the exam, written before the code
 
