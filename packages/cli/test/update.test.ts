@@ -157,6 +157,13 @@ test('branches.check: false leaves the branch check out of CI, and the rest is k
   assert.doesNotMatch(ci, /Branch check|needs:|\*version|&version/);
   assert.match(ci, / {6}- name: The pedd of this project\n {8}run: \|\n/);
   assert.match(ci, /pedd check/);
+  // Every line of it is one of the whole file, and each step is there once.
+  const whole = text(template, CI).replace('branches: [dev]', 'branches: [main]').split('\n');
+  for (const l of ci.split('\n').filter((x) => !x.startsWith('#') && !/^ {6}- name: The pedd|^jobs:|^ {2}check:/.test(x))) {
+    assert.ok(whole.includes(l), `not a line of the template: ${l}`);
+  }
+  assert.equal(ci.match(/- name: pedd check/g)?.length, 1);
+  assert.equal(ci.match(/GITHUB_ENV/g)?.length, 1);
   assert.deepEqual(go(work).edited, []);
 });
 
