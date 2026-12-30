@@ -2,7 +2,7 @@
 title: Reading and saving
 description: ARCH-43 · How a query arrives whole whatever there is, and how a change is saved whole, once, and touching only what was asked
 owner: Kevin
-version: "1.0"
+version: "1.1"
 updated: "2026-12-30"
 ---
 
@@ -35,7 +35,9 @@ Two of the [sectors](sectors.md) of a product. Sources in [`MKT-50`](../market/s
 | **What is limited is taken under a lock** | The last one is sold twice |
 | **It carries a key of its own, so sent twice it is done once** | A double press, or an answer that was lost |
 | **What goes out (a mail, a charge) leaves after it is saved**, from an outbox | It was sent, and there is nothing saved |
-| **Going back restores what was applied then**, not what it would be today | The rate changed since |
+| **What it carries is named by its ID, never by its name.** A file promised and missing stops it | Two receipts are called the same, and one gets the other's |
+| **What enters a closed period is checked, not only what was there**, under the lock that closes it | The month the accountant has changes later |
+| **Going back restores what was applied then**, not what it would be today. The browser says only which change to undo; the server knows how it was | The rate changed since; and what the browser says can be changed |
 | **The server decides what it can work out**: an amount, a state, whose it is, the time | What the browser sends can be changed |
 | **Money is exact, with its currency and one rule to round** | Cents that do not add up |
 | **The day is that of the business's time zone**, given as an input | At nine at night it is already tomorrow for the server |

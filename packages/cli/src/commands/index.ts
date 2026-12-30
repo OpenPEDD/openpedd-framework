@@ -11,12 +11,14 @@ import { initCommand } from './init.js';
 import { installCommand } from './install.js';
 import { lockCommand } from './lock.js';
 import { piecesCommand } from './pieces.js';
+import { readCommand } from './read.js';
 import { rulesCommand } from './rules.js';
 import { sizeCommand } from './size.js';
 import { statusCommand } from './status.js';
 import { stepCommand } from './step.js';
 import { taskCommand } from './task.js';
 import { timeCommand } from './time.js';
+import { updateCommand } from './update.js';
 import { viewCommand } from './view.js';
 
 export const COMMANDS: Command[] = [
@@ -28,10 +30,12 @@ export const COMMANDS: Command[] = [
   compareCommand,
   statusCommand,
   rulesCommand,
+  readCommand,
   taskCommand,
   eventsCommand,
   initCommand,
   addCommand,
+  updateCommand,
   branchCommand,
   stepCommand,
   timeCommand,

@@ -2,7 +2,7 @@
 title: When it goes another way
 description: ARCH-45 · Every step has a way out, what is outside may not answer, what was published is seen working, and no failure passes in silence
 owner: Kevin
-version: "1.0"
+version: "1.1"
 updated: "2026-12-30"
 ---
 
@@ -34,6 +34,9 @@ A state that can be entered and not left is a mistake of the definition, unless 
 | Rule | Why |
 |---|---|
 | *Sent*, *charged*, *saved* are said when it was confirmed; before, *on its way* | People act on what the screen says |
+| It is tried again with longer waits each time, for as long as the matter is worth; when it is given up, someone is told | Five tries in five minutes lose every mail of a short outage |
+| Every call outside has a time limit, and none is made with a transaction open | One that does not answer holds the connections of everyone |
+| Each part of a job that runs alone fails alone | One that breaks takes the charges of the day with it |
 | What failed is seen by who can solve it, with what to do | A list nobody looks at is silence |
 | A test looks at what went out, never at the mark that says so | The mark was there, and the mail was not |
 
@@ -54,9 +57,10 @@ How a change reaches each environment is [Release](release.md). Besides:
 
 | Rule | Why |
 |---|---|
-| Each unexpected error leaves its trace: when, who, where, what they were doing; with no personal nor secret data | It cannot be repaired without it |
+| Each unexpected error leaves its trace: when, who, where, what they were doing; with no personal nor secret data. The errors of a database carry the values of the query: they are taken out | It cannot be repaired without it |
 | Someone is told, by name, of what stops people from working | They find out from the client otherwise |
 | The person reads what happened and what to do, in their words, with a code to ask by; never what the database said | It says nothing to them, and too much to others |
+| A connection that drops is taken up again; it does not end the process | One idle connection took down who was working |
 | When in doubt it stops: a check that could not run is not a yes | It lets through what it was there to stop |
 
 ## What is checked

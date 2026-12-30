@@ -2,7 +2,7 @@
 title: Validating what comes in
 description: ARCH-41 · Each kind of datum has one schema, used by the UI, the API and the MCP, and one table of values that try to break it
 owner: Kevin
-version: "1.0"
+version: "1.1"
 updated: "2026-12-30"
 ---
 
@@ -24,6 +24,7 @@ MCP ─┘
 | **It starts from the table's column and is completed by hand** | The column gives type, length and choices; not the comma of an amount, a day that exists, an empty name, nor a number below zero ([tried](../market/data-modeling.md#what-a-validator-takes-from-a-schema)) |
 | **One field per kind in the catalog**, that shows and reads it the same way | An amount typed `12,5` is never read as 125 |
 | **What it refuses, it says in the person's words**, beside the field ([`RULE-39`](../rules/interaction.md#rule-39)) | The error of the database reaches nobody |
+| **What is of another type is refused, never emptied nor turned into something near** | A number where a list went erases the list |
 | **The database refuses it too**: its type, its limits | What does not go through the action also counts |
 
 ## The values that try to break it [#values]
@@ -36,7 +37,7 @@ Each kind is tried **once** with all of its row, as a `unit` test of its schema.
 | Text | Numbers alone, accents, `ñ`, emoji, quotes, `<b>`, `%` `_` `\`, line breaks, a hundred thousand characters |
 | Quantity | Zero, below zero, a decimal, one enormous, letters |
 | Money, percentage | `12,5` · `12.5` · `1.234,50` · `1,234.50`, typed and pasted; below zero; over 100 %; three decimals |
-| Date | One that does not exist, 29 February, the other order of day and month, the last minute of a day in the business's time zone, another year |
+| Date | One that does not exist (`2026-02-31`: many readers of dates take it, and move it to March), 29 February, the other order of day and month, the last minute of a day in the business's time zone, another year |
 | Mail, phone, document | With spaces, hyphens and dots, in capitals, a digit less, the same one written another way |
 | Choice | One not in the list, one retired |
 | File | Another type with its name changed, empty, over the size, a name with accents |

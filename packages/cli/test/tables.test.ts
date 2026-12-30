@@ -80,7 +80,7 @@ test('FR-VEW-45.AC1: what the shape of each table leaves open, one warning per q
   assert.match(said(r.out, 'limit'), /write: bill \(1\) \(ARCH/);
   assert.match(said(r.out, 'relation'), /exists: bill\.seller_id \(ARCH/);
   assert.match(said(r.out, 'index'), /grows: line \(1\), visit \(1\) \(ARCH/);
-  assert.match(said(r.out, 'optional'), /apart: claim \(7 of 9\) \(ARCH/);
+  assert.match(said(r.out, 'optional'), /apart: claim \(7 of 8\) \(ARCH/);
   assert.doesNotMatch(r.out, /validates/);
 });
 

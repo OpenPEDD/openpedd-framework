@@ -2,8 +2,8 @@
 title: Moving to Drizzle
 description: ARCH-33 · How a product whose tables are in SQL moves them to Drizzle without changing its database, and what stays in SQL
 owner: Kevin
-version: "1.0"
-updated: "2026-12-22"
+version: "1.1"
+updated: "2026-12-30"
 ---
 
 # ARCH-33 · Moving to Drizzle
@@ -25,7 +25,7 @@ what the OpenPEDD Cloud did, with 48 tables.
 |---|---|---|
 | 1 | A package for the tables, `packages/db`, with `drizzle-orm` and `drizzle-kit` | It installs |
 | 2 | Build the local database with the migrations; `drizzle-kit pull` writes the tables and their state from it | There is one `schema.ts` and one `snapshot.json` |
-| 3 | Build a second, empty database from Drizzle alone, and compare both in Postgres' own catalog: tables, columns, constraints, indexes, policies, and which tables have row-level security | Nothing differs, or each difference has its reason written |
+| 3 | Build a second, empty database from Drizzle alone (**its functions first**: generated columns and policies may call them), and compare both in Postgres' own catalog: tables, columns, constraints, indexes, policies, and which tables have row-level security | Nothing differs, or each difference has its reason written |
 | 4 | **A person reviews the protection of each table**: on, with each policy's roles and conditions as they were | Every table is reviewed |
 | 5 | Decide who applies the migrations, below, and write it as an `ADR` | It is decided |
 | 6 | Name the schema in `workspace.yaml`: `views: { data-model: { path: packages/db/drizzle, format: drizzle } }` ([`ENT-16`](../domain/workspace.md)) | `pedd view data-model` draws the tables |
@@ -41,6 +41,18 @@ what the OpenPEDD Cloud did, with 48 tables.
 
 In the first, the state may be one file, with the migrations elsewhere:
 `{ path: packages/db/snapshot.json, format: drizzle, comments: supabase/migrations }`.
+
+## Records kept as JSON [#json]
+
+Reading them with Drizzle changes nothing by itself: the database still accepts anything. It is done in stages, each one worth it alone:
+
+| # | Stage | Gives |
+|---|---|---|
+| 1 | The tables, as they are, are read with Drizzle | They are seen and checked |
+| 2 | **Limits and relations over columns the database works out from the JSON**: a customer that exists, a known state, one charge per sale | Most of the protection, with no data moved |
+| 3 | Real columns, a table at a time, money first: filled beside the JSON, written both ways, compared, and only then read | Exact types and relations |
+
+Whoever still sends the old shape (a phone with no signal, a tab left open) goes on working until the last one.
 
 ## What stays in SQL
 

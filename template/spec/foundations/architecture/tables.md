@@ -4,7 +4,7 @@ description: What one row of each table is, what tells it apart, and the pattern
 owner: <owner>
 version: "1.0"
 updated: "2026-12-30"
-source: spec/foundations/architecture/data-modeling.md@1.0
+source: spec/foundations/architecture/data-modeling.md@1.1
 ---
 
 No table is made before its eight questions are answered, and each has its row here

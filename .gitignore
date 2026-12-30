@@ -3,3 +3,6 @@
 node_modules/
 packages/*/dist/
 packages/cli/template/
+packages/cli/skills/
+packages/cli/agents/
+packages/cli/framework/
