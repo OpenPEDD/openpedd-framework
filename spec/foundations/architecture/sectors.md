@@ -13,16 +13,16 @@ updated: "2026-12-30"
 
 ## The eight what-ifs [#what-ifs]
 
-| # | What if… |
-|---|---|
-| 1 | what comes is of another type or form? |
-| 2 | it is missing, empty or zero? |
-| 3 | there are thousands? |
-| 4 | someone else does it, or someone who may not? |
-| 5 | it happens twice, or two at once? |
-| 6 | it is cut or fails halfway? |
-| 7 | it has to go back? |
-| 8 | it is another day, month, year or hour? |
+| # | What if… | Asked in |
+|---|---|---|
+| 1 | it is missing, empty or zero? | `specify`, of the client |
+| 2 | someone else does it, or someone who may not? | `specify` |
+| 3 | it happens twice, or two at once? | `specify` |
+| 4 | it has to go back? | `specify` |
+| 5 | what comes is of another type or form? | `architect`, by the team |
+| 6 | there are thousands? | `architect` |
+| 7 | it is cut or fails halfway? | `architect` |
+| 8 | it is another day, month, year or hour? | `architect` |
 
 **Each is answered with a test, or with *does not apply* and why.** What is tried for each, and at which level, is in
 [Testing](testing.md#by-case). A table has eight questions of its own besides, on its [shape](data-modeling.md#questions).
@@ -49,8 +49,8 @@ updated: "2026-12-30"
 
 | Stage | Does |
 |---|---|
-| `specify` | The what-ifs 2, 4, 5 and 7 of each step, in the client's words; which data not everyone may see |
-| `architect` | The sectors the development touches; for each, its rule and how it is proved here. What this project does otherwise goes to its [Additional Rules](task-steps.md#additional-rules) |
+| `specify` | The what-ifs 1 to 4 of each step, in the client's words; which data not everyone may see |
+| `architect` | The what-ifs 5 to 8, and the sectors the development touches; for each, its rule and how it is proved here. What this project does otherwise goes to its [Additional Rules](task-steps.md#additional-rules) |
 | `build-tests` | A test for each what-if that applies |
 | `build` | The [steps of each task](task-steps.md#ours) |
 | `verify` | Each sector touched, by its [lens](review-lenses.md): what was answered *does not apply* first |

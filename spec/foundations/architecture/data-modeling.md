@@ -19,13 +19,13 @@ updated: "2026-12-30"
 | 1 | What does one row represent? | It cannot be said in one sentence: it is two tables | `specify`, with real cases |
 | 2 | Is each one told apart, or are they alike and it is enough to count them? | Alike: one row with how many | `specify` |
 | 3 | What makes it unique, besides an invented number? | The same thing is entered twice | `specify` |
-| 4 | What happens with thousands? | It is read in parts, added up in the database, or kept as a quantity | `architect` |
-| 5 | Does each datum have its type and its limits, in the database? | It is kept as text or JSON, and anything fits | `architect` |
-| 6 | Is it kept or worked out, and does it live in one place? | Two copies differ one day | `architect` |
-| 7 | Must it be remembered how it was before? | The past changes when a price does | `specify` |
+| 4 | Must it be remembered how it was before? | The past changes when a price does | `specify` |
+| 5 | What happens with thousands? | It is read in parts, added up in the database, or kept as a quantity | `architect` |
+| 6 | Does each datum have its type and its limits, in the database? | It is kept as text or JSON, and anything fits | `architect` |
+| 7 | Is it kept or worked out, and does it live in one place? | Two copies differ one day | `architect` |
 | 8 | Do all its columns hold for every case? | Half are empty: a table per kind | `architect` |
 
-The four of `specify` are the client's, asked with their own cases; the four of `architect` are the team's.
+The first four are the client's, asked with their own cases; the last four, the team's.
 
 ## The patterns [#patterns]
 
@@ -64,10 +64,10 @@ Chosen by the answers. **A table that follows none says why.** Sources in [`MKT-
 | Word | Found | Question |
 |---|---|---|
 | `apart` | Only an invented number is unique | 2 · 3 |
-| `typed` | The record is kept as JSON | 5 |
-| `limit` | An amount no rule of the database bounds | 5 |
-| `relation` | A column names another row, and nothing checks it is there | 5 |
-| `index` | A relation with no index | 4 |
+| `typed` | The record is kept as JSON | 6 |
+| `limit` | An amount no rule of the database bounds | 6 |
+| `relation` | A column names another row, and nothing checks it is there | 6 |
+| `index` | A relation with no index | 5 |
 | `optional` | Eight columns or more, and over half may be empty | 8 |
 
 Indexes, uniques and limits are read from Drizzle only: of Prisma, those three say nothing. **Rows that differ only in their number** are seen in the

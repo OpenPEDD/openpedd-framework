@@ -18,7 +18,7 @@ decided that stage must keep, from [Architecture Rules](spec/foundations/archite
 Write its list first, in `spec/changes/DEV-nnn/tasks.md`, with the next number: each task with what it touches, then `pedd task DEV-nnn steps` gives it its steps
 ([`ARCH-38`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/task-steps.md#small)). Without `pedd`, copy them from there. Settle each with its proof as you go: what is only
 in the conversation is lost when it is summed up. Never say it is done with a step open. For each part it touches, answer
-[the eight what-ifs](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md#what-ifs): another type, nothing, thousands, someone else, twice, halfway, going back, another day.
+[the eight what-ifs](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md#what-ifs): nothing, someone else, twice, going back, another type, thousands, halfway, another day.
 
 ### Before writing
 
