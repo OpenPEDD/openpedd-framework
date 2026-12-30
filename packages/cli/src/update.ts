@@ -38,10 +38,13 @@ function noBranchJob(text: string): string {
   const to = text.indexOf('  check:\n    name: Spec checks\n');
   const step = text.slice(from, to).match(/ {6}- &version\n((?: {8}.*\n)+)/)?.[1];
   if (from < 0 || to < from || !step) throw new UpdateError('the template of the checks in CI is not as expected', 3);
-  return (text.slice(0, from) + text.slice(to))
-    .replace(/ {4}needs: branch\n {4}if: .*\n/, '')
-    .replace('      - *version\n', `      - ${step.trimStart()}`)
-    .replace('the branch check\n# first, then the spec checks.', 'the spec checks.\n# The branch check is off: `branches.check` in workspace.yaml.');
+  return (
+    (text.slice(0, from) + text.slice(to))
+      .replace(/ {4}needs: branch\n {4}if: .*\n/, '')
+      // By a function: in a text, `$'` would mean what comes after, and the step has one.
+      .replace('      - *version\n', () => `      - ${step.trimStart()}`)
+      .replace('the branch check\n# first, then the spec checks.', 'the spec checks.\n# The branch check is off: `branches.check` in workspace.yaml.')
+  );
 }
 
 /** Ours too, kept up only where the project already has them. */

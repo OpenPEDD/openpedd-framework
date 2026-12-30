@@ -642,7 +642,7 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
     writes.push({ path: 'CLAUDE.md', action: 'create', before: null, after: readFileSync(join(tpl, 'CLAUDE.md'), 'utf8') });
   } else {
     const before = readFileSync(join(root, agentsFile), 'utf8');
-    const after = MARK.test(before) ? before.replace(MARK, block) : `${before.replace(/\n*$/, '\n')}\n${block}\n`;
+    const after = MARK.test(before) ? before.replace(MARK, () => block) : `${before.replace(/\n*$/, '\n')}\n${block}\n`;
     if (after !== before) writes.push({ path: agentsFile, action: 'change', before, after });
     else report.kept.push(agentsFile);
   }
