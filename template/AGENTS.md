@@ -7,6 +7,11 @@ This project's spec lives in `spec/`, written in [OpenPEDD](https://github.com/o
 format. Read this before writing anything. It does not repeat the rules: it points to where each one
 lives. How the spec is laid out is in [spec/README.md](spec/README.md).
 
+**It is always used, without being asked**: any request, however small, goes through what follows. `pedd` is a dependency of this
+project (`pnpm pedd …`, or `npx pedd …`), and `pedd read <name>` says each rule as the installed version has it, with no network:
+`pedd read sectors`, `pedd read data-modeling`, `pedd read RULE-41`; with no name, the list. If it is not installed, install the
+dependencies first. When `pedd check` says this file is behind, run `pedd update`.
+
 ### Before a stage
 
 Run `pedd rules <stage>` (`specify`, `architect`, `design`, `build-tests`, `build`, `verify`, `publish`, `measure`): what this project
@@ -102,7 +107,8 @@ pnpm check:links       # relative links to a missing file or anchor
 pnpm check:size        # token budget per document (RULE-04)
 pnpm check:workspace   # the monorepo's conventions, each problem with its fix
 pnpm lint && pnpm check-types && pnpm test   # the code, through turbo
-pedd view              # every view of the spec as a map, once the CLI is installed
+pnpm pedd check        # the spec, the tables, and whether this project is at the version of its pedd
+pnpm pedd view         # every view of the spec as a map
 ```
 
 Run them before committing. `check:size` only warns: a budget is a guide, never a gate (DEC-49).

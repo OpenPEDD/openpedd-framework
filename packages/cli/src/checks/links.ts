@@ -11,7 +11,8 @@ function linksCheck(model: Spec, { root }: Context) {
   for (const d of model.documents) {
     const text = markdown.stripCode(d.text);
     for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
-      if (/^(https?:|mailto:)/.test(target)) continue;
+      // `/orders` is an address of the product, in a help article: a file is linked from where the document is.
+      if (/^(https?:|mailto:|tel:|\/)/.test(target)) continue;
       const [file, anchor] = target.split('#');
       const resolved = file ? posix.normalize(posix.join(posix.dirname(d.path), file)) : d.path;
       if (!anchors.has(resolved) && !existsSync(join(root, resolved))) {

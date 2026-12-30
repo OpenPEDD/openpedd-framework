@@ -57,6 +57,12 @@ const isOurs = (path: string): boolean => {
   }
 };
 
+/** Whether the project already has a skill of ours. */
+export function installed(root: string): boolean {
+  const dir = join(root, '.claude', 'skills');
+  return existsSync(dir) && readdirSync(dir).some((n) => isOurs(join(dir, n)));
+}
+
 /** Installs every skill and agent of the source into <root>/.claude. Returns what it did, per item. */
 export function install({ root, from, link = false, force = false }: InstallOptions): InstallReport {
   const source = sourceOf(from);

@@ -3,7 +3,7 @@ name: architect-research
 description: Research and recommend the architecture of a product or a development once its business, domain and product are defined - turn what was defined into needs, compare real options with sources, and leave one recommendation per choice for the team to confirm. Use when someone asks "how should we build this", "which architecture", "qué arquitectura me recomendás", "cómo lo armamos", which provider, queue, permission model or database to use, or when `pedd status` says Architecture opens. It never runs before the rest is settled, and never decides for the team.
 ---
 
-<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.2 (Additional Rules), ARCH-40 v1.0, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.2 (Additional Rules), ARCH-40 v1.1, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
 
 # Architecture: researched knowing what is needed
 

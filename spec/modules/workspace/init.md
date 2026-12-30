@@ -2,7 +2,7 @@
 title: pedd init
 description: Stage 0 · What pedd init installs in each kind of folder, and its requirements with their criteria, slice by slice
 owner: Kevin
-version: "1.10"
+version: "1.11"
 updated: "2026-12-30"
 status: draft
 ---
@@ -48,6 +48,9 @@ The first slice: steps 1, 2 (`mono`), 4, 5, 7, 10 and 11 of the [main flow](prd.
 | `FR-WSP-20` | The system shall end its report with what the product has to define, by part and in order, and the command that says what is missing | What is left is known from the first day ([`DEC-79`](../../decisions/DEC-79-definition-checklist.md)) | Team | `AC1` | `draft` |
 | `FR-WSP-21` | The system shall ask, for each optional piece, whether the product needs it, proposing no, and bring those answered yes or named in `--with`; `pedd add <piece>` shall bring the same to a project already on OpenPEDD, changing only what the piece adds, after a backup, and nothing the second time | Only some products need them ([`DEC-82`](../../decisions/DEC-82-events.md)) | Team | `AC1` · `AC2` · `AC3` | `draft` |
 | `FR-WSP-22` | The system shall ask which library validates the data that comes in (`zod`, `valibot`, `arktype` or none), proposing Zod, take the proposal with `--yes`, and bring its document, what it adds to the step *Valid data* and `validation` in `workspace.yaml`; `pedd add validation` shall bring the same, with Zod | One rule per kind of datum, for every access point ([`DEC-83`](../../decisions/DEC-83-data-model-and-validation.md)) | Team | `AC1` · `AC2` | `draft` |
+| `FR-WSP-23` | When a person runs `pedd update`, the system shall bring OpenPEDD's block in `AGENTS.md`, the line of `CLAUDE.md` that reads it, the checks in CI, its own scripts, the skills where they are installed and `@openpedd/cli` in `package.json` to the version that runs; create the sheets of rules and tables that are missing; keep and show each file of its own that is not as it left it, replacing it only when `--force` names it; and touch neither the rest of the spec nor `workspace.yaml` | A project that stays behind works with old rules, and nobody sees it ([`DEC-85`](../../decisions/DEC-85-pedd-is-a-dependency.md)) | Team | `AC1` · `AC2` · `AC3` · `AC4` | `draft` |
+| `FR-WSP-24` | When a person or an agent runs `pedd read <name or ID>`, the system shall print that document of OpenPEDD, or that rule, as the installed version has it, with no network; with no name, the list | What is read on the web may be of another version | Team | `AC1` | `draft` |
+| `FR-WSP-25` | While `@openpedd/cli` is among a project's dependencies, `pedd check` shall fail when `AGENTS.md` does not have the block of that version, when `CLAUDE.md` does not read `AGENTS.md`, or when the files of OpenPEDD were left at another version, naming `pedd update` | That OpenPEDD is always used cannot depend on someone asking for it | Team | `AC1` | `draft` |
 | `NFR-WSP-01` | The system shall finish `init` when a tool is missing (git, a package manager), saying what it could not do | A missing tool never stops `init` | — | `AC1` | `draft` |
 
 ## Acceptance criteria
@@ -84,10 +87,16 @@ The first slice: steps 1, 2 (`mono`), 4, 5, 7, 10 and 11 of the [main flow](prd.
 | `FR-WSP-21.AC3` | An empty folder | `pedd init --with nothing-known` | It stops before writing, and names the pieces there are |
 | `FR-WSP-22.AC1` | An empty folder | `pedd init --yes`; again, answering `valibot`; again, answering `none` | The first has `validation.md`, its rule and `library: zod`; the second, `library: valibot`; the third has none of them, and its report names `pedd add validation` |
 | `FR-WSP-22.AC2` | A project on OpenPEDD with no validator | `pedd add validation`, twice | It has the three; the second time nothing changes |
+| `FR-WSP-23.AC1` | A project on OpenPEDD with instructions of its own and no block, no `CLAUDE.md`, and no `pedd` | `pedd update`, twice | Its instructions stay and the block is after them, `CLAUDE.md` reads them, `package.json` has the exact version, the check in CI and the sheets are there; the second time nothing changes |
+| `FR-WSP-23.AC2` | A file of OpenPEDD as it left it, another edited by hand, both of an older version | `pedd update`; then with `--force` naming the second | The first is changed with a backup and the second kept, with its difference; then the second is changed too |
+| `FR-WSP-23.AC3` | A project with changes that are not committed | `pedd update`; then `--dry-run` | It stops and writes nothing; then it shows what it would write |
+| `FR-WSP-23.AC4` | A sheet of rules the project filled | `pedd update` | It is as it was |
+| `FR-WSP-24.AC1` | An installed `pedd` | `pedd read sectors`, `pedd read RULE-41`, `pedd read nothing` | The document; only that rule; an error that says how to list them |
+| `FR-WSP-25.AC1` | A project after `pedd update`; then with its block changed, `CLAUDE.md` without its line and an older manifest; and one with no `pedd` of its own | `pedd check` | It passes; it fails for each; the last is not looked at |
 | `NFR-WSP-01.AC1` | A folder that is not a git repo | `pedd init --yes` | It finishes; the report says the uncommitted check did not run |
 
 ## The next slices [#next-slices]
 
 Each is a change of its own: creating or connecting the repos (step 3) and `split`; the stack in
 `.pedd/stack.json` (step 6, with the Stack Analyser, [`DEC-63`](../../decisions/DEC-63-technical-defaults.md)); the tools of each stage (step 8); the
-skills, judges and MCP (step 9); detecting Nx; and `doctor`, `update` and `adopt`.
+skills, judges and MCP (step 9); detecting Nx; and `doctor` and `adopt`.

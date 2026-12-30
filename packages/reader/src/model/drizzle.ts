@@ -103,7 +103,7 @@ function rowsOfTables(data: Json): Json[] {
     // 0.x turns the protection on with the first policy and leaves the flag as it was.
     rows.push({ entityType: 'tables', schema, name: t.name, isRlsEnabled: Boolean(t.isRLSEnabled || policies.length) });
     for (const c of list(t.columns)) {
-      rows.push({ entityType: 'columns', ...at, name: c.name, type: c.type, notNull: c.notNull });
+      rows.push({ entityType: 'columns', ...at, name: c.name, type: c.type, notNull: c.notNull, generated: c.generated });
       if (c.primaryKey) rows.push({ entityType: 'pks', ...at, name: `${t.name}_pkey`, columns: [c.name] });
     }
     for (const k of list(t.compositePrimaryKeys)) rows.push({ entityType: 'pks', ...at, name: k.name, columns: k.columns });
@@ -164,6 +164,7 @@ export function readDrizzle(used: string[], files: Map<string, string>): Table[]
           nullable: !c.notNull && !pk.includes(c.name),
           key: pk.includes(c.name),
           unique: alone.includes(c.name),
+          ...(c.generated ? { generated: true } : {}),
         })),
         foreignKeys: of('fks').map((f) => ({ columns: f.columns, to: idOf(f.schemaTo ?? 'public', f.tableTo) })),
         policies: of('policies').map((p) => ({

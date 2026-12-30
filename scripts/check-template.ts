@@ -24,10 +24,9 @@ for (const name of SCRIPTS) {
   else if (readFileSync(copy, 'utf8') !== read(`scripts/${name}`)) fail(`template/scripts/${name}: differs from scripts/${name}`);
 }
 
-// The template's CI runs this version of the CLI, by its tag (ARCH-08, a package).
-const cli = `@openpedd/cli@${JSON.parse(read('packages/cli/package.json')).version}`;
-if (!read('template/.github/workflows/pedd.yml').includes(`PEDD_VERSION: '${cli}'`))
-  fail(`template/.github/workflows/pedd.yml: PEDD_VERSION is not ${cli}`);
+// The template takes this version of the CLI; its CI runs the one package.json says (DEC-85).
+const cli = JSON.parse(read('packages/cli/package.json')).version;
+if (JSON.parse(read('template/package.json')).devDependencies['@openpedd/cli'] !== cli) fail(`template/package.json: @openpedd/cli is not at ${cli}`);
 
 for (const path of specFiles().filter((p: string) => p.startsWith('template/'))) {
   const source = read(path).match(/^---\n[\s\S]*?^source:\s*(\S+)\s*$/m)?.[1];

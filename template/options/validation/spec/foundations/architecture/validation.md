@@ -4,7 +4,7 @@ description: The kinds of datum of this product, the schema of each and what it 
 owner: <owner>
 version: "1.0"
 updated: "2026-12-30"
-source: spec/foundations/architecture/validation.md@1.0
+source: spec/foundations/architecture/validation.md@1.1
 ---
 
 Every datum that comes in, from the UI, the API or the MCP, is of one of these kinds, and is validated in the server by its schema

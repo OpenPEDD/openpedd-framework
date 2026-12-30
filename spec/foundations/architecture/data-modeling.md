@@ -2,7 +2,7 @@
 title: Modeling the data
 description: ARCH-40 · The eight questions each table answers, the patterns to choose from, what is checked alone, and how a product that exists is gone over
 owner: Kevin
-version: "1.0"
+version: "1.1"
 updated: "2026-12-30"
 ---
 
@@ -16,9 +16,9 @@ updated: "2026-12-30"
 
 | # | Question | If not | Asked in |
 |---|---|---|---|
-| 1 | What does one row represent? | It cannot be said in one sentence: it is two tables | `specify`, with real cases |
+| 1 | What does one row represent? | It cannot be said in one sentence, or a column says which of several things it is: it is several tables | `specify`, with real cases |
 | 2 | Is each one told apart, or are they alike and it is enough to count them? | Alike: one row with how many | `specify` |
-| 3 | What makes it unique, besides an invented number? | The same thing is entered twice | `specify` |
+| 3 | What makes it unique, besides an invented number? And once one was removed, may another take its place? | The same thing is entered twice, or can never be entered again | `specify` |
 | 4 | Must it be remembered how it was before? | The past changes when a price does | `specify` |
 | 5 | What happens with thousands? | It is read in parts, added up in the database, or kept as a quantity | `architect` |
 | 6 | Does each datum have its type and its limits, in the database? | It is kept as text or JSON, and anything fits | `architect` |
@@ -59,19 +59,19 @@ Chosen by the answers. **A table that follows none says why.** Sources in [`MKT-
 
 ## What is checked [#checks]
 
-`pedd check`, `tables`, from what the [ORM](items/data.md#orm) keeps; always warnings, since a person decides:
+`pedd check`, `tables`, from what the [ORM](items/data.md#orm) keeps; always warnings, since a person decides. `--all` names every table:
 
 | Word | Found | Question |
 |---|---|---|
 | `apart` | Only an invented number is unique | 2 · 3 |
-| `typed` | The record is kept as JSON | 6 |
+| `typed` | The record, or part of it, is kept as JSON | 6 |
 | `limit` | An amount no rule of the database bounds | 6 |
 | `relation` | A column names another row, and nothing checks it is there | 6 |
 | `index` | A relation with no index | 5 |
 | `optional` | Eight columns or more, and over half may be empty | 8 |
 
 Indexes, uniques and limits are read from Drizzle only: of Prisma, those three say nothing. **Rows that differ only in their number** are seen in the
-data, not in the schema: `scripts/same-rows.sql`, on a local database with the example data. A handful is enough: it does not wait for thousands.
+data, not in the schema: `scripts/same-rows.sql`, on a local database with the example data. An index made by hand in a migration is not in what Drizzle keeps: it is said in `Accepted`. A handful is enough: it does not wait for thousands.
 
 ## A product that exists [#existing]
 

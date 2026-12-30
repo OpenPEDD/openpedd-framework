@@ -3,7 +3,8 @@
 --
 --   psql "$DATABASE_URL" -f scripts/same-rows.sql
 --
--- A line is a question, not an error: a list of settings may repeat a value.
+-- A line is a question, not an error: a list of settings may repeat a value. With no data there is nothing to compare: the
+-- first table says how many rows were looked at.
 create or replace function pg_temp.same_rows() returns table ("table" text, "rows" bigint, "different" bigint)
 language plpgsql as $$
 declare
@@ -14,8 +15,10 @@ begin
   for t in
     select c.oid, n.nspname, c.relname
       from pg_class c join pg_namespace n on n.oid = c.relnamespace
-     where c.relkind = 'r' and n.nspname = 'public'
-     order by c.relname
+     where c.relkind = 'r'
+       and n.nspname not in ('pg_catalog', 'information_schema', 'auth', 'storage', 'extensions', 'realtime', 'vault', 'drizzle')
+       and n.nspname not like 'pg\_%'
+     order by n.nspname, c.relname
   loop
     -- Its key when it is one column, what is generated, and when and by whom it was made.
     select array_agg(a.attname::text) into own
@@ -30,9 +33,11 @@ begin
       row_text := format(
         '(%s) || jsonb_build_object(''data'', case when jsonb_typeof(r.data) = ''object'' then r.data - ''id'' else r.data end)', row_text);
     end if;
-    return query execute format('select %L::text, count(*), count(distinct %s) from %I.%I r', t.relname, row_text, t.nspname, t.relname);
+    return query execute format('select %L::text, count(*), count(distinct %s) from %I.%I r', concat(nullif(t.nspname, 'public') || '.', t.relname), row_text, t.nspname, t.relname);
   end loop;
 end $$;
+
+select count(*) as "tables", count(*) filter (where "rows" = 0) as "empty", sum("rows") as "rows looked at" from pg_temp.same_rows();
 
 select * from pg_temp.same_rows()
  where "rows" >= 5 and "rows" >= "different" * 1.5

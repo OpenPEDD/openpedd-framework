@@ -12,6 +12,8 @@ import { diagrams } from './diagrams.js';
 import { events } from './events.js';
 import { frontmatter } from './frontmatter.js';
 import { items } from './items.js';
+import type { KeptUp } from './kept-up.js';
+import { keptUp } from './kept-up.js';
 import { links } from './links.js';
 import { locked } from './locked.js';
 import { loose } from './loose.js';
@@ -78,8 +80,16 @@ export interface CheckOptions {
   tables?: SchemaTable[] | null;
   /** For `tables`: a migration in SQL that makes a table, when no ORM reads them. */
   inSql?: string | null;
+  /** For `tables`: the schemas of the database that are not read. */
+  unread?: string[];
+  /** For `tables`: why the ORM named could not be read. */
+  unreadable?: string | null;
+  /** For `tables`: names every table, not the first five. */
+  every?: boolean;
   /** For `tables`: workspace.yaml's `validation`, what checks the data that comes in. */
   validator?: string | null;
+  /** For `kept-up`: what the project has of OpenPEDD; null skips the check. */
+  keptUp?: KeptUp | null;
   /** For `commits`: the commits the change adds, merges aside; null skips the check. */
   commits?: CommitTitle[] | null;
 }
@@ -103,8 +113,12 @@ export interface Context {
   commits: CommitTitle[] | null;
   affected: Affected | null;
   emitted: Map<string, string> | null;
+  keptUp: KeptUp | null;
   tables: SchemaTable[] | null;
   inSql: string | null;
+  unread: string[];
+  unreadable: string | null;
+  every: boolean;
   validator: string | null;
   locales: string[];
   inCode: string[];
@@ -140,6 +154,7 @@ export const ALL: Check[] = [
   events,
   team,
   commits,
+  keptUp,
 ];
 
 export const CHECKS = ALL.map((c) => c.name);
@@ -173,8 +188,12 @@ export function runChecks(
     commits = null,
     affected = null,
     emitted = null,
+    keptUp: kept = null,
     tables: held = null,
     inSql = null,
+    unread = [],
+    unreadable = null,
+    every = false,
     validator = null,
     locales = [],
     inCode = [],
@@ -197,8 +216,12 @@ export function runChecks(
         commits,
         affected,
         emitted,
+        keptUp: kept,
         tables: held,
         inSql,
+        unread,
+        unreadable,
+        every,
         validator,
         locales,
         inCode,

@@ -33,7 +33,7 @@ jobs:
   npm:
     name: Publish to npm
     needs: release
-    if: vars.NPM_PUBLISH == 'true'    # off until the MVP ships (Q-14)
+    if: vars.NPM_PUBLISH == 'true'    # on once each package was published by hand the first time (DEC-85)
     runs-on: ubuntu-latest
     environment: npm                  # npm's trusted publisher names this workflow and this environment
     permissions:

@@ -9,7 +9,6 @@ import type { Check, Context, Finding } from './index.js';
 /** The document with a row per table, under the spec's folder. */
 export const TABLES = 'foundations/architecture/tables.md';
 const NAMED = 5;
-const list = (names: string[]) => `${names.slice(0, NAMED).join(', ')}${names.length > NAMED ? ` and ${names.length - NAMED} more` : ''}`;
 
 /** The words of `Accepted` that settle each question. */
 export const QUESTIONS = ['apart', 'typed', 'optional', 'relation', 'index', 'limit'] as const;
@@ -43,6 +42,11 @@ function rowsOf(model: Spec, path: string): Map<string, Row> | null {
   return out;
 }
 
+/** What each row's own bookkeeping needs: no sign that a table holds two kinds of thing. */
+const OWN = /^(id|(created|updated|deleted|deactivated|archived)_(at|by)|version)$/;
+/** A number somebody outside gave: of a provider, a tax office, a request. No table of ours holds it. */
+const OUTSIDE = /(^|_)(external|tax|provider|stripe|request|trace|session|generation|message|delivery|vault_secret|factor|event)_id$/;
+
 const starts = (index: string[], columns: string[]) => columns.every((c) => index.slice(0, columns.length).includes(c));
 const named = (sql: string, column: string) => new RegExp(`(^|[^A-Za-z0-9_])${column}([^A-Za-z0-9_]|$)`).test(sql);
 
@@ -58,22 +62,27 @@ const ASKS: Record<Question, { says: string; of: (t: SchemaTable) => string | nu
   typed: {
     says: 'the record is kept as JSON, so the database checks none of its data: give each its column',
     of: (t) => {
-      const json = t.columns.filter((c) => /^jsonb?$/i.test(c.type) && !c.nullable && /^(data|record|payload|body|value)$/.test(c.name));
+      const json = t.columns.filter(
+        (c) => /^jsonb?$/i.test(c.type) && !c.nullable && /^(data|record|payload|body|value|fields|details|attributes)$/.test(c.name),
+      );
       return json.length ? `${t.id}.${json[0].name}` : null;
     },
   },
   optional: {
     says: 'more than half of the columns may be empty: what holds for one kind only, or comes from a document, goes apart',
     of: (t) => {
-      const empty = t.columns.filter((c) => c.nullable).length;
-      return t.columns.length >= 8 && empty * 2 > t.columns.length ? `${t.id} (${empty} of ${t.columns.length})` : null;
+      const said = t.columns.filter((c) => !c.generated && !OWN.test(c.name));
+      const empty = said.filter((c) => c.nullable).length;
+      return said.length >= 8 && empty * 2 > said.length ? `${t.id} (${empty} of ${said.length})` : null;
     },
   },
   relation: {
     says: 'a column names another row and the database does not check that it exists',
     of: (t) => {
       const held = new Set(t.foreignKeys.flatMap((f) => f.columns));
-      const loose = t.columns.filter((c) => /_id$/.test(c.name) && !c.key && !held.has(c.name)).map((c) => c.name);
+      const loose = t.columns
+        .filter((c) => /_id$/.test(c.name) && !c.key && !c.generated && !OUTSIDE.test(c.name) && !held.has(c.name))
+        .map((c) => c.name);
       return loose.length ? `${t.id}.${loose.join('/')}` : null;
     },
   },
@@ -95,15 +104,20 @@ const ASKS: Record<Question, { says: string; of: (t: SchemaTable) => string | nu
   },
 };
 
-function tablesCheck(model: Spec, { spec, tables, inSql, validator }: Context) {
+function tablesCheck(model: Spec, { spec, tables, inSql, validator, unread, unreadable, every }: Context) {
   const failures: Finding[] = [];
   const warnings: Finding[] = [];
   const say = (path: string, message: string, line?: number) => warnings.push({ path, line, message });
-  if (inSql)
+  const list = (names: string[]) =>
+    every || names.length <= NAMED ? names.join(', ') : `${names.slice(0, NAMED).join(', ')} and ${names.length - NAMED} more (--all lists them)`;
+  if (unreadable) say('workspace.yaml', unreadable);
+  else if (inSql)
     say(inSql, 'the tables are in SQL and `views.data-model` names no ORM that reads them: nothing here is checked until it does (ARCH-33, ARCH-40)');
-  if ((tables || inSql) && !validator)
+  if ((tables || inSql || unreadable) && !validator)
     say('workspace.yaml', 'nothing says what validates the data that comes in: `pedd add validation` brings it (ARCH-41)');
   if (!tables) return { failures, warnings };
+  if (unread.length)
+    say('workspace.yaml', `the tables of ${unread.join(', ')} are not read: name those of the product in \`views.data-model.schemas\` (ARCH-40)`);
   const path = `${spec}/${TABLES}`;
   const rows = rowsOf(model, path) ?? new Map<string, Row>();
   const mine = tables.filter((t) => t.comment !== 'system');

@@ -2,7 +2,7 @@
 title: Workspace
 description: pedd init and the onboarding — a new or a running project, its repos, its documentation, its stack and the tools each stage needs
 owner: Kevin
-version: "1.22"
+version: "1.23"
 updated: "2026-12-20"
 status: draft
 ---
@@ -25,7 +25,8 @@ pedd init reclee
 |---|---|---|
 | `pedd init` | The whole onboarding | Once per project |
 | `pedd doctor` | What each stage has and lacks, and the gaps against the current [baseline](baseline.md#keeping-up). Reads only | Any time |
-| `pedd update` | Brings the framework's files to the installed CLI, and offers each baseline gap as a small change; `--dry-run` shows what would change | After upgrading the CLI |
+| `pedd update` | Brings the framework's files to the installed CLI ([`FR-WSP-23`](init.md)); offering each baseline gap as a small change is still to be built; `--dry-run` shows what would change | After upgrading the CLI |
+| `pedd read` | A document or a rule of OpenPEDD, as the installed version has it ([`FR-WSP-24`](init.md)) | Any time |
 | `pedd install` | Installs the skills, judges and MCP from `workspace.yaml`, and the permission rules and read hook that keep agents' context small, without asking again | Whoever clones the project |
 | `pedd adopt` | Lists what a running product lacks, per module, and turns each gap into a change ([adopting](#adopting-a-running-product)) | After `init`, on a product already in production |
 | `pedd launch` | Launches an accepted change ([`ARCH-08`](../../foundations/architecture/release.md)) | When it should reach customers |
@@ -203,7 +204,7 @@ a count and a percentage.
 | A private spec on top of a public one | Adds `references` in `workspace.yaml` ([`ARCH-03`](../../foundations/architecture/workspace.md#several-specs)) |
 | Moving from `mono` to `split` | `pedd workspace split` moves the folders and updates the references ([`ARCH-03`](../../foundations/architecture/workspace.md#split)) |
 | Without a person at the keyboard | `--yes` takes the detected values and `--json` prints the report |
-| `update` finds a file edited by hand | Stops and shows the difference; `--force` overwrites it. The spec is never touched |
+| `update` finds a file of ours edited by hand | It is kept and its difference shown; `--force` with its name replaces it. What the project wrote in its spec is never touched ([`FR-WSP-23`](init.md)) |
 
 ## Exception flows
 

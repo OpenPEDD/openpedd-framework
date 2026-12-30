@@ -2,7 +2,7 @@
 title: Release
 description: ARCH-08 · Environments, the preview a PR is tried on, the difference between deploying and launching, and what happens when production breaks or a feature retires
 owner: Kevin
-version: "1.7"
+version: "1.8"
 updated: "2026-12-21"
 ---
 
@@ -90,7 +90,8 @@ A package others install (a CLI, a library) is released by the pipeline, never f
 | 3. Its publication to npm **with provenance** | Anyone can check which commit and which run it came from |
 
 A version already tagged is left alone, so a run can be repeated. In this repo it is
-`.github/workflows/release.yml`; step 3 waits for the MVP (`Q-14`), behind the repository variable `NPM_PUBLISH`.
+`.github/workflows/release.yml`; step 3 runs once the repository variable `NPM_PUBLISH` is `true` ([`DEC-85`](../../decisions/DEC-85-pedd-is-a-dependency.md)). The first version of a package
+is published by hand: npm connects a repository only to a package that exists.
 
 ## The Release Note
 

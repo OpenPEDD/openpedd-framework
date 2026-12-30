@@ -19,6 +19,8 @@ export interface Column {
   nullable: boolean;
   key: boolean;
   unique: boolean;
+  /** The database works it out from others; undefined when the ORM does not say. */
+  generated?: boolean;
 }
 export interface ForeignKey {
   columns: string[];
@@ -56,6 +58,8 @@ export interface Schema {
   /** Whether a file of it was found. */
   found: boolean;
   tables: Table[];
+  /** The other Postgres schemas with tables, that `schemas` does not name. */
+  unread?: string[];
   /** What cannot be read, as a sentence. */
   problem: string | null;
 }
@@ -90,7 +94,8 @@ export function readSchema(source: SchemaSource | null | undefined, files: Map<s
     if (!all) return { ...nothing, problem: null };
     const wanted = source.schemas?.length ? source.schemas : ['public'];
     const tables = all.filter((t) => wanted.includes(t.schema)).sort((a, b) => cmp(a.id, b.id));
-    return { path, format, found: true, tables, problem: null };
+    const unread = [...new Set(all.map((t) => t.schema))].filter((s) => !wanted.includes(s)).sort();
+    return { path, format, found: true, tables, ...(unread.length ? { unread } : {}), problem: null };
   } catch (e) {
     return { ...nothing, found: true, problem: (e as Error).message };
   }

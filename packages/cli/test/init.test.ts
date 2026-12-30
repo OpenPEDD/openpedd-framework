@@ -312,7 +312,7 @@ test('the template as the package carries it: its gitignore is written back as .
     assert.equal(read(dir, '.gitignore'), readFileSync(join(import.meta.dirname, '../../../template/.gitignore'), 'utf8'));
   } finally {
     // The packed copy would shadow the repository's template for every other run.
-    rmSync(carried, { recursive: true, force: true });
+    execFileSync('node', [join(import.meta.dirname, '../bin/pack-template.ts'), '--clean'], { stdio: 'ignore' });
   }
 });
 

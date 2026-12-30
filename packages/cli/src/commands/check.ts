@@ -9,6 +9,7 @@ import { Git, gitOut } from '../lib/git.js';
 import type { Workspace, WorkspaceData } from '../lib/workspace.js';
 import { parseYaml, readWorkspace } from '../lib/workspace.js';
 import { changedPaths, emittedIn, filesAt, heldInCode, schemaSources, tablesInSql, viewSources } from '../sources.js';
+import { keptUpOf } from '../update.js';
 import type { Command, Io } from './command.js';
 import { green, options, red, yellow } from './command.js';
 
@@ -58,7 +59,7 @@ function commitsSince(root: string, against: string): { sha: string; title: stri
 }
 
 async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
-  const { opts } = options(args, ['only', 'against', 'root'], ['json']);
+  const { opts } = options(args, ['only', 'against', 'root'], ['json', 'all']);
   const root = resolve(cwd, opts.root || '.');
   const against = opts.against || 'HEAD';
   if (opts.against && !new Git(root).sha(against)) {
@@ -81,6 +82,12 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
   const source = ws.data.views?.['data-model'];
   const schema = only.includes('tables') ? readSchema(source, schemaSources(root, source)) : null;
   const read = schema?.found && !schema.problem ? schema.tables : null;
+  const inSql = only.includes('tables') && !read ? tablesInSql(root) : null;
+  // It is named, and nothing was read: say which of the two is wrong, the format or the place.
+  const unreadable =
+    schema && !read
+      ? (schema.problem ?? `nothing of ${schema.format} was found in \`${schema.path}\`: name the folder of its migrations, or its snapshot.json`)
+      : null;
   const results = runChecks(model, {
     root,
     spec: ws.spec,
@@ -94,8 +101,12 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     commits,
     affected: opts.against && only.includes('coverage') ? affectedBy(root, ws, against, model) : null,
     emitted,
+    keptUp: only.includes('kept-up') ? keptUpOf(root) : null,
     tables: read,
-    inSql: only.includes('tables') && !read ? tablesInSql(root) : null,
+    inSql,
+    unread: schema?.unread ?? [],
+    unreadable: unreadable && `views.data-model: ${unreadable} (ARCH-33, ARCH-40)`,
+    every: Boolean(opts.all || opts.json),
     validator: ws.data.validation?.library ? String(ws.data.validation.library) : null,
     locales: localesOf(ws.data),
     inCode,
@@ -117,8 +128,8 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
 
 export const checkCommand: Command = {
   name: 'check',
-  usage: `  pedd check [--only ${CHECKS.join(',')}] [--against <ref>] [--root <dir>] [--json]
-      The spec checks. --against: the commit the change is compared with (default HEAD): a loose item
+  usage: `  pedd check [--only ${CHECKS.join(',')}] [--against <ref>] [--root <dir>] [--json] [--all]
+      The spec checks. --all: tables names every table, not the first five. --against: the commit the change is compared with (default HEAD): a loose item
       fails if the change adds or touches it; a document over budget is a warning; a criterion of a
       requirement being built or later fails with no test named with its ID; a test locked in
       tests.lock fails if it changed; a flow that needs a sequence and has none is a warning; each

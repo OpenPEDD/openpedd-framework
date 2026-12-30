@@ -9,6 +9,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ITEMS } from '@openpedd/reader';
 import { backup, stampOf } from './lib/backup.js';
+import { PACKAGE } from './lib/dependency.js';
 import { PeddError } from './lib/errors.js';
 import { gitOut } from './lib/git.js';
 import { VERSION } from './lib/version.js';
@@ -70,7 +71,7 @@ export interface InitReport {
 }
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const MARK = /<!-- pedd -->[\s\S]*?<!-- \/pedd -->/;
+export const MARK = /<!-- pedd -->[\s\S]*?<!-- \/pedd -->/;
 
 /** The template this CLI carries: packaged next to dist/, or the repository's own in a checkout. */
 export function templateDir(): string {
@@ -182,7 +183,15 @@ export const HOOK = '.githooks/pre-push';
 const SPEC_PART = (p: string, specDir: string) =>
   p.startsWith(`${specDir}/`) ||
   p === 'workspace.yaml' ||
-  ['scripts/check-links.ts', 'scripts/check-size.ts', 'scripts/lib.ts', '.github/workflows/pedd.yml', HOOK, '.gitattributes'].includes(p);
+  [
+    'scripts/check-links.ts',
+    'scripts/check-size.ts',
+    'scripts/lib.ts',
+    'scripts/same-rows.sql',
+    '.github/workflows/pedd.yml',
+    HOOK,
+    '.gitattributes',
+  ].includes(p);
 
 /** One Glossary column per locale after en: each table whose last column is en gets the others. */
 export function glossaryColumns(text: string, locales: string[]): string {
@@ -257,13 +266,13 @@ export function workspaceYaml(template: string, a: Answers, newProduct: boolean)
 }
 
 /** The text of a file the template gives, made the project's. */
-function fromTemplate(path: string, text: string, a: Answers, newProduct: boolean): string {
-  if (path === 'workspace.yaml') return workspaceYaml(text, a, newProduct);
+export function fromTemplate(path: string, text: string, a: Pick<Answers, 'base'> & Partial<Answers>, newProduct = false): string {
+  if (path === 'workspace.yaml') return workspaceYaml(text, a as Answers, newProduct);
   // The base the CI checks on each push, and the one Dependabot's pull requests go to (DEC-63).
   if (path === '.github/workflows/pedd.yml' || path === '.github/workflows/code-checks.yml')
     return text.replace(/^( +branches: \[)dev\]/m, (_m, head: string) => `${head}${a.base}]`);
   if (path === '.github/dependabot.yml') return text.replace(/(target-branch: )dev\b/g, (_m, head: string) => `${head}${a.base}`);
-  if (path.endsWith('foundations/glossary.md')) return glossaryColumns(text, a.locales);
+  if (path.endsWith('foundations/glossary.md')) return glossaryColumns(text, a.locales ?? []);
   if (/(^|\/)(package\.json|tsconfig\.json|eslint\.config\.(js|mjs))$/.test(path)) {
     let t = text.replaceAll('@project/', `@${a.project}/`);
     if (path === 'package.json') t = t.replace(/("name":\s*)"project(-spec)?"/, `$1"${a.project}"`);
@@ -467,7 +476,7 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
   if (report.situation === 'openpedd') {
     report.notRun.push(
       { step: 'doctor', why: 'not built yet: it lists what each stage lacks against the baseline' },
-      { step: 'update', why: "not built yet: it brings the framework's files to this CLI's version, from .pedd/manifest.json" },
+      { step: 'update', why: "its own command: pedd update brings the framework's files to this version" },
     );
     return report;
   }
@@ -650,6 +659,8 @@ export async function init(opts: InitOptions, ask: Ask | null): Promise<InitRepo
       report.gaps.push(
         `package.json has no "prepare" that points git at .githooks: add it, so whoever clones the repo runs CI's checks before each push (DEC-54)`,
       );
+    if (![pkg?.devDependencies, pkg?.dependencies].some((d) => (d as Record<string, string> | undefined)?.[PACKAGE]))
+      report.gaps.push(`${PACKAGE} is not in package.json, and the check in CI runs the one it names: pedd update adds it (DEC-85)`);
     if (!scripts.check)
       report.gaps.push('package.json has no "check" script: add "check": "node scripts/check-links.ts && node scripts/check-size.ts"');
   }

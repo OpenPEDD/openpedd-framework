@@ -2,7 +2,7 @@
 title: Who gets in, and what reaches them
 description: ARCH-44 · One action behind the UI, the API and the MCP; the session on each request, permissions in the product and in the database, and the data not everyone may see
 owner: Kevin
-version: "1.0"
+version: "1.1"
 updated: "2026-12-30"
 ---
 
@@ -51,6 +51,7 @@ Four of the [sectors](sectors.md) of a product. Who may do what is in [Permissio
 |---|---|
 | Each field some may not see is named from the start, **with everything it can be worked out from**: a cost, by the margin, the profit or a history | It is hidden in one place and read in another |
 | It does not leave the server: not hidden on the screen, not sent | What was sent can be read |
+| It is looked for where it also travels: a notice already sent, the history, a related record, a file, and the rows a total was added from | The screen that shows it was closed, and four others brought it |
 | It is left out of addresses, titles, logs and messages | They end up where nobody thought |
 
 ## What is checked

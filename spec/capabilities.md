@@ -2,7 +2,7 @@
 title: What OpenPEDD can do
 description: Every capability, procedure and tool of the framework in one place, for whoever wants to use it
 owner: Kevin
-version: "2.18"
+version: "2.19"
 updated: "2026-12-30"
 ---
 
@@ -105,7 +105,8 @@ One branch and one pull request per change ([Branches](foundations/architecture/
 |---|---|
 | `pedd init` | Onboards a project |
 | `pedd install` | Sets up whoever clones the project |
-| `pedd update` | Refreshes the framework's files; `--dry-run` previews |
+| `pedd update` | Brings the framework's files of a project to its version of `pedd`; `--dry-run` previews |
+| `pedd read` | A document or a rule of OpenPEDD, as the installed version has it |
 | `pedd doctor` | What the project has and lacks |
 | `pedd check` | Runs the checks: frontmatter, links, size (a warning), status, criteria with their tests, locked tests, loose items, the screen map against the modules; as warnings, a flow that needs a sequence and has none, an item of the definition written before what it needs first, and what the goal, the roles and the processes still lack; fails when those contradict each other |
 | `pedd lock` | Locks the test files that name a criterion in `tests.lock`, at the end of `build·tests` |
