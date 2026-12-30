@@ -2,7 +2,7 @@
 // reads them (ARCH-04). From the OpenPEDD checkout this CLI runs from, or --from another one. Copies
 // by default; --link links each instead, to try work not merged yet (the link follows that checkout's
 // branch). A folder of the same name that is not OpenPEDD's is kept, unless --force.
-import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PeddError } from './lib/errors.js';
@@ -57,6 +57,20 @@ const isOurs = (path: string): boolean => {
   }
 };
 
+const REPO = 'https://github.com/openpedd/openpedd-framework/blob/main/';
+
+/** A skill links to our spec from where it is in our repository; in a project that is nowhere: it goes to the web. */
+function linkToRepo(path: string): void {
+  if (statSync(path).isDirectory()) {
+    for (const n of readdirSync(path)) linkToRepo(join(path, n));
+    return;
+  }
+  if (!path.endsWith('.md')) return;
+  const text = readFileSync(path, 'utf8');
+  const after = text.replace(/\]\((?:\.\.\/)+(spec\/[^)\s]+)\)/g, `](${REPO}$1)`);
+  if (after !== text) writeFileSync(path, after);
+}
+
 /** Whether the project already has a skill of ours. */
 export function installed(root: string): boolean {
   const dir = join(root, '.claude', 'skills');
@@ -94,7 +108,10 @@ export function install({ root, from, link = false, force = false }: InstallOpti
     mkdirSync(dirname(it.to), { recursive: true });
     if (link) symlinkSync(it.from, it.to);
     // A skill's tests and their fixtures stay in the framework.
-    else cpSync(it.from, it.to, { recursive: true, filter: (src: string) => !/[\\/]test([\\/]|$)/.test(src.slice(it.from.length)) });
+    else {
+      cpSync(it.from, it.to, { recursive: true, filter: (src: string) => !/[\\/]test([\\/]|$)/.test(src.slice(it.from.length)) });
+      linkToRepo(it.to);
+    }
     done.push({ ...it, result: exists ? (link ? 'relinked' : 'replaced') : link ? 'linked' : 'copied' });
   }
   return { source, root, link, items: done };

@@ -15,9 +15,10 @@ import { readWorkspace } from './lib/workspace.js';
 
 export class UpdateError extends PeddError {}
 
+const CHECKS_IN_CI = '.github/workflows/pedd.yml';
 const DEPENDABOT = '.github/dependabot.yml';
 /** What a project on OpenPEDD always has: written when it lacks it. */
-const BRINGS = ['.github/workflows/pedd.yml', DEPENDABOT, 'scripts/same-rows.sql'];
+const BRINGS = [CHECKS_IN_CI, DEPENDABOT, 'scripts/same-rows.sql'];
 /** For a project that watched nothing: OpenPEDD's new versions, and not those of everything it uses. */
 const onlyOurs = (base: string) => `# Brings each new version of OpenPEDD, by pull request (DEC-85). Then \`pedd update\` runs in its branch.
 version: 2
@@ -31,6 +32,18 @@ updates:
     groups:
       openpedd: { patterns: ["@openpedd/*"] }
 `;
+/** `branches.check: false`: a project whose branches have names of their own gets the check of the spec, and not that of the branch. */
+function noBranchJob(text: string): string {
+  const from = text.indexOf('  branch:\n    name: Branch check\n');
+  const to = text.indexOf('  check:\n    name: Spec checks\n');
+  const step = text.slice(from, to).match(/ {6}- &version\n((?: {8}.*\n)+)/)?.[1];
+  if (from < 0 || to < from || !step) throw new UpdateError('the template of the checks in CI is not as expected', 3);
+  return (text.slice(0, from) + text.slice(to))
+    .replace(/ {4}needs: branch\n {4}if: .*\n/, '')
+    .replace('      - *version\n', `      - ${step.trimStart()}`)
+    .replace('the branch check\n# first, then the spec checks.', 'the spec checks.\n# The branch check is off: `branches.check` in workspace.yaml.');
+}
+
 /** Ours too, kept up only where the project already has them. */
 const KEEPS_UP = [
   'scripts/check-links.ts',
@@ -43,7 +56,7 @@ const KEEPS_UP = [
   HOOK,
 ];
 /** The sheets every project fills: written empty when they are missing, never touched after. */
-const SHEETS = ['foundations/artifacts.md', 'foundations/architecture/rules.md', 'foundations/architecture/tables.md'];
+const SHEETS = ['foundations/architecture/rules.md', 'foundations/architecture/tables.md'];
 export interface UpdateOptions {
   root: string;
   dryRun?: boolean;
@@ -103,10 +116,11 @@ export function update(opts: UpdateOptions): UpdateReport {
   const writes: { path: string; before: string | null; after: string }[] = [];
   const forced = (p: string) => opts.force?.includes('all') || opts.force?.includes(p);
 
+  const asked = (text: string, path: string) => (path === CHECKS_IN_CI && ws.data.branches?.check === false ? noBranchJob(text) : text);
   for (const path of [...BRINGS, ...KEEPS_UP]) {
     const before = read(path);
     if (before === null && !BRINGS.includes(path)) continue;
-    const after = path === DEPENDABOT ? onlyOurs(ws.branches.base) : fromTemplate(path, ours(path), { base: ws.branches.base });
+    const after = path === DEPENDABOT ? onlyOurs(ws.branches.base) : asked(fromTemplate(path, ours(path), { base: ws.branches.base }), path);
     // One the project has is its own: it decides what is watched.
     if (path === DEPENDABOT && before !== null) continue;
     if (before !== null && lf(before) === lf(after)) continue;

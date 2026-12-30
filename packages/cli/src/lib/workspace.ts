@@ -18,7 +18,7 @@ export type Branches = typeof BRANCH_DEFAULTS & Record<string, string>;
  */
 export interface WorkspaceData {
   paths?: { spec?: string; [key: string]: any };
-  branches?: Record<string, string>;
+  branches?: Record<string, any>;
   environments?: any;
   budgets?: Record<string, number>;
   [key: string]: any;

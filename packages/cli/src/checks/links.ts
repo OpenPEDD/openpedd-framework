@@ -9,6 +9,8 @@ function linksCheck(model: Spec, { root }: Context) {
   const failures: Finding[] = [];
   const anchors = new Map(model.documents.map((d) => [d.path, new Set(d.headings.flatMap((h) => [h.anchor, markdown.slug(h.text)]))]));
   for (const d of model.documents) {
+    // The skills and agents of an editor are no document of the project.
+    if (d.path.startsWith('.claude/')) continue;
     const text = markdown.stripCode(d.text);
     for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
       // `/orders` is an address of the product, in a help article: a file is linked from where the document is.
