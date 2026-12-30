@@ -70,6 +70,8 @@ export interface CheckOptions {
   locales?: string[];
   /** For `criteria` and `complete`: the text of each test file of the code; null skips what reads them. */
   tests?: string[] | null;
+  /** For `criteria` and `locked`: what the commit compared with already owed; it is said, and does not fail. */
+  owed?: Owed | null;
   /** For `locked`: each line of tests.lock with the file's hash now (null: the file is gone); null skips the check. */
   locked?: LockedTest[] | null;
   /** For `coverage`: what the branch changed since it left the base; null skips the check. */
@@ -94,6 +96,14 @@ export interface CheckOptions {
   commits?: CommitTitle[] | null;
 }
 
+/** What was already so before the change. */
+export interface Owed {
+  /** The criteria of what was built with no test named with them. */
+  criteria: Set<string>;
+  /** The locked tests that were already another, as path and hash. */
+  locked: Set<string>;
+}
+
 /** A commit and its title. */
 export interface CommitTitle {
   sha: string;
@@ -109,6 +119,7 @@ export interface Context {
   loose: LooseInput | null;
   tests: string[] | null;
   locked: LockedTest[] | null;
+  owed: Owed | null;
   team: unknown;
   commits: CommitTitle[] | null;
   affected: Affected | null;
@@ -184,6 +195,7 @@ export function runChecks(
     loose = null,
     tests = null,
     locked = null,
+    owed = null,
     team = null,
     commits = null,
     affected = null,
@@ -212,6 +224,7 @@ export function runChecks(
         loose,
         tests,
         locked,
+        owed,
         team,
         commits,
         affected,

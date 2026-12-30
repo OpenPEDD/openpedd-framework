@@ -18,6 +18,7 @@ Each project had the OpenPEDD of the day it began: one with old instructions, on
 | **The package carries the rules, the skills and the template**, and `pedd read` says each rule | An agent reads those of its version, with no network |
 | **`pedd update` brings the files that live in the project** ([`FR-WSP-23`](../modules/workspace/init.md)) | A dependency cannot change them alone |
 | **`pedd check` fails when `AGENTS.md`, `CLAUDE.md` or those files are of another version** ([`FR-WSP-25`](../modules/workspace/init.md)) | OpenPEDD is always used, and nobody has to ask for it |
+| **What a project owed before is said, and only what a change adds fails**: criteria with no test, locked tests that are another | A project that begins to be checked would have every pull request red |
 | **A new version arrives by Dependabot, in a pull request** | A person sees it; it goes red until `pedd update` runs in it |
 
 | Option | Discarded, and why |

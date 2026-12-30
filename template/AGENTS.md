@@ -8,7 +8,7 @@ format. Read this before writing anything. It does not repeat the rules: it poin
 lives. How the spec is laid out is in [spec/README.md](spec/README.md).
 
 **It is always used, without being asked**: any request, however small, goes through what follows. `pedd` is a dependency of this
-project (`pnpm pedd …`, or `npx pedd …`), and `pedd read <name>` says each rule as the installed version has it, with no network:
+project (`pnpm pedd …`; never `npx pedd`, a name that is not ours in npm), and `pedd read <name>` says each rule as the installed version has it, with no network:
 `pedd read sectors`, `pedd read data-modeling`, `pedd read RULE-41`; with no name, the list. If it is not installed, install the
 dependencies first. When `pedd check` says this file is behind, run `pedd update`.
 

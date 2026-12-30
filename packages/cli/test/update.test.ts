@@ -37,6 +37,9 @@ test('FR-WSP-23.AC1: a project with none of it gets all of it, keeping what it h
   assert.equal(JSON.parse(text(work, 'package.json')).devDependencies['@openpedd/cli'], VERSION);
   assert.match(text(work, 'package.json'), /^ {4}"name"/m);
   assert.match(text(work, CI), /branches: \[main\]/);
+  assert.match(text(work, '.github/dependabot.yml'), /target-branch: main[\s\S]*allow: \[\{ dependency-name: "@openpedd\/\*" \}\]/);
+  assert.ok(existsSync(join(work, 'spec/foundations/artifacts.md')), 'its instructions link to it');
+  assert.doesNotMatch(agents, /or `npx pedd/);
   for (const s of ['rules', 'tables']) assert.ok(existsSync(join(work, `spec/foundations/architecture/${s}.md`)));
   assert.ok(!existsSync(join(work, LIB)), 'a script it did not have is not brought');
   assert.equal(r.edited.length, 0);
@@ -119,4 +122,31 @@ test('FR-WSP-25.AC1: a project with pedd among its dependencies fails when it is
   assert.match(r.out, /AGENTS\.md: what it says of OpenPEDD is not that of/);
   assert.match(r.out, /CLAUDE\.md: it does not read AGENTS\.md/);
   assert.match(r.out, /at 0\.1\.0, and the pedd installed is/);
+});
+
+test('what was owed before a change is said, and only what the change adds fails', async () => {
+  const prd = (n: number, criteria: string) =>
+    `---\ntitle: Jobs\ndescription: d\nowner: K\nversion: "1.0"\nupdated: "2026-12-30"\nstatus: live\n---\n\n# Jobs\n\n## Functional requirements\n\n| ID | Requirement | Criteria | Status |\n|---|---|---|---|\n| \`FR-JOB-01\` | It opens | ${criteria} | \`live\` |\n\n${'x '.repeat(n)}\n`;
+  const PRD = 'spec/modules/jobs/prd.md';
+  const old = "test('FR-JOB-01.AC1', () => {});\n";
+  const { work } = repo({
+    'workspace.yaml': WS,
+    [PRD]: prd(1, '`AC1` · `AC2`'),
+    'test/a.test.ts': `${old}// changed\n`,
+    'tests.lock': `${sha(old)}  test/a.test.ts\n`,
+  });
+  const against = (...more: string[]) => run(work, ['check', '--only', 'criteria,locked', ...more]);
+  assert.equal((await against()).code, 1);
+  let r = await against('--against', 'HEAD');
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /1 criteria had no test before this change either: FR-JOB-01\.AC2/);
+  assert.match(r.out, /1 locked tests were already another/);
+  write(work, { [PRD]: prd(1, '`AC1` · `AC2` · `AC3`') });
+  r = await against('--against', 'HEAD');
+  assert.equal(r.code, 1);
+  assert.match(r.out, /FR-JOB-01\.AC3: no test/);
+  write(work, { [PRD]: prd(1, '`AC1` · `AC2`'), 'test/a.test.ts': '// the test is gone\n' });
+  r = await against('--against', 'HEAD');
+  assert.match(r.out, /FR-JOB-01\.AC1: no test/);
+  assert.match(r.out, /changed after it was locked/);
 });

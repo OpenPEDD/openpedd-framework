@@ -15,8 +15,22 @@ import { readWorkspace } from './lib/workspace.js';
 
 export class UpdateError extends PeddError {}
 
+const DEPENDABOT = '.github/dependabot.yml';
 /** What a project on OpenPEDD always has: written when it lacks it. */
-const BRINGS = ['.github/workflows/pedd.yml', '.github/dependabot.yml', 'scripts/same-rows.sql'];
+const BRINGS = ['.github/workflows/pedd.yml', DEPENDABOT, 'scripts/same-rows.sql'];
+/** For a project that watched nothing: OpenPEDD's new versions, and not those of everything it uses. */
+const onlyOurs = (base: string) => `# Brings each new version of OpenPEDD, by pull request (DEC-85). Then \`pedd update\` runs in its branch.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: ${base}
+    schedule: { interval: daily }
+    commit-message: { prefix: chore, include: scope }
+    allow: [{ dependency-name: "@openpedd/*" }]
+    groups:
+      openpedd: { patterns: ["@openpedd/*"] }
+`;
 /** Ours too, kept up only where the project already has them. */
 const KEEPS_UP = [
   'scripts/check-links.ts',
@@ -29,7 +43,7 @@ const KEEPS_UP = [
   HOOK,
 ];
 /** The sheets every project fills: written empty when they are missing, never touched after. */
-const SHEETS = ['foundations/architecture/rules.md', 'foundations/architecture/tables.md'];
+const SHEETS = ['foundations/artifacts.md', 'foundations/architecture/rules.md', 'foundations/architecture/tables.md'];
 export interface UpdateOptions {
   root: string;
   dryRun?: boolean;
@@ -92,7 +106,9 @@ export function update(opts: UpdateOptions): UpdateReport {
   for (const path of [...BRINGS, ...KEEPS_UP]) {
     const before = read(path);
     if (before === null && !BRINGS.includes(path)) continue;
-    const after = fromTemplate(path, ours(path), { base: ws.branches.base });
+    const after = path === DEPENDABOT ? onlyOurs(ws.branches.base) : fromTemplate(path, ours(path), { base: ws.branches.base });
+    // One the project has is its own: it decides what is watched.
+    if (path === DEPENDABOT && before !== null) continue;
     if (before !== null && lf(before) === lf(after)) continue;
     if (before === null || hashes[path] === sha(before) || forced(path)) writes.push({ path, before, after });
     else report.edited.push({ path, diff: diffLines(before, after) });
