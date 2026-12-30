@@ -13,6 +13,13 @@ Run `pedd rules <stage>` (`specify`, `architect`, `design`, `build-tests`, `buil
 decided that stage must keep, from [Architecture Rules](spec/foundations/architecture/rules.md). It wins over the usual way. For a development,
 `pedd rules <stage> DEV-nnn` writes it down, and it is settled before the next stage.
 
+### Before any task, small ones too
+
+Write its list first, in `spec/changes/DEV-nnn/tasks.md`, with the next number: each task with what it touches, then `pedd task DEV-nnn steps` gives it its steps
+([`ARCH-38`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/task-steps.md#small)). Without `pedd`, copy them from there. Settle each with its proof as you go: what is only
+in the conversation is lost when it is summed up. Never say it is done with a step open. For each part it touches, answer
+[the eight what-ifs](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md#what-ifs): nothing, someone else, twice, going back, another type, thousands, halfway, another day.
+
 ### Before writing
 
 1. **Search the whole spec first.** If the thing already exists, reference it by ID; never define it twice ([`RULE-01`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-01)).

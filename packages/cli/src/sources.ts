@@ -86,6 +86,16 @@ export function schemaSources(root: string, source: SchemaSource | null | undefi
   return new Map(schemaFiles(source, all.keys()).map((p) => [p, all.get(p)!]));
 }
 
+/** The first migration in SQL that makes a table, tests and copies aside; null when none does. */
+export function tablesInSql(root: string): string | null {
+  const listed = gitOut(root, ['ls-files', '--cached', '--others', '--exclude-standard', '*.sql']) ?? '';
+  const mine = (p: string) => /(^|\/)(migrations|drizzle)\//.test(p) && !/(^|\/)(node_modules|tests?|__tests__|fixtures)\//.test(p);
+  return (
+    listed.split('\n').find((p) => p && mine(p) && existsSync(join(root, p)) && /\bcreate\s+table\b/i.test(readFileSync(join(root, p), 'utf8'))) ??
+    null
+  );
+}
+
 /** What a comparison reads of the code: what git keeps, but tests, copies and what was generated (DEC-76). */
 const CODE = /\.(m?[jt]sx?|py|rb|go|php|sql|vue|svelte)$|(^|\/)(\.env[\w.-]*example|design-sweep\.json|turbo\.json)$/;
 const NO_CODE = /(^|\/)(node_modules|dist|build|vendor|migrations|test|tests|__tests__|fixtures|e2e|\.claude)\/|\.(test|spec|stories|d)\.\w+$/;

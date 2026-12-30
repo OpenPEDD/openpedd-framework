@@ -2,8 +2,8 @@
 title: Review lenses
 description: ARCH-14 · What each hunter looks at, the default checklist of each lens, and how a project adds its own
 owner: Kevin
-version: "1.13"
-updated: "2026-12-27"
+version: "1.14"
+updated: "2026-12-30"
 ---
 
 # ARCH-14 · Review lenses
@@ -39,10 +39,14 @@ foundations of its lens, and nothing else. The defaults come from the correction
 | State | No empty value seeded before reading, and no invented default on screen (a year `0`) |
 | State | No mock or simulated data reaches the product; what reads after a write is refreshed |
 | Data | No business rule in the transport layer: an action or route validates and calls the use case |
-| Data | Every input is validated and bounded: a list without a maximum is an open door |
+| Data | Every input is validated on the server by the one schema of its kind ([`ARCH-41`](validation.md)), and bounded: a list without a maximum is an open door |
+| Data | A new or changed table follows the pattern its row in `tables.md` says, and alike things are one row with how many ([`ARCH-40`](data-modeling.md)) |
 | Data | The client never recomputes what the server computes; enums are the database's |
 | Data | Migrations go forward; an applied one is never edited; each works with the code before and after ([`ARCH-08`](release.md#migrations)) |
 | Data | Delete by ID, never by text; a changed function signature drops the old one |
+| Data | What is read arrives whole or fails; what is saved is whole, once, and only what was asked ([`ARCH-43`](reading-and-saving.md)) |
+| State | Every step has a way out, and no failure is caught without being told ([`ARCH-45`](failures.md)) |
+| Security | The UI, the API and the MCP reach the same action; no answer carries a field its reader may not see ([`ARCH-44`](access.md)) |
 | Security | An uploaded file: its type checked on the server, an archive's size before unpacking, foreign markup sanitized |
 | Security | Private files have a policy per tenant; a personal document never has a public URL |
 | Security | Granting or removing a role is recorded, and a `SEC-nn` says what is kept ([owners and roles](../domain/foundation.md#owners-and-roles)) |

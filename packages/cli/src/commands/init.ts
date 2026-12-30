@@ -57,6 +57,7 @@ export const initCommand: Command = {
       what is missing, the agents' block between its markers after a backup, and .pedd/manifest.json.
       --dry-run prints each file and its difference; --yes takes the proposals; --json prints the report.
       --with events brings an optional piece without asking: what happens in the product and what it causes.
+      What validates the data that comes in is always proposed, Zod first (ARCH-41); answered none, it is left out.
       It installs the human clock too: the UserPromptSubmit hook in .claude/settings.json,
       .pedd/hooks/human.mjs and the union merge for .pedd/trace/events.jsonl.`,
   run: initCmd,

@@ -32,6 +32,7 @@ const KEY: Record<string, string[]> = {
   pks: ['schema', 'table', 'name'],
   uniques: ['schema', 'table', 'name'],
   policies: ['schema', 'table', 'name'],
+  checks: ['schema', 'table', 'name'],
 };
 const keyOf = (row: Json): string => `${row.entityType}\0${JSON.stringify(KEY[row.entityType].map((f) => row[f]))}`;
 
@@ -107,6 +108,15 @@ function rowsOfTables(data: Json): Json[] {
     }
     for (const k of list(t.compositePrimaryKeys)) rows.push({ entityType: 'pks', ...at, name: k.name, columns: k.columns });
     for (const u of list(t.uniqueConstraints)) rows.push({ entityType: 'uniques', ...at, name: u.name, columns: u.columns });
+    for (const c of list(t.checkConstraints)) rows.push({ entityType: 'checks', ...at, name: c.name, value: c.value });
+    for (const i of list(t.indexes))
+      rows.push({
+        entityType: 'indexes',
+        ...at,
+        name: i.name,
+        isUnique: i.isUnique,
+        columns: list(i.columns).map((c) => ({ value: c.expression, isExpression: c.isExpression })),
+      });
     for (const f of list(t.foreignKeys))
       rows.push({
         entityType: 'fks',
@@ -139,6 +149,11 @@ export function readDrizzle(used: string[], files: Map<string, string>): Table[]
       const of = (type: string) => rows.filter((r) => r.entityType === type && (r.schema ?? 'public') === schema && r.table === t.name);
       const pk = of('pks').flatMap((k) => k.columns as string[]);
       const alone = [...of('uniques'), ...of('pks')].filter((u) => u.columns.length === 1).map((u) => u.columns[0]);
+      const indexed = of('indexes').map((i) => ({
+        unique: Boolean(i.isUnique),
+        columns: (i.columns as Json[]).map((c) => (c.isExpression ? `(${c.value})` : String(c.value))),
+      }));
+      const together = of('uniques').map((u) => u.columns as string[]);
       return {
         id: idOf(schema, t.name),
         name: t.name,
@@ -158,6 +173,9 @@ export function readDrizzle(used: string[], files: Map<string, string>): Table[]
           rule: [p.using && `using ${p.using}`, p.withCheck && `check ${p.withCheck}`].filter(Boolean).join(' · '),
         })),
         guarded: postgres ? Boolean(t.isRlsEnabled) : null,
+        indexes: [...(pk.length ? [pk] : []), ...together, ...indexed.map((i) => i.columns)],
+        uniques: [...together, ...indexed.filter((i) => i.unique).map((i) => i.columns)],
+        limits: of('checks').map((c) => String(c.value)),
         comment: comments.get(idOf(schema, t.name)) ?? null,
       };
     });

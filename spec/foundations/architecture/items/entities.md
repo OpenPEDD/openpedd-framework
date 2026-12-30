@@ -2,8 +2,8 @@
 title: Entities
 description: An item of Domain · what is kept, and the states each thing goes through
 owner: Kevin
-version: "1.4"
-updated: "2026-12-22"
+version: "1.5"
+updated: "2026-12-30"
 ---
 
 # Entities
@@ -62,6 +62,8 @@ An amount, a date or an address is a field. A fixed list is the values of a fiel
 | Field | Filled | What is asked | Serves |
 |---|---|---|---|
 | `Examples` | Asked | Tell me two or three real ones | The client confirms by reading them |
+| `One of it is` | Asked | What is *one* of these? Is each told apart, or is it enough to know how many there are? | A row for each, or one with how many ([the questions](../data-modeling.md#questions)) |
+| `Told apart by` | Asked | If two came in alike, how would you know they are the same one? | Nothing is entered twice |
 | `Required`, per field | Proposed | Can it be missing? | The form and the table |
 | `Personal`, per field | Proposed | — | Privacy, and what is erased when a person asks |
 | `Computed` | Asked | How is this total worked out? One example | It is never stored; a wrong total is compared with this |

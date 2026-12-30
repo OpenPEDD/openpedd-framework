@@ -20,6 +20,9 @@ Read it as it is written, with its lens and the line it points at. Then decide w
 | **Wrong** | Answer why, citing the code that proves it (`file:line`, RULE-21), or the measurement. The finding goes back to `confirm-judge`; you never close it |
 | **Real, but the spec or the architecture is what is wrong** | Stop on that finding: a `deviation` with the alternative, and the thread says so. A person decides it in `accept`. Do not fix around the spec |
 
+**Before it closes, look for its siblings**: the same mistake in the rest of the code, by its cause and not by its words. Fix those of this change; the
+others go in the report, each with its place.
+
 ## An interface finding
 
 It names where (screen, state, width, theme, element), the source it breaks and who it stops

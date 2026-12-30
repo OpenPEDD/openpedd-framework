@@ -5,18 +5,22 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 interface Piece {
-  /** What `init` asks: yes or no. */
+  /** What `init` asks: yes or no, or which one when it `offers` several. */
   asks: string;
+  /** What it may be, the recommended one first: `init` proposes that one, and `none` leaves it out. */
+  offers?: string[];
   /** Its lines in workspace.yaml. */
   workspace: string;
   /** Its rows of Additional Rules: rule, stage, applies to, leaves, proved by, decided in. */
   rules: string[][];
-  /** Its row in the index of architecture documents. */
+  /** Its document, and its row in the index of architecture documents. */
+  document: string;
   index: string;
   next: string;
 }
 
 const ARCH = '[`ARCH-39`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/events.md)';
+const VALID = '[`ARCH-41`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/validation.md)';
 export const PIECES: Record<string, Piece> = {
   events: {
     asks: 'Does the product tell people what happens, or do things by itself when something does: notifications, tasks, mails? Adds the events piece (yes or no)',
@@ -47,8 +51,28 @@ export const PIECES: Record<string, Piece> = {
         ARCH,
       ],
     ],
+    document: 'events.md',
     index: '| [Events](events.md) | — | How what happens is emitted, and what this project decided about it; the list is in each module |',
     next: 'write what happens in each module, in its `events.md`: /specify asks for it, and `pedd events` lists it',
+  },
+  validation: {
+    asks: 'Which library validates the data that comes in: zod (recommended), valibot, arktype or none',
+    offers: ['zod', 'valibot', 'arktype'],
+    workspace: 'validation: { library: zod }           # what validates the data that comes in, from a form, the API or the MCP (ARCH-41)',
+    rules: [
+      // OpenPEDD's own step, by its name, so a task gets it once: what this project adds to it.
+      [
+        'Valid data',
+        'build',
+        'action',
+        "Each kind of datum has one schema in `validation.md`, begun from its table's column and completed by hand; the action uses it, so the UI, the API and the MCP give the same error",
+        'A test of each kind with the values that break it, and one per access point with a wrong value: nothing saved',
+        VALID,
+      ],
+    ],
+    document: 'validation.md',
+    index: '| [Validation](validation.md) | — | The kinds of datum of this product, the schema of each and what it refuses |',
+    next: 'write the kinds of datum of the product in `validation.md`, each with its schema',
   },
 };
 
@@ -79,6 +103,7 @@ const filesUnder = (dir: string, base = ''): string[] =>
 /**
  * What a piece writes: each file with its text before (null: new) and after. What is already there stays.
  *
+ * @param chosen  which of what it offers; the recommended one by default.
  * @param read  the text a path has now, or will have once `init` writes; null when there is none.
  */
 export function pieceWrites(
@@ -86,6 +111,7 @@ export function pieceWrites(
   template: string,
   spec: string,
   read: (path: string) => string | null,
+  chosen?: string,
 ): { path: string; before: string | null; after: string }[] {
   const piece = PIECES[name];
   const out: { path: string; before: string | null; after: string }[] = [];
@@ -101,7 +127,7 @@ export function pieceWrites(
   const now = read(rules) ?? readFileSync(join(template, 'spec/foundations/architecture/rules.md'), 'utf8');
   put(rules, read(rules), withRules(now, piece.rules));
   const list = read(index);
-  if (list && !list.includes('](events.md)')) {
+  if (list && !list.includes(`](${piece.document})`)) {
     const lines = list.split('\n');
     const row = lines.findIndex((l) => l.startsWith('|') && l.includes('](rules.md)'));
     if (row >= 0) {
@@ -111,6 +137,7 @@ export function pieceWrites(
   }
   const ws = read('workspace.yaml');
   const key = piece.workspace.match(/^\w+/)![0];
-  if (ws !== null && !new RegExp(`^${key}:`, 'm').test(ws)) put('workspace.yaml', ws, `${ws.trimEnd()}\n\n${piece.workspace}\n`);
+  const line = chosen && piece.offers ? piece.workspace.replace(`: ${piece.offers[0]} }`, `: ${chosen} }`) : piece.workspace;
+  if (ws !== null && !new RegExp(`^${key}:`, 'm').test(ws)) put('workspace.yaml', ws, `${ws.trimEnd()}\n\n${line}\n`);
   return out;
 }

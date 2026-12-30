@@ -65,7 +65,7 @@ words of the second:
 | Processes | How the work will be done with the system: first what there is when it is finished, then what starts it, who answers if it is not done (one role), who else takes part, and the steps; then what happens when it goes another way. Read it back step by step to who does it, on another day, before writing who confirmed it | Proposed from how they work today; client confirms |
 | Glossary | What they call each thing, and whether two words mean the same | Client |
 | Rules | What must always hold, who says so (a law, a contract, the owner), and what happens when it does not | Client; those of the industry are proposed |
-| Entities | The things it handles and the states they go through | Client, in words; you name them |
+| Entities | The things it handles and the states they go through; **what *one* of each is, whether each is told apart or it is enough to know how many**, how they would know two are the same one, and what they need to look back at as it was before (a price, a rate) | Client, in words; you name them |
 | General Requirements | How many people and how much work at once; how long it may be down; which personal data it keeps, why and for how long | Client; the numbers are proposed |
 | Brand | Only if there are screens: *I have one* (a link, files), *make one* (the branding change: a brief, then two or three directions to pick from), or *later* (the UI library's default theme, `Brand System` marked `pending`) | Client. Before any module; it needs only the goal, so ask it earlier if it comes up (DEC-52) |
 | Design System | Nothing: its base comes from the brand | Team |
@@ -88,6 +88,8 @@ Each field, its question and what it is for are in the item's page: [Goal](https
 | How much it is worth spending, and what is left out | Client |
 | The main flow, step by step: what the person gets, what has to be true before, who starts it, who or what else takes part | Client |
 | What happens when it goes another way to the same goal, and, apart, when something fails or is not allowed: what the person and the system do, and where it ends | Proposed from the main flow; client confirms |
+| **What if**, of each step: there was none, less or more; it was a mistake; it was cancelled meanwhile; someone did it already; it arrives after the day or the month closed; what it leaned on is undone later ([ARCH-45](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/failures.md#ways-out)). In a second round, with the usual answer proposed | Client |
+| Which data not everyone may see, and what it can be worked out from | Client |
 | Who can do each action | Client |
 | What each screen shows | Client; the wording is proposed |
 | Examples that prove it works (become acceptance criteria) | Proposed from the flows, shown as concrete examples; client confirms |

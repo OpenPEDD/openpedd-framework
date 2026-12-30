@@ -2,8 +2,8 @@
 title: pedd init
 description: Stage 0 · What pedd init installs in each kind of folder, and its requirements with their criteria, slice by slice
 owner: Kevin
-version: "1.9"
-updated: "2026-12-28"
+version: "1.10"
+updated: "2026-12-30"
 status: draft
 ---
 
@@ -47,6 +47,7 @@ The first slice: steps 1, 2 (`mono`), 4, 5, 7, 10 and 11 of the [main flow](prd.
 | `FR-WSP-19` | The system shall ask which ORM holds the tables (`drizzle`, `prisma` or none), proposing Drizzle on a new product and, on a running one, what its dependencies and its config say; write it with its path as `views.data-model`; and list tables found in SQL with no ORM as a gap, naming [the guide](../../foundations/architecture/drizzle.md) | Always an ORM ([`DEC-68`](../../decisions/DEC-68-domain-and-architecture-items.md)); the tables are read from it ([`DEC-71`](../../decisions/DEC-71-schema-read-from-the-orm.md), [`DEC-72`](../../decisions/DEC-72-prisma-read-from-contract-or-schema.md)) | Team | `AC1` · `AC2` · `AC3` · `AC4` | `draft` |
 | `FR-WSP-20` | The system shall end its report with what the product has to define, by part and in order, and the command that says what is missing | What is left is known from the first day ([`DEC-79`](../../decisions/DEC-79-definition-checklist.md)) | Team | `AC1` | `draft` |
 | `FR-WSP-21` | The system shall ask, for each optional piece, whether the product needs it, proposing no, and bring those answered yes or named in `--with`; `pedd add <piece>` shall bring the same to a project already on OpenPEDD, changing only what the piece adds, after a backup, and nothing the second time | Only some products need them ([`DEC-82`](../../decisions/DEC-82-events.md)) | Team | `AC1` · `AC2` · `AC3` | `draft` |
+| `FR-WSP-22` | The system shall ask which library validates the data that comes in (`zod`, `valibot`, `arktype` or none), proposing Zod, take the proposal with `--yes`, and bring its document, what it adds to the step *Valid data* and `validation` in `workspace.yaml`; `pedd add validation` shall bring the same, with Zod | One rule per kind of datum, for every access point ([`DEC-83`](../../decisions/DEC-83-data-model-and-validation.md)) | Team | `AC1` · `AC2` | `draft` |
 | `NFR-WSP-01` | The system shall finish `init` when a tool is missing (git, a package manager), saying what it could not do | A missing tool never stops `init` | — | `AC1` | `draft` |
 
 ## Acceptance criteria
@@ -81,6 +82,8 @@ The first slice: steps 1, 2 (`mono`), 4, 5, 7, 10 and 11 of the [main flow](prd.
 | `FR-WSP-21.AC1` | An empty folder | `pedd init`, answering yes to events; again, with `--yes` | The first has `events.md`, its three Additional Rules and `events` in `workspace.yaml`; the second has none of them, and its report names `pedd add events` |
 | `FR-WSP-21.AC2` | A project on OpenPEDD with Additional Rules of its own | `pedd add events`, twice | Its rules stay and the three are added; each file changed has its backup; the second time nothing changes |
 | `FR-WSP-21.AC3` | An empty folder | `pedd init --with nothing-known` | It stops before writing, and names the pieces there are |
+| `FR-WSP-22.AC1` | An empty folder | `pedd init --yes`; again, answering `valibot`; again, answering `none` | The first has `validation.md`, its rule and `library: zod`; the second, `library: valibot`; the third has none of them, and its report names `pedd add validation` |
+| `FR-WSP-22.AC2` | A project on OpenPEDD with no validator | `pedd add validation`, twice | It has the three; the second time nothing changes |
 | `NFR-WSP-01.AC1` | A folder that is not a git repo | `pedd init --yes` | It finishes; the report says the uncommitted check did not run |
 
 ## The next slices [#next-slices]

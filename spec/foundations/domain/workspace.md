@@ -2,8 +2,8 @@
 title: Workspace
 description: ENT-16 · The repos of a project and how they connect
 owner: Kevin
-version: "1.18"
-updated: "2026-12-28"
+version: "1.19"
+updated: "2026-12-30"
 ---
 
 # ENT-16 · Workspace
@@ -37,3 +37,4 @@ shared packages ([`DEC-22`](../../decisions/DEC-22-monorepo-default.md)). It is 
 | `team` | Who holds each [role](team-role.md) of the team: per GitHub login, the git `email` and the `roles`. The gates and `pedd time` read it ([the team](../../modules/workspace/team.md)) |
 | `views` | The files in the code a view reads instead of a table in the spec: `security.permissions`, `security.policies`, each a path and its format ([`ENT-02`](foundation.md#tables-the-views-read)); `data-model`, the tables: a path, the ORM as its `format` (`drizzle` or `prisma`), `schemas` (`[public]` by default) and `comments`, the folder of SQL migrations when it is another ([`DEC-71`](../../decisions/DEC-71-schema-read-from-the-orm.md), [`DEC-72`](../../decisions/DEC-72-prisma-read-from-contract-or-schema.md)) |
 | `events` | `told_by`: the one function of the code that tells what happened, `happened` by default. Only in a product that has [events](../architecture/events.md) |
+| `validation` | `library`: what validates the data that comes in, `zod` by default ([`ARCH-41`](../architecture/validation.md)) |

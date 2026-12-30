@@ -90,7 +90,7 @@ export const TASK_KINDS: Record<string, string> = {
 const rule = (name: string, appliesTo: string, asks: string, provedBy: string, from: string): TaskRule => ({
   name,
   stages: ['build'],
-  appliesTo: [appliesTo],
+  appliesTo: appliesTo.split(', '),
   asks,
   provedBy,
   command: null,
@@ -101,6 +101,13 @@ const rule = (name: string, appliesTo: string, asks: string, provedBy: string, f
 
 /** The framework's steps, in the order they are done (ARCH-38). */
 export const TASK_RULES: TaskRule[] = [
+  rule(
+    'Shape of the table',
+    'data',
+    'Each table it adds or changes has its row in tables.md: what one row is, what tells it apart, its pattern',
+    'The check tables: nothing new',
+    'ARCH-40',
+  ),
   rule('Migration', 'data', 'It goes forward, and works with the code before it and after it', 'It runs on a copy of the data', 'ARCH-08'),
   rule(
     'Access to the data',
@@ -110,7 +117,48 @@ export const TASK_RULES: TaskRule[] = [
     'ARCH-10',
   ),
   rule('Permissions', 'action', 'The server decides who may do it, not the screen', 'A test allowed and one denied, per role', 'ARCH-10'),
-  rule('Valid data', 'action', 'Everything that comes in is checked and has a limit', 'A test with wrong data', 'ARCH-14'),
+  rule(
+    'Valid data',
+    'action',
+    'Everything that comes in is checked on the server, by the one schema of its kind of datum, and has a limit',
+    'A test of each kind with the values that break it, and one per access point',
+    'ARCH-41',
+  ),
+  rule(
+    'Thousands of rows',
+    'data, action',
+    'What it reads arrives whole or fails, its totals are those of the list, and it answers in its time',
+    'A test with more rows than each tool in the way lets through',
+    'ARCH-10',
+  ),
+  rule(
+    'Whole, once, only that',
+    'action, job',
+    'It is saved whole or not at all, once though it is sent twice, and changes only what was asked',
+    'A test twice in a row, one at the same time, and one cut in the middle',
+    'ARCH-43',
+  ),
+  rule(
+    'Only what they may see',
+    'data, action',
+    'What arrives has no field the role may not see, nor one it is worked out from',
+    'A test per role that looks at what arrived',
+    'ARCH-44',
+  ),
+  rule(
+    'The way back',
+    'action',
+    'What it does can be undone or corrected, and leaves it as it was; or it says it cannot',
+    'A test that does it and goes back',
+    'ARCH-45',
+  ),
+  rule(
+    'Fails in sight',
+    'action, service, job',
+    'What fails leaves its trace, and the person reads what to do',
+    'A test that makes it fail',
+    'ARCH-45',
+  ),
   rule(
     'Service failure',
     'service',
