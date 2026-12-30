@@ -23,8 +23,8 @@ function keptUpCheck(_: Spec, { keptUp }: Context) {
   if (agents === null) say('AGENTS.md', 'it does not tell the agents to work with OpenPEDD');
   else if (agents !== block) say('AGENTS.md', `what it says of OpenPEDD is not that of ${version}`);
   if (!claude) say('CLAUDE.md', 'it does not read AGENTS.md, so Claude Code starts without OpenPEDD');
-  if (files !== version)
-    say('.pedd/manifest.json', `the files of OpenPEDD are at ${files ?? 'no known version'}, and the pedd installed is ${version}`);
+  // A template copied by hand has no manifest: its instructions already say of which version it is.
+  if (files !== null && files !== version) say('.pedd/manifest.json', `the files of OpenPEDD are at ${files}, and the pedd installed is ${version}`);
   return { failures, warnings: [] };
 }
 
