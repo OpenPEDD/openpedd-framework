@@ -20,7 +20,7 @@
     "check:workspace": "node scripts/check-workspace.ts"
   },
   "devDependencies": {
-    "@openpedd/cli": "0.41.0",
+    "@openpedd/cli": "0.41.1",
     "prettier": "catalog:",
     "turbo": "catalog:"
   }

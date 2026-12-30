@@ -41,7 +41,12 @@ function walk(root: string, dir: string, match: RegExp, out: Map<string, string>
  * The text of every file under some folders at a commit, as path (from `root`) → text, read in one
  * `git cat-file --batch`. Null when the commit cannot be read.
  */
-export function filesAt(root: string, ref: string, dirs: string[], match = /\.(md|jsonl|ya?ml)$/): Map<string, string> | null {
+export function filesAt(
+  root: string,
+  ref: string,
+  dirs: string[],
+  match: { test(path: string): boolean } = /\.(md|jsonl|ya?ml)$/,
+): Map<string, string> | null {
   const prefix = (gitOut(root, ['rev-parse', '--show-prefix']) ?? '').trim();
   if (gitOut(root, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]) === null) return null;
   const listed = gitOut(root, ['ls-tree', '-r', '--name-only', '--full-tree', ref, '--', ...dirs.map((d) => `${prefix}${d}`)]);

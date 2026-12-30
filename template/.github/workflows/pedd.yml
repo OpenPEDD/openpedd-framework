@@ -58,6 +58,8 @@ jobs:
           node-version: 22
       - *version
       - name: pedd check
-        run: $PEDD check ${BASE_REF:+--against "origin/$BASE_REF"}   # a document over budget fails if it grew, a loose item if the PR adds or touches it
+        run: |                        # what was already so before is said, and only what this adds fails
+          if ! git rev-parse --verify --quiet "$BEFORE^{commit}" >/dev/null; then BEFORE=; fi
+          $PEDD check ${BEFORE:+--against "$BEFORE"}
         env:
-          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || github.event.before }}

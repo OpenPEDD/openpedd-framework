@@ -4,7 +4,9 @@ import type { Loose as LooseItem, Spec } from '@openpedd/reader';
 import { localesOf, readEvents, readSchema, readSpec, viewData } from '@openpedd/reader';
 import { readFiles } from '@openpedd/reader/files';
 import { affectedBy } from '../affected.js';
-import { ALL, CHECKS, readLock, readTests, runChecks } from '../checks/index.js';
+import { untested } from '../checks/criteria.js';
+import type { Owed } from '../checks/index.js';
+import { ALL, CHECKS, hashOf, isTestFile, LOCK, readLock, readTests, runChecks } from '../checks/index.js';
 import { Git, gitOut } from '../lib/git.js';
 import type { Workspace, WorkspaceData } from '../lib/workspace.js';
 import { parseYaml, readWorkspace } from '../lib/workspace.js';
@@ -43,6 +45,21 @@ function looseState(
   if (schema?.path) changed?.delete(String(schema.path).replace(/^\.\//, ''));
   const base = viewData(readSpec(baseFiles, { root: ws.spec }), baseSources).loose;
   return { now, base, changed };
+}
+
+/** What `against` already owed: a project that begins to be checked is told of it, and only what a change adds stops it. */
+function owedAt(root: string, ws: Workspace, against: string): Owed | null {
+  const spec = filesAt(root, against, [ws.spec]);
+  const tests = filesAt(root, against, [], { test: (p) => isTestFile(p) && /\.([cm]?[jt]sx?|py|go)$/.test(p) });
+  if (!spec || !tests) return null;
+  const lock = (gitOut(root, ['show', `${against}:./${LOCK}`]) ?? '').matchAll(/^([0-9a-f]{64})\s+(\S.*?)\r?$/gm);
+  const locked = new Set<string>();
+  for (const [, hash, path] of lock) {
+    const text = tests.get(path);
+    const then = text === undefined ? null : hashOf(text);
+    if (then !== hash) locked.add(`${path} ${then}`);
+  }
+  return { criteria: new Set(untested(readSpec(spec, { root: ws.spec }), [...tests.values()]).map((c) => c.id)), locked };
 }
 
 /** The commits on HEAD that `against` lacks, merges aside, each with its title; none when against is HEAD. */
@@ -97,6 +114,7 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     loose,
     tests,
     locked,
+    owed: opts.against && (only.includes('criteria') || only.includes('locked')) ? owedAt(root, ws, against) : null,
     team: ws.data.team,
     commits,
     affected: opts.against && only.includes('coverage') ? affectedBy(root, ws, against, model) : null,
@@ -132,7 +150,7 @@ export const checkCommand: Command = {
       The spec checks. --all: tables names every table, not the first five. --against: the commit the change is compared with (default HEAD): a loose item
       fails if the change adds or touches it; a document over budget is a warning; a criterion of a
       requirement being built or later fails with no test named with its ID; a test locked in
-      tests.lock fails if it changed; a flow that needs a sequence and has none is a warning; each
+      tests.lock fails if it changed, and what the commit compared with already owed of the two is a warning; a flow that needs a sequence and has none is a warning; each
       commit since --against, merges aside, is a warning without a typed title (type(area): what changed).
 ${ALL.map((c) => `        ${c.name.padEnd(13)}${c.summary}`).join('\n')}`,
   run: check,
