@@ -2,9 +2,9 @@
 title: Modules
 description: How a module and its PRDs are written
 owner: <owner>
-version: "1.11"
-updated: "2026-12-29"
-source: spec/modules/README.md@2.5
+version: "1.12"
+updated: "2026-12-31"
+source: spec/modules/README.md@2.6
 ---
 
 Each folder here is a [`Module`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/domain/module.md): a part of the product that
@@ -91,6 +91,7 @@ Ends in failure: nothing is stored.
 | **Alternative** | Another way to the same goal. It ends in success, or returns to a step |
 | **Exception** | Something fails or is not allowed. It ends in failure, or returns to a step once solved |
 | Each of the two | Named by the step it leaves and a letter, `3a`, then its condition; the letters run on across both. Its own steps, `3a1`, `3a2`, and where it ends |
+| **A step nothing leaves** | One line under the steps of its flow, with why: `No other path from steps 2, 4: only the system acts, on what is already checked`. Each step has a path or this line ([`DEC-87`](https://github.com/openpedd/openpedd-framework/blob/main/spec/decisions/DEC-87-written-first.md)): ask it [the eight what-ifs](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md#what-ifs) |
 | How it ends | One line under the steps: `Ends in success: …` · `Ends in failure: …` · `Returns to step 2`. It is not a step |
 | Variations | A detail that changes, with no path of its own. Left out when there is none |
 

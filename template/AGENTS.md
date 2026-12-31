@@ -18,6 +18,13 @@ Run `pedd rules <stage>` (`specify`, `architect`, `design`, `build-tests`, `buil
 decided that stage must keep, from [Architecture Rules](spec/foundations/architecture/rules.md). It wins over the usual way. For a development,
 `pedd rules <stage> DEV-nnn` writes it down, and it is settled before the next stage.
 
+### First the PRD, then the code
+
+**What the product does is written before it is built**, also in a small request and when it was agreed in this conversation: only the part that changes. In the flow of its PRD, the step, and what
+leaves it: ask each step the eight what-ifs, and write its alternatives and its exceptions, or `No other path from step 2: why`. Say it back in a few lines, and then build. When the person changes how
+something works halfway, the PRD changes first again. What you find while building goes there when you find it. `pedd check` stops a change of the product that no document says; when what it does is as it was, the
+commit says so: `Definition: as it was, <why>` ([`DEC-87`](https://github.com/openpedd/openpedd-framework/blob/main/spec/decisions/DEC-87-written-first.md)).
+
 ### Before any task, small ones too
 
 Write its list first, in `spec/changes/DEV-nnn/tasks.md`, with the next number: each task with what it touches, then `pedd task DEV-nnn steps` gives it its steps

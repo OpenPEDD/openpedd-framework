@@ -2,8 +2,8 @@
 title: build
 description: Stage 4 · build·tests writes the tasks and the red tests from the criteria and locks them; build·code, in other sessions, makes them pass, one task, one pack
 owner: Kevin
-version: "1.22"
-updated: "2026-12-27"
+version: "1.23"
+updated: "2026-12-31"
 status: draft
 ---
 
@@ -58,11 +58,12 @@ It never opens the session that wrote the tests. Each task:
 
 0. **Runs where the workspace says**: by default, one cloud session per task, launched by `pedd` once the quota allows ([`ARCH-12`](../../foundations/architecture/running.md#where-agents-run)). **Works on the change branch**. A task run in parallel works on a short branch of its own and merges it locally into the change branch ([`ARCH-06`](../../foundations/architecture/branches.md#the-tasks-are-commits)). With screens in scope, it starts from the mockup the design left on the branch, and wires it by filling the real version of the seam, the one file its data goes through, left empty by the plan.
 1. **Reads the pack**, nothing else, and **one task per session**: never the next one in the same context ([`ARCH-12`](../../foundations/architecture/running.md#keeping-the-context-small)). If something is missing to build, it is an `assumption` (product) or a technical question to whoever runs the stage (technical).
-2. **Makes the tests pass in small, steady steps**, one criterion at a time, and cleans up. Unit tests are its call: where the logic deserves them, without a ritual around them.
-3. **Settles its [steps](../../foundations/architecture/task-steps.md#settled)**, in order: `pedd status DEV-nnn` says the next one, `pedd task … prove` runs those a command proves, lint, types, tests and fitness functions among them. Then `pedd task … close`.
-4. **Edits the spec where it had to**: a `deviation` when the spec cannot be met as written (with the technical reason and the alternative); an `assumption` when it had to fill a gap ([`RULE-13`](../../foundations/rules/cycle.md#rule-13)). Each is an edit to `spec/` on the change branch, added to the pull request's `Spec` section with what backs it and what changes if it is rejected.
-5. **Commits the task, once, and pushes**: the task's ID first in the title (`feat(automations): 1.1 triggers`), and the **Spec** section in the body: IDs covered, deviations, assumptions, as `## Spec` and one line each, even if it says there are none. The check fails on a commit without the section ([`ARCH-11`](../../foundations/architecture/pipeline.md#nothing-left-unrecorded)). It opens no PR: the change's one pull request is already open, and it is marked ready when `verify` passes ([`ARCH-06`](../../foundations/architecture/branches.md)).
-6. **Ticks the task** in the change issue's checklist when its commit is pushed, naming the commit ([`ARCH-15`](../../foundations/architecture/tracker.md#the-tasks)).
+2. **Writes first what it changes** of what the product does: the step of the flow and what leaves it, before the code ([`DEC-87`](../../decisions/DEC-87-written-first.md)). A case found while building is written there when it is found, as an `assumption`.
+3. **Makes the tests pass in small, steady steps**, one criterion at a time, and cleans up. Unit tests are its call: where the logic deserves them, without a ritual around them.
+4. **Settles its [steps](../../foundations/architecture/task-steps.md#settled)**, in order: `pedd status DEV-nnn` says the next one, `pedd task … prove` runs those a command proves, lint, types, tests and fitness functions among them. Then `pedd task … close`.
+5. **Edits the spec where it had to**: a `deviation` when the spec cannot be met as written (with the technical reason and the alternative); an `assumption` when it had to fill a gap ([`RULE-13`](../../foundations/rules/cycle.md#rule-13)). Each is an edit to `spec/` on the change branch, added to the pull request's `Spec` section with what backs it and what changes if it is rejected.
+6. **Commits the task, once, and pushes**: the task's ID first in the title (`feat(automations): 1.1 triggers`), and the **Spec** section in the body: IDs covered, deviations, assumptions, as `## Spec` and one line each, even if it says there are none. The check fails on a commit without the section ([`ARCH-11`](../../foundations/architecture/pipeline.md#nothing-left-unrecorded)). It opens no PR: the change's one pull request is already open, and it is marked ready when `verify` passes ([`ARCH-06`](../../foundations/architecture/branches.md)).
+7. **Ticks the task** in the change issue's checklist when its commit is pushed, naming the commit ([`ARCH-15`](../../foundations/architecture/tracker.md#the-tasks)).
 
 ## With screens [#with-screens]
 

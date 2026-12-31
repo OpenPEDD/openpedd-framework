@@ -2,8 +2,8 @@
 title: Modules
 description: How a module and its PRDs are written
 owner: Kevin
-version: "2.5"
-updated: "2026-12-21"
+version: "2.6"
+updated: "2026-12-31"
 ---
 
 Each folder here is a [`Module`](../foundations/domain/module.md): a part of the product that
@@ -97,11 +97,12 @@ Ends in failure: nothing is stored.
 | **Alternative** | Another way to the same goal. It ends in success, or returns to a step |
 | **Exception** | Something fails or is not allowed. It ends in failure, or returns to a step once solved |
 | Each of the two | Named by the step it leaves and a letter, `3a`, then its condition; the letters run on across both. Its own steps, `3a1`, `3a2`, and where it ends |
+| **A step nothing leaves** | One line under the steps of its flow, with why: `No other path from steps 2, 4: only the system acts, on what is already checked`. Each step has a path or this line ([`DEC-87`](../decisions/DEC-87-written-first.md)): ask it [the eight what-ifs](../foundations/architecture/sectors.md#what-ifs) |
 | How it ends | One line under the steps: `Ends in success: …` · `Ends in failure: …` · `Returns to step 2`. It is not a step |
 | Variations | A detail that changes, with no path of its own. Left out when there is none |
 
 A flow written before, with its other paths in one table `Flow` · `From` · `If` · `What changes` · `Ends in`, still reads and is
-asked for nothing new; it takes this form the next time a change touches it.
+asked for nothing new; it takes this form the next time a change touches it. A step that change writes says what leaves it, in either form.
 
 ## Rules for a PRD
 

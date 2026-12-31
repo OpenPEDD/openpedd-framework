@@ -13,6 +13,7 @@ import { parseYaml, readWorkspace } from '../lib/workspace.js';
 import { readSheet, SHEET } from '../questions.js';
 import { changedPaths, emittedIn, filesAt, heldInCode, schemaSources, tablesInSql, viewSources } from '../sources.js';
 import { keptUpOf } from '../update.js';
+import { writtenSince } from '../written.js';
 import type { Command, Io } from './command.js';
 import { green, options, red, yellow } from './command.js';
 
@@ -122,6 +123,7 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     affected: opts.against && only.includes('coverage') ? affectedBy(root, ws, against, model) : null,
     emitted,
     keptUp: only.includes('kept-up') ? kept : null,
+    written: opts.against && only.includes('written') ? writtenSince(root, ws, against) : null,
     questions: only.includes('questions')
       ? { ...readSheet(root, ws.spec, files.get(`${ws.spec}/${SHEET}`) ?? null), required: ws.data.questions === 'required', expected: kept !== null }
       : null,
@@ -152,7 +154,7 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
 export const checkCommand: Command = {
   name: 'check',
   usage: `  pedd check [--only ${CHECKS.join(',')}] [--against <ref>] [--root <dir>] [--json] [--all]
-      The spec checks. --all: tables names every table, not the first five. --against: the commit the change is compared with (default HEAD): a loose item
+      The spec checks. --all: tables, questions and written name everything, not the first few. --against: the commit the change is compared with (default HEAD): a loose item
       fails if the change adds or touches it; a document over budget is a warning; a criterion of a
       requirement being built or later fails with no test named with its ID; a test locked in
       tests.lock fails if it changed, and what the commit compared with already owed of the two is a warning; a flow that needs a sequence and has none is a warning; each

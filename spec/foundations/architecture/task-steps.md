@@ -2,8 +2,8 @@
 title: The steps of a task
 description: ARCH-38 · What each task must leave, by what it touches; a project's Additional Rules, stage by stage; how a step is proved and when a task closes
 owner: Kevin
-version: "1.2"
-updated: "2026-12-30"
+version: "1.3"
+updated: "2026-12-31"
 ---
 
 # ARCH-38 · The steps of a task
@@ -37,6 +37,7 @@ A step only this task needs is one more row. Whatever it touches, it also gets t
 
 | Step | Applies to | The task leaves | Proved by | From |
 |---|---|---|---|---|
+| Written first | `screen`, `write`, `action`, `job` | Before its code: the part of the flow it changes, and what leaves each of those steps, an alternative or an exception for each what-if that applies | The PRD and its flow, by path; the check `written`: nothing new | [`DEC-87`](../../decisions/DEC-87-written-first.md) |
 | Shape of the table | `data` | Each table it adds or changes has its row in `tables.md`: what one row is, what tells it apart, its pattern | The check `tables`: nothing new | [`ARCH-40`](data-modeling.md) |
 | Migration | `data` | It goes forward, and works with the code before it and after it | It runs on a copy of the data | [`ARCH-08`](release.md#migrations) |
 | Access to the data | `data` | Each new table has its access rule, and its entity its fields and states | A test per role that reaches it | [`ARCH-10`](testing.md) |
@@ -58,8 +59,9 @@ A step only this task needs is one more row. Whatever it touches, it also gets t
 | Phone | `screen` | It fits and is used with a finger | The sweep at the smallest width | [`RULE-46`](../rules/mobile.md#rule-46) |
 | Accessibility | `screen` | It is used by keyboard, and a screen reader says what is there | axe with nothing serious, and a walk by keyboard | [`RULE-32`](../rules/interface.md#rule-32) |
 | Texts | `screen` | No text written in the code, and every key in every language | The project's check of keys | [`ARCH-10`](testing.md) |
+| Paths and tests | `screen`, `write`, `action`, `job` | Each alternative and exception has its test, and each case a test tries is a path of the flow | A count: the paths of the flow, and the test of each | [`DEC-87`](../../decisions/DEC-87-written-first.md) |
 | Project checks | `every` | Lint, types and what the pipeline runs | The pipeline, on what it touched | [`ARCH-11`](pipeline.md) |
-| Definition up to date | `every` | What changed, and each new word, state or permission, is written where it belongs | The commit's Spec section | [`RULE-10`](../rules/cycle.md#rule-10) |
+| Definition up to date | `every` | What changed, and each new word, state or permission, is written where it belongs | The documents changed, by path or by ID; the check `written` | [`RULE-10`](../rules/cycle.md#rule-10) |
 
 ## Additional Rules [#additional-rules]
 

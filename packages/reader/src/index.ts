@@ -63,6 +63,8 @@ export type { Task, TaskList, TaskRule, TaskRules, TaskStep } from './model/task
 export { addSteps, CYCLE_STAGES, closeTask, readStageSteps, readTaskRules, readTasks, TASK_KINDS, TASK_RULES, writeStep } from './model/tasks.js';
 export type { SizedChange, SystemUseCase, UseCaseFinding, UseCaseSize, UseCases } from './model/use-cases.js';
 export { readUseCases, sizeChange, sizeOf, USE_CASE_POINTS } from './model/use-cases.js';
+export type { StepWays } from './model/ways-out.js';
+export { waysOut } from './model/ways-out.js';
 export type { BranchSource, Loose, Matrix, View, ViewEdge, ViewEmpty, ViewNode, ViewSources } from './views/common.js';
 export type { DiffInput, KindDiff, ViewsDiff } from './views/diff.js';
 export { diffViews } from './views/diff.js';

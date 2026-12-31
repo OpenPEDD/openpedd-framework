@@ -32,18 +32,18 @@ test('pedd task steps, prove and close: from what a task touches to a task close
   const { work } = repo(FILES);
   let r = await run(work, 'task', 'DEV-001', 'steps');
   assert.equal(r.code, 0);
-  assert.match(r.out, /\+ 1\.1: Tests, Catalog pieces, .*Lazy loading/);
+  assert.match(r.out, /\+ 1\.1: Written first, Tests, Catalog pieces, .*Lazy loading/);
   r = await run(work, 'status', 'DEV-001');
   assert.match(r.out, /✓ DEV-001 · definition: 1 of 1 items settled\nDEV-001 · 0 of 2 tasks closed · 1 rule\(s\) of this project/);
   assert.match(r.out, /1\.2 Export · 0 of 3 steps · waits for 1\.1/);
-  assert.match(r.out, /Next: Tests · The task's locked tests pass\n {2}Proved by: The tests, green\n {2}OpenPEDD \(ARCH-10\)/);
-  assert.equal(JSON.parse((await run(work, 'status', 'DEV-001', '--json')).out).tasks.next.step.name, 'Tests');
+  assert.match(r.out, /Next: Written first · Before its code: .*\n {2}Proved by: The PRD and its flow.*\n {2}OpenPEDD \(DEC-87\)/);
+  assert.equal(JSON.parse((await run(work, 'status', 'DEV-001', '--json')).out).tasks.next.step.name, 'Written first');
 
   assert.match((await run(work, 'task', 'DEV-001', 'prove', '1.1')).out, /✓ Lazy loading/);
   assert.match(read(work), /\| Lazy loading \| done \| `pnpm perf` passed on [0-9a-f]+ \|/);
   r = await run(work, 'task', 'DEV-001', 'close', '1.1');
   assert.equal(r.code, 1);
-  assert.match(r.out, /1\.1 stays open: 9 step\(s\) left\n {2}Tests/);
+  assert.match(r.out, /1\.1 stays open: 11 step\(s\) left\n {2}Written first/);
   settle(work);
   assert.equal((await run(work, 'task', 'DEV-001', 'close', '1.1')).code, 0);
   assert.match((await run(work, 'status', 'DEV-001')).out, /1 of 2 tasks closed[\s\S]*No step is open\. Next: pedd task DEV-001 close 1\.2/);

@@ -17,6 +17,9 @@ origin: review
 Kevin, 2026-12-31: *"qué mejora podés hacer para que las preguntas ya contemplen siempre esto al momento de crear un proyecto nuevo"*, and *"cuando se haga justamente un diagnóstico de
 un proyecto, se tengan en cuenta todas esas cosas"*. The proposal was agreed the same day.
 
+And the same day, seeing that the flows of the projects were behind their code: *"los flujos y PRD están desactualizados en los proyectos. no están contemplados los caminos alternativos de volver a
+escribir en la documentación y los caminos de excepción"*. It enters here, so the projects are updated once.
+
 ## Items
 
 | Item | State | Answer |
@@ -28,6 +31,7 @@ un proyecto, se tengan en cuenta todas esas cosas"*. The proposal was agreed the
 
 ## Decisions
 
+[`DEC-87`](../../decisions/DEC-87-written-first.md), what is written first, and
 [`DEC-86`](../../decisions/DEC-86-questions-of-the-product.md), after [`MKT-51`](../../foundations/market/product-wide-practices.md).
 
 ## Left for later
