@@ -26,11 +26,11 @@ told, is asked by nobody otherwise ([`DEC-86`](../../decisions/DEC-86-questions-
 | 2 | `holes` | Who learns that something it is built with has a hole, and in how many days is it closed? | `architect` | access | The versions of today against what their makers published |
 | 3 | `receipt` | What makes the same request, sent twice, be done once? | `architect` | money | Its key, saved with the change: each action that creates or moves something, and those without one |
 | 3 | `resent` | What is sent again by itself, and is each of those safe twice? | `architect` | money | A screen back from no signal, a job, a notice, a queue; also what each library does by default |
-| 3 | `locked` | Which limits does only the screen check, and what is locked while a sum or the last one is taken? | `architect` | money | Each limit, in the database or the server; the row locked; a test with two at once |
+| 3 | `locked` | Which limits does only the screen check, and what is locked while a sum or the last one is taken? | `architect` | money | Each limit, in the database or the server; the row locked; what was checked on one day and is used on another; a test with two at once |
 | 3 | `same-time` | Two people change the same thing: what does the second one see? | `specify` | money | The version each write carries |
 | 4 | `copy` | How much work may be lost, and where is the copy, files included, if the account of the provider is gone? | `specify` | data | Outside: the plan, and the date of the last copy |
 | 4 | `restored` | When was a copy last opened, and how long did it take? | `architect` | data | Outside: the note of the last time |
-| 4 | `corrected` | What that others rely on can be deleted or written over, by whom, and what trace is left? | `specify` | money | Each delete and each overwrite of money, stock, a paper or a payment account; what the database refuses; who writes the history |
+| 4 | `corrected` | What that others rely on can be deleted or written over, and which mistake cannot be put right? | `specify` | money | Each delete and overwrite of money, stock, a paper or a payment account, by whom and with what trace; each entry with no way to undo it |
 | 4 | `money-back` | When money comes back, or less or more than expected arrives, what changes? | `specify` | money | A refund, a dispute, a part of a payment: what it marks as paid, and who is told |
 | 4 | `version-back` | How does the version before come back, and after which changes of the database can it not? | `architect` | stop | The steps, written and tried |
 | 5 | `from-outside` | What comes in from files, other systems and agents, and what is looked at before it counts? | `architect` | money | Each import, notice and tool, and what it checks |

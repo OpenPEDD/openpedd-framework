@@ -49,7 +49,7 @@ action, its file and line, and **what a person would live**: *two sellers take t
 
 A mistake found is looked for in all of its siblings before it is written. Then two looks no question gives:
 
-- **What was decided and is no longer so**: go over the decisions that name how something is done, and open that code.
+- **What was decided and is no longer so**: go over the decisions that name how something is done, and open that code. The same for the rules the project wrote for itself.
 - **What a rewrite dropped**: when a function or a screen replaced another, compare them: a trace, a notice or a check may be gone.
 
 ## 3. Each table
@@ -66,7 +66,7 @@ One list for whoever holds the accounts: what to open, where, and what to write 
 In `changes/<DEV>/reports/product-audit.md`, for a person who decides and may not program:
 
 1. **In short**: what may be lost today, in three lines.
-2. **The gaps**, by what they cost: what is missing, what a person would live, where, its size: *small*, one place; *medium*, several with their tests; *large*, it changes how
+2. **The gaps**, by what they cost, each with the question that led to it: what is missing, what a person would live, where, its size: *small*, one place; *medium*, several with their tests; *large*, it changes how
    the product works. One that no question asks goes here too, marked so: it may be a question that is missing.
 3. **The actions gone over**, one row each, and what was found in it.
 4. **The eight what-ifs**, one row each: how well this product answers.

@@ -8,6 +8,9 @@ import { byCost, readSheet, SHEET, unanswered, withQuestions } from '../question
 import type { Command, Io } from './command.js';
 import { green, options, red, yellow } from './command.js';
 
+/** Long answers are read in the sheet: here, how they begin. */
+const short = (s: string) => (s.length > 160 ? `${s.slice(0, 159).trimEnd()}…` : s);
+
 /** In the order a person has to look at them. */
 const SAID: [State, string, (s: string) => string][] = [
   ['missing', 'Known to be missing', red],
@@ -47,7 +50,7 @@ function run(args: string[], { cwd, out }: Io): number {
     out(color(`\n${title} (${these.length})`));
     for (const r of these) {
       out(`  ${r.costs.padEnd(7)}${r.key.padEnd(15)}${r.asks}`);
-      out(`  ${''.padEnd(22)}${state === 'open' ? `${r.askedIn} · look at: ${r.seenIn}` : r.why}`);
+      out(`  ${''.padEnd(22)}${state === 'open' ? `${r.askedIn} · look at: ${r.seenIn}` : short(r.why ?? '')}`);
     }
   }
   const n = (s: State) => all.filter((r) => r.state === s).length;

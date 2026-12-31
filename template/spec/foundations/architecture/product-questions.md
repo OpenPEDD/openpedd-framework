@@ -31,7 +31,7 @@ Asked once, of the product as a whole ([`ARCH-46`](https://github.com/openpedd/o
 | `same-time` | Two people change the same thing: what does the second one see? | | |
 | `copy` | How much work may be lost, and where is the copy, files included, if the account of the provider is gone? | | |
 | `restored` | When was a copy last opened, and how long did it take? | | |
-| `corrected` | What that others rely on can be deleted or written over, by whom, and what trace is left? | | |
+| `corrected` | What that others rely on can be deleted or written over, and which mistake cannot be put right? | | |
 | `money-back` | When money comes back, or less or more than expected arrives, what changes? | | |
 | `version-back` | How does the version before come back, and after which changes of the database can it not? | | |
 | `from-outside` | What comes in from files, other systems and agents, and what is looked at before it counts? | | |
