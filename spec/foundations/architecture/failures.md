@@ -2,8 +2,8 @@
 title: When it goes another way
 description: ARCH-45 · Every step has a way out, what is outside may not answer, what was published is seen working, and no failure passes in silence
 owner: Kevin
-version: "1.1"
-updated: "2026-12-30"
+version: "1.2"
+updated: "2026-12-31"
 ---
 
 # ARCH-45 · When it goes another way
@@ -37,6 +37,9 @@ A state that can be entered and not left is a mistake of the definition, unless 
 | It is tried again with longer waits each time, for as long as the matter is worth; when it is given up, someone is told | Five tries in five minutes lose every mail of a short outage |
 | Every call outside has a time limit, and none is made with a transaction open | One that does not answer holds the connections of everyone |
 | Each part of a job that runs alone fails alone | One that breaks takes the charges of the day with it |
+| **Each run leaves a sign, and something outside looks for it** | A job that never started raises no error |
+| **No answer is *we do not know*, never *no*** | It is charged again, and it had been charged |
+| What must agree is compared alone, each night, and someone gets the difference: it reports, never repairs | A wrong balance gives no error |
 | What failed is seen by who can solve it, with what to do | A list nobody looks at is silence |
 | A test looks at what went out, never at the mark that says so | The mark was there, and the mail was not |
 
@@ -46,8 +49,8 @@ How a change reaches each environment is [Release](release.md). Besides:
 
 | Rule | Why |
 |---|---|
-| Publishing applies the migrations, all or none, before the new code answers | Code that asks for a table that is not there |
-| **After it, something signs in and opens the main screens, and someone is told if it does not** | It was down for hours and nobody knew |
+| Publishing applies the migrations, all or none, before the new code answers. What cannot go inside a transaction, such as an index made with no pause, goes in a step of its own | Code that asks for a table that is not there |
+| **Something signs in and opens the main screens before people get the new version, and again after; someone is told if it does not** | It was down for hours and nobody knew |
 | A publication that failed reaches a person by name | A red mark on a page nobody opens |
 | What is set by hand outside the code is written, with who set it | It is missing in the next environment |
 | The one before still works with the new database, and an old screen that is open is told to reload | People do not close their tabs |

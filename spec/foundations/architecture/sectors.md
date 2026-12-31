@@ -2,8 +2,8 @@
 title: The sectors of a product
 description: ARCH-42 · The 13 parts of a product that are checked, from the screen to the database, the rule of each, and the eight what-ifs every one answers
 owner: Kevin
-version: "1.0"
-updated: "2026-12-30"
+version: "1.1"
+updated: "2026-12-31"
 ---
 
 # ARCH-42 · The sectors of a product
@@ -13,16 +13,19 @@ updated: "2026-12-30"
 
 ## The eight what-ifs [#what-ifs]
 
-| # | What if… | Asked in |
-|---|---|---|
-| 1 | it is missing, empty or zero? | `specify`, of the client |
-| 2 | someone else does it, or someone who may not? | `specify` |
-| 3 | it happens twice, or two at once? | `specify` |
-| 4 | it has to go back? | `specify` |
-| 5 | what comes is of another type or form? | `architect`, by the team |
-| 6 | there are thousands? | `architect` |
-| 7 | it is cut or fails halfway? | `architect` |
-| 8 | it is another day, month, year or hour? | `architect` |
+| # | What if… | Of each action, table and screen | Asked in |
+|---|---|---|---|
+| 1 | it is missing, empty or zero? | Is empty the same as zero here? Is *none* said, or *could not read it*? | `specify`, of the client |
+| 2 | someone else does it, or someone who may not? | May they do this kind of thing, and to **this one**? | `specify` |
+| 3 | it happens twice, or two at once? | What makes it once? What is locked meanwhile? What does the second one see? | `specify` |
+| 4 | it has to go back? | How is it undone without deleting, and once? | `specify` |
+| 5 | what comes is of another type or form? | What is done with what can be read two ways? | `architect`, by the team |
+| 6 | there are thousands? | Was it tried with them, and is it cut if it takes too long? | `architect` |
+| 7 | it is cut or fails halfway? | What stays saved? What does the person see if nobody knows? Who is told? | `architect` |
+| 8 | it is another day, month, year or hour? | Whose day is it? Is it still true in a screen left open? | `architect` |
+
+**They are asked of the product as a whole too**, once: a copy, a key, who is told of a failure belong to no action
+([the questions of the product](product-questions.md)).
 
 **Each is answered with a test, or with *does not apply* and why.** What is tried for each, and at which level, is in
 [Testing](testing.md#by-case). A table has eight questions of its own besides, on its [shape](data-modeling.md#questions).

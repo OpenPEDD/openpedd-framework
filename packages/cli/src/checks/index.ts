@@ -3,6 +3,7 @@
 import type { Loose, SchemaTable, Spec } from '@openpedd/reader';
 import type { Affected } from '../affected.js';
 import type { LockedTest } from '../lock.js';
+import type { Written } from '../written.js';
 import { business } from './business.js';
 import { commits } from './commits.js';
 import { complete } from './complete.js';
@@ -17,6 +18,8 @@ import { keptUp } from './kept-up.js';
 import { links } from './links.js';
 import { locked } from './locked.js';
 import { loose } from './loose.js';
+import type { ProductQuestions } from './questions.js';
+import { questions } from './questions.js';
 import { repeated } from './repeated.js';
 import { rules } from './rules.js';
 import { screens } from './screens.js';
@@ -26,6 +29,7 @@ import { tables } from './tables.js';
 import { tasks } from './tasks.js';
 import { team } from './team.js';
 import { useCases } from './use-cases.js';
+import { written } from './written.js';
 
 export type { LockedTest } from '../lock.js';
 export { criterionIds, hashOf, isTestFile, LOCK, lockTests, readLock, readTests, testFiles } from '../lock.js';
@@ -92,6 +96,10 @@ export interface CheckOptions {
   validator?: string | null;
   /** For `kept-up`: what the project has of OpenPEDD; null skips the check. */
   keptUp?: KeptUp | null;
+  /** For `written`: what the branch changed in the product and in its documents; null compares nothing. */
+  written?: Written | null;
+  /** For `questions`: the project's sheet of ARCH-46; null skips the check. */
+  questions?: ProductQuestions | null;
   /** For `commits`: the commits the change adds, merges aside; null skips the check. */
   commits?: CommitTitle[] | null;
 }
@@ -125,6 +133,8 @@ export interface Context {
   affected: Affected | null;
   emitted: Map<string, string> | null;
   keptUp: KeptUp | null;
+  questions: ProductQuestions | null;
+  written: Written | null;
   tables: SchemaTable[] | null;
   inSql: string | null;
   unread: string[];
@@ -161,7 +171,9 @@ export const ALL: Check[] = [
   coverage,
   loose,
   tables,
+  questions,
   tasks,
+  written,
   events,
   team,
   commits,
@@ -201,6 +213,8 @@ export function runChecks(
     affected = null,
     emitted = null,
     keptUp: kept = null,
+    questions: sheet = null,
+    written: said = null,
     tables: held = null,
     inSql = null,
     unread = [],
@@ -230,6 +244,8 @@ export function runChecks(
         affected,
         emitted,
         keptUp: kept,
+        questions: sheet,
+        written: said,
         tables: held,
         inSql,
         unread,

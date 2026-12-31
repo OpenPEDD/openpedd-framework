@@ -108,7 +108,7 @@ function sectionsOf(text: string | null | undefined): { title: string; line: num
   for (let i = start; i < lines.length; i++) {
     const l = lines[i];
     if (l.startsWith('```')) fenced = !fenced;
-    const m = !fenced && l.match(/^##\s+(.*)$/);
+    const m = !fenced && l.match(/^##\s(.*)$/);
     if (m) {
       cur = { title: strip(m[1]), line: i + 1, body: [] };
       out.push(cur);

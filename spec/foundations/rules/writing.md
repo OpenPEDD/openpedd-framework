@@ -2,8 +2,8 @@
 title: Writing rules
 description: How every document in a spec is written, so the spec does not drift from itself
 owner: Kevin
-version: "1.6"
-updated: "2026-11-30"
+version: "1.7"
+updated: "2026-12-31"
 ---
 
 These rules apply to every document in every spec that uses OpenPEDD, this one included.
@@ -43,6 +43,7 @@ means two topics share a file. **Split by topic, not by size.**
 | A module PRD (`modules/`) | 4,000 |
 | An entity, rule file, architecture document or business document | 2,000 |
 | A file of the `Business Map` (`foundations/business-map/`), with every process's steps | 8,000 |
+| The questions of the product (`foundations/architecture/product-questions.md`), with every answer and its proof | 6,000 |
 | The glossary | 4,000; split by module beyond that |
 | A decision | 1,000 |
 | A delta | 1,000 |

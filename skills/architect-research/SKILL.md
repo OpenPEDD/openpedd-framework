@@ -3,7 +3,7 @@ name: architect-research
 description: Research and recommend the architecture of a product or a development once its business, domain and product are defined - turn what was defined into needs, compare real options with sources, and leave one recommendation per choice for the team to confirm. Use when someone asks "how should we build this", "which architecture", "qué arquitectura me recomendás", "cómo lo armamos", which provider, queue, permission model or database to use, or when `pedd status` says Architecture opens. It never runs before the rest is settled, and never decides for the team.
 ---
 
-<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.2 (Additional Rules), ARCH-40 v1.1, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec ARCH-37 v1.0 (the definition checklist), architect PRD v2.5 (research and recommendation), ARCH-38 v1.2 (Additional Rules), ARCH-40 v1.1, ARCH-46 v1.0, DEC-79 v1.0 and MKT-46 v1.0. Change those first, then this file. -->
 
 # Architecture: researched knowing what is needed
 
@@ -40,6 +40,9 @@ together, each with the usual figure as your recommendation.
 
 **Then the sectors it touches**, from [ARCH-42](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md): for each, open the document of its rule, and write how
 this product keeps it and how it is proved. Only those it touches. What this product does otherwise is an Additional Rule, with why.
+
+**And the product as a whole, once**: `pedd questions` says which of its questions are open. Those of `architect` are answered before the first development is built, each in the sheet
+with its proof; what can only be seen in a provider's account is asked of who holds it, with the day they looked. A later development comes back to those it changes.
 
 ## 2. What exists
 

@@ -2,8 +2,8 @@
 title: Interaction rules
 description: How a screen edits in place, saves, keeps its state in the URL, validates a form, moves focus, and handles a write someone else changed first
 owner: Kevin
-version: "1.1"
-updated: "2026-12-03"
+version: "1.2"
+updated: "2026-12-31"
 ---
 
 # Interaction rules
@@ -50,7 +50,7 @@ typing replaces the current one, debounced. Personal data and secrets never go i
 | Leaving a field, or submitting | It is checked; the error in text beside the field, tied to it (`aria-invalid`, `aria-describedby`) |
 | A field in error, typed again | It clears as soon as it is right |
 | Submitting with errors | Focus moves to the error summary at the top, each error a link to its field; with one field, to that field. A page with only the form starts its title with "Error:" |
-| Always | Submit stays enabled; a second click is guarded by the server. Nothing typed is cleared. The server checks again and answers per field |
+| Always | Submit stays enabled; a second click is guarded by the server. Nothing typed is cleared, **nor when the server answers with an error**: some libraries empty the form then. The server checks again and answers per field |
 
 ## RULE-40 · Focus is never lost [#rule-40]
 

@@ -2,8 +2,8 @@
 title: Glossary
 description: What each thing is called, and the names no longer used
 owner: Kevin
-version: "1.48"
-updated: "2026-12-28"
+version: "1.49"
+updated: "2026-12-31"
 ---
 
 Every name used in the framework, with the one way to write it. Definitions live in the domain;
@@ -80,6 +80,8 @@ this page only names ([`RULE-01`](rules/writing.md#rule-01)).
 | Development menu · URL contract · design sweep | The menu that opens every state in development; its URL parameters (`pedd-state`…); the script that opens every screen in every state, role, width and theme, planned in `design-sweep.json` | [design](../modules/design/prd.md) · [`ARCH-25`](architecture/screen-checks.md) |
 | Ramp · step job · `experimental` · `stable` · `deprecated` | A hue's steps by lightness, each with one use; a catalog piece's status | [`DEC-38`](../decisions/DEC-38-design-foundations.md) |
 | Additional Rules · step of a task | What a project decided a stage of the cycle must keep; each thing a task must leave, settled with its proof or its reason | [`ARCH-38`](architecture/task-steps.md) |
+| Question of the product · `/product-audit` | What the eight what-ifs ask of the whole product, answered once with its proof; going over one that exists | [`ARCH-46`](architecture/product-questions.md) |
+| Written first · `written` | What a product does goes to its PRD before its code, with its other ways; the check that sees it did | [`DEC-87`](../decisions/DEC-87-written-first.md) |
 | Event · effect | Something that happened in the product, told once; each thing it causes, with its condition, to whom and when | [`ARCH-39`](architecture/events.md) |
 | Optional piece | What only some products need, asked by `pedd init` and brought later by `pedd add` | [`DEC-82`](../decisions/DEC-82-events.md) |
 | Definition checklist | What a product or a development has to define, each item settled or open, and the next step | [`ARCH-37`](architecture/checklist.md) |

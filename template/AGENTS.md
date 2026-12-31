@@ -18,12 +18,22 @@ Run `pedd rules <stage>` (`specify`, `architect`, `design`, `build-tests`, `buil
 decided that stage must keep, from [Architecture Rules](spec/foundations/architecture/rules.md). It wins over the usual way. For a development,
 `pedd rules <stage> DEV-nnn` writes it down, and it is settled before the next stage.
 
+### First the PRD, then the code
+
+**What the product does is written before it is built**, also in a small request and when it was agreed in this conversation: only the part that changes. In the flow of its PRD, the step, and what
+leaves it: ask each step the eight what-ifs, and write its alternatives and its exceptions, or `No other path from step 2: why`. Say it back in a few lines, and then build. When the person changes how
+something works halfway, the PRD changes first again. What you find while building goes there when you find it. `pedd check` stops a change of the product that no document says; when what it does is as it was, the
+commit says so: `Definition: as it was, <why>` ([`DEC-87`](https://github.com/openpedd/openpedd-framework/blob/main/spec/decisions/DEC-87-written-first.md)).
+
 ### Before any task, small ones too
 
 Write its list first, in `spec/changes/DEV-nnn/tasks.md`, with the next number: each task with what it touches, then `pedd task DEV-nnn steps` gives it its steps
 ([`ARCH-38`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/task-steps.md#small)). Without `pedd`, copy them from there. Settle each with its proof as you go: what is only
 in the conversation is lost when it is summed up. Never say it is done with a step open. For each part it touches, answer
 [the eight what-ifs](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md#what-ifs): nothing, someone else, twice, going back, another type, thousands, halfway, another day.
+
+The same eight are asked **once of the product as a whole**: copies, keys, who is told of a failure. `pedd questions` says which have no answer: before the first development is built, answer
+them in [the sheet](spec/foundations/architecture/product-questions.md), each with its proof. To go over a product that exists, `/product-audit`.
 
 ### Before writing
 

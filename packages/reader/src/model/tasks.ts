@@ -102,6 +102,13 @@ const rule = (name: string, appliesTo: string, asks: string, provedBy: string, f
 /** The framework's steps, in the order they are done (ARCH-38). */
 export const TASK_RULES: TaskRule[] = [
   rule(
+    'Written first',
+    'screen, write, action, job',
+    'Before its code: the part of the flow it changes, and what leaves each of those steps, an alternative or an exception for each what-if that applies',
+    'The PRD and its flow, by path; the check written: nothing new',
+    'DEC-87',
+  ),
+  rule(
     'Shape of the table',
     'data',
     'Each table it adds or changes has its row in tables.md: what one row is, what tells it apart, its pattern',
@@ -200,12 +207,19 @@ export const TASK_RULES: TaskRule[] = [
     'RULE-32',
   ),
   rule('Texts', 'screen', 'No text written in the code, and every key in every language', "The project's check of keys", 'ARCH-10'),
+  rule(
+    'Paths and tests',
+    'screen, write, action, job',
+    'Each alternative and exception has its test, and each case a test tries is a path of the flow',
+    'A count: the paths of the flow, and the test of each',
+    'DEC-87',
+  ),
   rule('Project checks', 'every', 'Lint, types and what the pipeline runs', 'The pipeline, on what it touched', 'ARCH-11'),
   rule(
     'Definition up to date',
     'every',
     'What changed, and each new word, state or permission, is written where it belongs',
-    "The commit's Spec section",
+    'The documents changed, by path or by ID; the check written',
     'RULE-10',
   ),
 ];

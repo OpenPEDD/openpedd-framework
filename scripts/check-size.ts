@@ -12,6 +12,7 @@ const BUDGETS: [string, number][] = [
   ['spec/foundations/glossary.md', 4000],
   ['spec/modules/', 4000],
   ['spec/foundations/business-map/', 8000], // every process with its steps (RULE-04)
+  ['spec/foundations/architecture/product-questions.md', 6000], // every question with its answer and proof (ARCH-46)
   ['spec/foundations/', 2000],
   ['spec/decisions/', 1000],
   ['spec/open/', 2000],

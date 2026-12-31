@@ -2,8 +2,8 @@
 title: Code review
 description: ARCH-32 · How the whole code of a product is reviewed, by fixed checks and then by AI, and the report it leaves
 owner: Kevin
-version: "1.2"
-updated: "2026-12-20"
+version: "1.3"
+updated: "2026-12-31"
 ---
 
 # ARCH-32 · Code review
@@ -18,7 +18,7 @@ specified, and only its fixed checks are built. **It runs once a month, and befo
 |---|---|---|
 | Code that is unsafe | Semgrep, its free edition | Every repo |
 | Secrets, in the code and its history | gitleaks; GitHub secret scanning too where the repo is public | Every repo |
-| Dependencies with a known vulnerability | The package manager's audit; GitHub dependency review too where the repo is public | Every repo |
+| Dependencies with a known vulnerability | The package manager's audit; GitHub dependency review too where the repo is public. **And the notices of who makes the framework**, monthly: the audit may take weeks to have them | Every repo |
 | Dependencies' licenses | A list of each one's license: a permissive one passes (MIT, Apache-2.0, BSD, ISC); any other is asked of a person, whose answer is kept in `review.licenses` of `workspace.yaml` | Every repo |
 | The project's own lint | Its own | Every repo |
 

@@ -3,7 +3,7 @@ name: specify-interview
 description: Interview a client, usually not technical, until what they want built is defined. Use when someone wants to define a new product, a new module or a request in a conversation ("I want an app that…", "we need a module for…", "quiero pedir…"), or asks to resume a definition in progress. Asks only what is missing, a few questions per turn, counts how complete the definition is, and ends with a short summary the client confirms. Leaves the notes that /specify writes the PRD from; it never writes the spec itself.
 ---
 
-<!-- Source: OpenPEDD spec ARCH-18 (guided definition) v1.13, ARCH-24 (the map of a definition) v3.9, ARCH-37 (the definition checklist) v1.0, DEC-79 v1.0, DEC-52 v1.0, DEC-30 v1.0, DEC-31 v1.4, DEC-58 v1.0, DEC-59 v1.0, DEC-61 v1.0, ARCH-21 v1.3, DEC-20 v1.0 and DEC-21 v1.0. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec ARCH-18 (guided definition) v1.13, ARCH-24 (the map of a definition) v3.9, ARCH-37 (the definition checklist) v1.0, DEC-79 v1.0, DEC-52 v1.0, DEC-30 v1.0, DEC-31 v1.4, DEC-58 v1.0, DEC-59 v1.0, DEC-61 v1.0, ARCH-21 v1.3, DEC-20 v1.0 and DEC-21 v1.0 and ARCH-46 v1.0. Change those first, then this file. -->
 
 # Guided definition interview
 
@@ -78,6 +78,12 @@ words of the second:
 | Seed Data | What they want to bring from before (spreadsheets, another system), and who checks it arrived right. If nothing, *not applicable* | Client |
 
 Each field, its question and what it is for are in the item's page: [Goal](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/goal.md#the-form), [Roles](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/roles.md#the-form), [Processes](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/processes.md#the-form), [Initial Assessment](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/items/initial-assessment.md#the-form). `pedd check --only business` says what is still missing.
+
+**The questions of the product, once**, with the general requirements: what nobody asks of a single part, in their words and with the usual answer proposed. How much work may be lost if
+everything breaks; what is never deleted, only corrected; what two people see when they change the same thing; who is told, by name, when something fails; which figures must always agree;
+what changes when money comes back or only a part arrives; before what someone proves again who they are; what can be read two ways; which
+personal data is kept, until when, and who else receives it. `pedd questions` lists them: ask those of `specify`, note each under General Requirements, and leave the rest for
+the team. `/specify` writes them in `foundations/architecture/product-questions.md`.
 
 **New module**, one item per section of its PRD:
 

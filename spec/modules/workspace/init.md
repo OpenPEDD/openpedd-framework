@@ -2,8 +2,8 @@
 title: pedd init
 description: Stage 0 · What pedd init installs in each kind of folder, and its requirements with their criteria, slice by slice
 owner: Kevin
-version: "1.11"
-updated: "2026-12-30"
+version: "1.13"
+updated: "2026-12-31"
 status: draft
 ---
 
@@ -51,6 +51,10 @@ The first slice: steps 1, 2 (`mono`), 4, 5, 7, 10 and 11 of the [main flow](prd.
 | `FR-WSP-23` | When a person runs `pedd update`, the system shall bring OpenPEDD's block in `AGENTS.md`, the line of `CLAUDE.md` that reads it, the checks in CI, its own scripts, the skills where they are installed and `@openpedd/cli` in `package.json` to the version that runs; create the sheets of rules and tables that are missing; keep and show each file of its own that is not as it left it, replacing it only when `--force` names it; and touch neither the rest of the spec nor `workspace.yaml` | A project that stays behind works with old rules, and nobody sees it ([`DEC-85`](../../decisions/DEC-85-pedd-is-a-dependency.md)) | Team | `AC1` · `AC2` · `AC3` · `AC4` | `draft` |
 | `FR-WSP-24` | When a person or an agent runs `pedd read <name or ID>`, the system shall print that document of OpenPEDD, or that rule, as the installed version has it, with no network; with no name, the list | What is read on the web may be of another version | Team | `AC1` | `draft` |
 | `FR-WSP-25` | While `@openpedd/cli` is among a project's dependencies, `pedd check` shall fail when `AGENTS.md` does not have the block of that version, when `CLAUDE.md` does not read `AGENTS.md`, or when the files of OpenPEDD were left at another version, naming `pedd update` | That OpenPEDD is always used cannot depend on someone asking for it | Team | `AC1` | `draft` |
+| `FR-WSP-26` | When `pedd init` or `pedd update` finds no sheet of the questions of the product, the system shall write it with one row per question of [`ARCH-46`](../../foundations/architecture/product-questions.md), and leave one that exists as it is | What is asked of no action is asked by nobody | Team | `AC1` | `draft` |
+| `FR-WSP-27` | When a person or an agent runs `pedd questions`, the system shall say which are missing, have no answer or no proof, by what they cost; with `--write`, it shall add those the sheet lacks and keep what is written | A new version asks more | Team | `AC1` | `draft` |
+| `FR-WSP-28` | When `pedd check` runs, the system shall warn of each question with no answer, no proof or a known gap; with `questions: required`, it shall fail while one has no answer and a development has its tasks | Nothing is built before they are asked | Team | `AC1` · `AC2` | `draft` |
+| `FR-WSP-29` | When `pedd check` compares with another commit, the system shall fail when the product changed and no document of what it does did, unless a task or a commit says why; when a closed task says its definition is up to date and names no document changed; and when a step written or changed has no other path nor why. What was so before is one warning | What is only in the code or in a conversation is lost | Team | `AC1` · `AC2` · `AC3` | `draft` |
 | `NFR-WSP-01` | The system shall finish `init` when a tool is missing (git, a package manager), saying what it could not do | A missing tool never stops `init` | — | `AC1` | `draft` |
 
 ## Acceptance criteria
@@ -93,6 +97,13 @@ The first slice: steps 1, 2 (`mono`), 4, 5, 7, 10 and 11 of the [main flow](prd.
 | `FR-WSP-23.AC4` | A sheet of rules the project filled | `pedd update` | It is as it was |
 | `FR-WSP-24.AC1` | An installed `pedd` | `pedd read sectors`, `pedd read RULE-41`, `pedd read nothing` | The document; only that rule; an error that says how to list them |
 | `FR-WSP-25.AC1` | A project after `pedd update`; then with its block changed, `CLAUDE.md` without its line and an older manifest; and one with no `pedd` of its own | `pedd check` | It passes; it fails for each; the last is not looked at |
+| `FR-WSP-26.AC1` | An empty folder; and a project with no sheet | `pedd init --yes`; and `pedd update`, twice | Each has a row per question, and the first says `questions: required`; the second time nothing changes |
+| `FR-WSP-27.AC1` | A sheet with an answer, one missing, one that does not apply, and a question less | `pedd questions`; then `--write` | It says what is missing first and by its cost; then the question is there and the answers are as they were |
+| `FR-WSP-28.AC1` | A sheet whose proofs are a file that is there, one that is not, a day of last week, one of last year, and none | `pedd check --only questions` | The file that is not there, the day of last year and the one with none are said; nothing fails |
+| `FR-WSP-28.AC2` | `questions: required` and a question with no answer; then with a development that has its `tasks.md`; then without that line | `pedd check --only questions` | It warns; it fails, naming the development; it warns |
+| `FR-WSP-29.AC1` | A branch that changes a screen; then only its test; then the screen and its PRD; then the screen and a commit that says `Definition: as it was, <why>` | `pedd check --only written --against main` | It fails, naming the screen; it passes the other three |
+| `FR-WSP-29.AC2` | A flow of two steps and no other way, on the base; then a third step added; then its exception; then, of another, *No other path from step 4: why* | The same | A warning; it fails for the third step only; it passes; it passes |
+| `FR-WSP-29.AC3` | A closed task whose definition is up to date with *the Help*, with a requirement no changed document has, and with one it has | The same | It fails; it fails; it passes |
 | `NFR-WSP-01.AC1` | A folder that is not a git repo | `pedd init --yes` | It finishes; the report says the uncommitted check did not run |
 
 ## The next slices [#next-slices]

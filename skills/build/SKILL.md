@@ -3,7 +3,7 @@ name: build
 description: Build one task of an OpenPEDD change - read only its context pack, make its red tests pass in small steps, anchor the code to the IDs it implements, run the pipeline's checks, record what could not be built as written, and commit the task once with its Spec section. With screens, wire the design's mockup to the real data through its seam and measure it again against what the design merged. Use when a task of a change is ready to build ("build task 1.2", "/build", "implementá la tarea", "conectá el backend de esta pantalla"). One task per session; never the next one in the same context.
 ---
 
-<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.2, DEC-81 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
+<!-- Source: OpenPEDD spec build PRD v1.22, ARCH-38 v1.3, DEC-81 v1.0, DEC-87 v1.0, DEC-50, ARCH-06, ARCH-11, ARCH-23, ARCH-25 v1.3, ARCH-36 v1.0, RULE-13, RULE-14, RULE-21, RULE-33 v1.0 and DEC-36. Change those first, then this file. -->
 
 # Build: one task, one pack, until its tests pass
 
@@ -33,6 +33,7 @@ steps were (build PRD, *Keep in mind*):
 
 ## Build
 
+0. **What it changes of what the product does is in the PRD before the code**: the step of the flow, and its alternatives and exceptions, one for each what-if that applies, or *No other path from step 2: why*. A case you find while building is written there when you find it, not at the end. Then each path has its test, and each case your tests try is a path.
 1. **One criterion at a time**, smallest step that makes its test pass, then clean up. Unit tests where the logic deserves them.
 2. **Follow the code that exists**: `Architecture Rules`, the patterns around the change, the web guides in the pack and the fallbacks its browser policy asks for. A claim about the code names the file that proves it (RULE-21).
 3. **Never touch** a test in `tests.lock` (`pedd check` fails on it), the contracts, or a migration already applied. A test you think is wrong is a `deviation`: say why, and the person decides; only once approved do the test and its line (`pedd lock`) change together. Unit tests of your own go in files that name no criterion.

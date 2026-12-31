@@ -21,6 +21,8 @@ export function budgetOf(path: string, spec: string, budgets: Record<string, num
     open: 2000,
     deltas: 1000,
     'foundations/business-map/': 8000,
+    // A row per question, each with its answer and its proof (ARCH-46).
+    'foundations/architecture/product-questions.md': 6000,
     ...budgets,
   };
   const folder = Object.keys(b)

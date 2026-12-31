@@ -175,3 +175,14 @@ test('a skill in a project links to this repository, and the check leaves it alo
   assert.match(skill, /\]\(https:\/\/github\.com\/openpedd\/openpedd-framework\/blob\/main\/spec\//);
   assert.equal((await run(work, ['check', '--only', 'links'])).code, 0);
 });
+
+test('the Dependabot we left follows the base; one the project wrote stays', () => {
+  const { work } = repo({ 'workspace.yaml': WS });
+  go(work);
+  write(work, { 'workspace.yaml': WS.replace('main', 'dev') });
+  go(work);
+  assert.match(text(work, '.github/dependabot.yml'), /target-branch: dev/);
+  write(work, { '.github/dependabot.yml': 'version: 2\nupdates: []\n' });
+  assert.deepEqual(go(work).edited, []);
+  assert.equal(text(work, '.github/dependabot.yml'), 'version: 2\nupdates: []\n');
+});
