@@ -46,6 +46,9 @@ test('FR-WSP-29.AC1: a change of the product is in a document, or says why it is
 
   const same = start();
   write(same, { 'apps/app/sell.tsx': 'export const a = 3;\n' });
+  commit(same, 'refactor(shop): one name\n\nDefinition: as it was,');
+  assert.equal((await check(same)).code, 1, 'with no why it is not said');
+  write(same, { 'apps/app/sell.tsx': 'export const a = 4;\n' });
   commit(same, 'refactor(shop): one name\n\nDefinition: as it was, only a name inside changed');
   assert.equal((await check(same)).code, 0);
 });

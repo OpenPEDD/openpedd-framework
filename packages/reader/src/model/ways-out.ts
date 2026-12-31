@@ -14,7 +14,7 @@ export interface StepWays {
   none: string | null;
 }
 
-const NONE = /^\s*(?:[-*]\s+)?No other path from steps?\s+([^:]+):\s*(\S.*)$/i;
+const NONE = /^(?:[-*] )?No other path from steps? ([^:]+):(.*)$/i;
 
 export function waysOut(text: string | null | undefined): StepWays[] {
   const section = prdDocument(text).sections.find((s) => s.key === 'flows');
@@ -28,8 +28,8 @@ export function waysOut(text: string | null | undefined): StepWays[] {
   let flow = '';
   for (const line of section.markdown.split('\n')) {
     flow = line.match(/^###\s+`?(F\d+)\b/)?.[1] ?? flow;
-    const none = flow && line.match(NONE);
-    if (none) for (const [n] of none[1].matchAll(/\d+\w*/g)) why.set(`${flow}.${n}`, none[2].trim());
+    const none = flow ? line.trim().match(NONE) : null;
+    if (none?.[2].trim()) for (const [n] of none[1].matchAll(/\d+\w*/g)) why.set(`${flow}.${n}`, none[2].trim());
   }
   return section.flows.flatMap((f) =>
     f.steps.map((s) => ({

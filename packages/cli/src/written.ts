@@ -22,7 +22,7 @@ const ASIDE =
   /\.(stories|config|d)\.[cm]?[jt]sx?$|(^|\/)(scripts|e2e|stories|mocks|fixtures|seeds?|generated|\.storybook|node_modules|dist)\/|\.gen\.[jt]s$|(^|\/)seed\.sql$/;
 /** Where what a product does is written: its modules, and what several of them share. */
 const SAYS = /^(modules\/|foundations\/(domain|rules|business-map)\/|foundations\/use-cases\.md)/;
-const REASON = /^Definition: as it was[,:.\s—–-]+(\S.*)$/gim;
+const REASON = /^Definition: as it was[,:.](.*)$/gim;
 
 /** Null when there is nothing to compare with. */
 export function writtenSince(root: string, ws: Workspace, against: string): Written | null {
@@ -38,7 +38,7 @@ export function writtenSince(root: string, ws: Workspace, against: string): Writ
     code: paths.filter((p) => CODE.test(p) && !p.startsWith(spec) && !ASIDE.test(p) && !isTestFile(p) && ours(p)),
     documents: paths.filter((p) => p.startsWith(spec) && SAYS.test(p.slice(spec.length)) && /\.md$/.test(p)),
     spec: paths.filter((p) => p.startsWith(spec) && !p.startsWith(`${spec}changes/`) && /\.md$/.test(p)),
-    reasons: [...log.matchAll(REASON)].map((m) => m[1].trim()),
+    reasons: [...log.matchAll(REASON)].map((m) => m[1].trim()).filter(Boolean),
     before: (path) => gitOut(root, ['show', `${from}:./${path}`]),
   };
 }
