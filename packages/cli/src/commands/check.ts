@@ -10,6 +10,7 @@ import { ALL, CHECKS, hashOf, isTestFile, LOCK, readLock, readTests, runChecks }
 import { Git, gitOut } from '../lib/git.js';
 import type { Workspace, WorkspaceData } from '../lib/workspace.js';
 import { parseYaml, readWorkspace } from '../lib/workspace.js';
+import { readSheet, SHEET } from '../questions.js';
 import { changedPaths, emittedIn, filesAt, heldInCode, schemaSources, tablesInSql, viewSources } from '../sources.js';
 import { keptUpOf } from '../update.js';
 import type { Command, Io } from './command.js';
@@ -105,6 +106,7 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     schema && !read
       ? (schema.problem ?? `nothing of ${schema.format} was found in \`${schema.path}\`: name the folder of its migrations, or its snapshot.json`)
       : null;
+  const kept = only.includes('kept-up') || only.includes('questions') ? keptUpOf(root) : null;
   const results = runChecks(model, {
     root,
     spec: ws.spec,
@@ -119,7 +121,10 @@ async function check(args: string[], { cwd, out, err }: Io): Promise<number> {
     commits,
     affected: opts.against && only.includes('coverage') ? affectedBy(root, ws, against, model) : null,
     emitted,
-    keptUp: only.includes('kept-up') ? keptUpOf(root) : null,
+    keptUp: only.includes('kept-up') ? kept : null,
+    questions: only.includes('questions')
+      ? { ...readSheet(root, ws.spec, files.get(`${ws.spec}/${SHEET}`) ?? null), required: ws.data.questions === 'required', expected: kept !== null }
+      : null,
     tables: read,
     inSql,
     unread: schema?.unread ?? [],

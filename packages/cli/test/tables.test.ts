@@ -154,6 +154,8 @@ test('FR-WSP-22.AC2: pedd add validation brings it once to a project that exists
 test('ARCH-38, a small request: only its tasks, each with its steps once, and it does not close with one open', async () => {
   const small = dir();
   await start(small);
+  // Its questions of the product are another test's.
+  write(small, { 'workspace.yaml': text(small, 'workspace.yaml').replace(/^questions: required.*\n/m, '') });
   const TASKS = 'spec/changes/DEV-001/tasks.md';
   write(small, { [TASKS]: '# DEV-001 · Tasks\n\n## 1.1 · The amount accepts a comma\n\nCovers: none\nTouches: action\nBlocked by: none\n' });
   assert.equal((await run(small, ['task', 'DEV-001', 'steps'])).code, 0);

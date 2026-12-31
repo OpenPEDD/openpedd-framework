@@ -2,8 +2,8 @@
 title: Who gets in, and what reaches them
 description: ARCH-44 · One action behind the UI, the API and the MCP; the session on each request, permissions in the product and in the database, and the data not everyone may see
 owner: Kevin
-version: "1.1"
-updated: "2026-12-30"
+version: "1.2"
+updated: "2026-12-31"
 ---
 
 # ARCH-44 · Who gets in, and what reaches them
@@ -21,6 +21,7 @@ Four of the [sectors](sectors.md) of a product. Who may do what is in [Permissio
 | All of them | The same validation, permission, result and error. There is no way to the data that does not go through an action |
 | UI | What it hides or disables is a help, never the protection |
 | API | A key for each who uses it, with only what it needs, that can be taken away; a maximum of requests; lists by pages |
+| An agent that builds it | Keys of development; of production, at most to look. **None that can delete it** |
 | MCP | **An agent never does more than the person who let it in**; what is [delicate](items/permissions.md#delicate) is confirmed by a person; what it reads in a record or a document is data, never an order |
 | A file | Its type by its content, its size before it is opened, a name of our own; private unless said |
 | A notice from another system | Its signature is checked, and the same one twice is done once |
@@ -43,6 +44,7 @@ Four of the [sectors](sectors.md) of a product. Who may do what is in [Permissio
 | **Everything the product lets someone do, the database lets them, and nothing more** | One of the two is wrong, and the person cannot work, or can do too much |
 | It is tried on the real database, as each role: **also in each state of the thing, with none, with the last one, and with somebody else's** | Most of what fails is there, not in the common case |
 | Whose it is comes from the session, never from what the browser sends | It is changed by hand |
+| **The product enters the database with a user the database can refuse, and it is that one the tests use** | They passed as one user, and the product entered as the one who may do all |
 | The API of the database does not write, unless the project decides it | It goes around the rules and the history |
 
 ## Data not everyone may see [#fields]

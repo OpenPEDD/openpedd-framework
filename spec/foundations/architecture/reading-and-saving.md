@@ -2,8 +2,8 @@
 title: Reading and saving
 description: ARCH-43 · How a query arrives whole whatever there is, and how a change is saved whole, once, and touching only what was asked
 owner: Kevin
-version: "1.1"
-updated: "2026-12-30"
+version: "1.2"
+updated: "2026-12-31"
 ---
 
 # ARCH-43 · Reading and saving
@@ -32,8 +32,10 @@ Two of the [sectors](sectors.md) of a product. Sources in [`MKT-50`](../market/s
 | **It changes only what was asked.** What did not come is left as it was; emptying is said on purpose | Saving a name erases a phone |
 | **It carries the version it read, and one that is old is refused** ([`RULE-41`](../rules/interaction.md#rule-41)) | Two people at once, and the first is lost in silence |
 | **What several add to or take from is sent as the difference**, and the database does the sum | *Three less* is right whoever else is taking; *seven left* is not |
-| **What is limited is taken under a lock** | The last one is sold twice |
-| **It carries a key of its own, so sent twice it is done once** | A double press, or an answer that was lost |
+| **What is limited is taken under a lock**: of its row, or of whoever it is counted for when the limit is a sum, before adding up. A transaction alone does not do it | The last one is sold twice; two orders fit in the credit one by one, and not together |
+| **It carries a key of its own, born with the form and saved with the change, so sent twice it is done once** | A double press, or an answer that was lost |
+| **Nothing is sent again by itself without that key**: what a library does alone with no signal is looked at, and turned off | It comes back an hour later, and it is another sale |
+| **The screen has three ends**: saved, refused, and *we could not confirm it*, which tries again with the same key | They load it again to be sure |
 | **What goes out (a mail, a charge) leaves after it is saved**, from an outbox | It was sent, and there is nothing saved |
 | **What it carries is named by its ID, never by its name.** A file promised and missing stops it | Two receipts are called the same, and one gets the other's |
 | **What enters a closed period is checked, not only what was there**, under the lock that closes it | The month the accountant has changes later |

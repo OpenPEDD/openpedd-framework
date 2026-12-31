@@ -59,7 +59,7 @@ const KEEPS_UP = [
   HOOK,
 ];
 /** The sheets every project fills: written empty when they are missing, never touched after. */
-const SHEETS = ['foundations/architecture/rules.md', 'foundations/architecture/tables.md'];
+const SHEETS = ['foundations/architecture/rules.md', 'foundations/architecture/tables.md', 'foundations/architecture/product-questions.md'];
 export interface UpdateOptions {
   root: string;
   dryRun?: boolean;
@@ -124,8 +124,8 @@ export function update(opts: UpdateOptions): UpdateReport {
     const before = read(path);
     if (before === null && !BRINGS.includes(path)) continue;
     const after = path === DEPENDABOT ? onlyOurs(ws.branches.base) : asked(fromTemplate(path, ours(path), { base: ws.branches.base }), path);
-    // One the project has is its own: it decides what is watched.
-    if (path === DEPENDABOT && before !== null) continue;
+    // One the project wrote is its own: it decides what is watched. The one we left follows the base.
+    if (path === DEPENDABOT && before !== null && hashes[path] !== sha(before)) continue;
     if (before !== null && lf(before) === lf(after)) continue;
     if (before === null || hashes[path] === sha(before) || forced(path)) writes.push({ path, before, after });
     else report.edited.push({ path, diff: diffLines(before, after) });

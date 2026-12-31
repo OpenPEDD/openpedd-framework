@@ -2,8 +2,8 @@
 title: Architecture
 description: How architecture documents are written
 owner: Kevin
-version: "1.32"
-updated: "2026-12-30"
+version: "1.33"
+updated: "2026-12-31"
 ---
 
 Architecture says **how the product is built and run**. What it is and what it must do live in the
@@ -44,6 +44,7 @@ domain and the modules; a technical choice with options is an `ADR` in `decision
 | [Reading and saving](reading-and-saving.md) | `ARCH-43` | A query that arrives whole whatever there is; a change saved whole, once, and touching only what was asked |
 | [Who gets in, and what reaches them](access.md) | `ARCH-44` | UI, API and MCP as ways in to one action; the session, permissions, and data not everyone may see |
 | [When it goes another way](failures.md) | `ARCH-45` | The way out of each step, what is outside, what was published, and no failure in silence |
+| [The questions of the product](product-questions.md) | `ARCH-46` | What the eight what-ifs ask of the whole product, once; the sheet where they are answered with proof, and how a product that exists is gone over |
 | [The definition against the code](comparison.md) | `ARCH-36` | How each item is compared with the code, and where something new is written |
 | [The development cycle](development.md) | `ARCH-35` | The kinds of development, how a change propagates, what is left to review, and where two cross |
 | [Moving to Drizzle](drizzle.md) | `ARCH-33` | How a product whose tables are in SQL moves them to Drizzle without changing its database, and what stays in SQL |

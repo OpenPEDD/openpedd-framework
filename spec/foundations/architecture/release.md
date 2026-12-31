@@ -2,8 +2,8 @@
 title: Release
 description: ARCH-08 · Environments, the preview a PR is tried on, the difference between deploying and launching, and what happens when production breaks or a feature retires
 owner: Kevin
-version: "1.8"
-updated: "2026-12-21"
+version: "1.9"
+updated: "2026-12-31"
 ---
 
 # ARCH-08 · Release
@@ -114,8 +114,8 @@ In this order, because each step costs more than the one before:
 | # | Action | When |
 |---|---|---|
 | 1 | **Turn the flag off** | The feature has one: no deploy, seconds |
-| 2 | **Roll back the deploy** | A known good deploy exists and no migration ran since |
-| 3 | **Roll forward with an urgent fix** | Anything else, and always after a migration |
+| 2 | **Roll back the deploy** | A known good deploy exists, and every migration since only added. Then publishing is turned on again: some providers leave it off |
+| 3 | **Roll forward with an urgent fix** | Anything else, and always after a migration that took something away |
 
 The urgent fix is the `fix` track run with `--urgent`: it deploys first and verifies after
 ([`DEC-48`](../../decisions/DEC-48-lean-cycle.md)).
@@ -132,10 +132,12 @@ The urgent fix is the `fix` track run with `--urgent`: it deploys first and veri
 ## Migrations
 
 A migration cannot hide behind a flag. Each one **works with the previous version of the code and
-the next** (expand, migrate, contract): adding comes first, removing ships in a later change.
+the next** (expand, migrate, contract): adding comes first, removing ships in a later change. Each says which it does, *adds* or *removes*: that decides whether the version before can come back.
+It waits seconds for its turn, never minutes: one that waits holds everyone behind it.
 
 **Production's database is copied right before each migration runs**, and the copy is kept until the
-next one. Its restore is rehearsed on a copy once a quarter. Point-in-time recovery is for a product that
+next one. Its restore is rehearsed on a copy once a quarter, with its jobs off: they start alone, and would send real mails. **Another copy, files included, lives outside the provider's account**:
+deleting a project may delete its copies too. Point-in-time recovery is for a product that
 cannot lose an hour, and its `General Requirements` say so ([`DEC-65`](../../decisions/DEC-65-public-repo-and-code-checks.md)).
 
 ## Retiring a feature

@@ -25,6 +25,9 @@ Write its list first, in `spec/changes/DEV-nnn/tasks.md`, with the next number: 
 in the conversation is lost when it is summed up. Never say it is done with a step open. For each part it touches, answer
 [the eight what-ifs](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/architecture/sectors.md#what-ifs): nothing, someone else, twice, going back, another type, thousands, halfway, another day.
 
+The same eight are asked **once of the product as a whole**: copies, keys, who is told of a failure. `pedd questions` says which have no answer: before the first development is built, answer
+them in [the sheet](spec/foundations/architecture/product-questions.md), each with its proof. To go over a product that exists, `/product-audit`.
+
 ### Before writing
 
 1. **Search the whole spec first.** If the thing already exists, reference it by ID; never define it twice ([`RULE-01`](https://github.com/openpedd/openpedd-framework/blob/main/spec/foundations/rules/writing.md#rule-01)).

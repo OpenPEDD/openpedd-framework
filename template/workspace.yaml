@@ -95,6 +95,8 @@ views: {}                               # files in the code a view reads instead
 # validation: { library: zod }         # what validates the data that comes in: zod, valibot or arktype; pedd init writes it (ARCH-41)
 # events: { told_by: happened }        # the one function that tells what happened; pedd add events writes it (ARCH-39)
 
+questions: required                     # nothing is built with a question of the product unanswered (ARCH-46); without this line, it is only said
+
 budgets:                                # tokens per document, by layer or by folder (RULE-04); a folder wins over its layer
 #  foundations/business-map/: 8000     # the default: a business map with every process's steps
   modules: 4000

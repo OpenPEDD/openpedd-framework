@@ -17,6 +17,8 @@ import { keptUp } from './kept-up.js';
 import { links } from './links.js';
 import { locked } from './locked.js';
 import { loose } from './loose.js';
+import type { ProductQuestions } from './questions.js';
+import { questions } from './questions.js';
 import { repeated } from './repeated.js';
 import { rules } from './rules.js';
 import { screens } from './screens.js';
@@ -92,6 +94,8 @@ export interface CheckOptions {
   validator?: string | null;
   /** For `kept-up`: what the project has of OpenPEDD; null skips the check. */
   keptUp?: KeptUp | null;
+  /** For `questions`: the project's sheet of ARCH-46; null skips the check. */
+  questions?: ProductQuestions | null;
   /** For `commits`: the commits the change adds, merges aside; null skips the check. */
   commits?: CommitTitle[] | null;
 }
@@ -125,6 +129,7 @@ export interface Context {
   affected: Affected | null;
   emitted: Map<string, string> | null;
   keptUp: KeptUp | null;
+  questions: ProductQuestions | null;
   tables: SchemaTable[] | null;
   inSql: string | null;
   unread: string[];
@@ -161,6 +166,7 @@ export const ALL: Check[] = [
   coverage,
   loose,
   tables,
+  questions,
   tasks,
   events,
   team,
@@ -201,6 +207,7 @@ export function runChecks(
     affected = null,
     emitted = null,
     keptUp: kept = null,
+    questions: sheet = null,
     tables: held = null,
     inSql = null,
     unread = [],
@@ -230,6 +237,7 @@ export function runChecks(
         affected,
         emitted,
         keptUp: kept,
+        questions: sheet,
         tables: held,
         inSql,
         unread,

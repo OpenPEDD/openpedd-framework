@@ -2,8 +2,8 @@
 title: What OpenPEDD can do
 description: Every capability, procedure and tool of the framework in one place, for whoever wants to use it
 owner: Kevin
-version: "2.19"
-updated: "2026-12-30"
+version: "2.20"
+updated: "2026-12-31"
 ---
 
 # What OpenPEDD can do
@@ -58,6 +58,7 @@ this page defines nothing. **The core keeps what someone reads to decide or a ch
 | Research with the people who use the product | `/design-research`: interviews, tree tests, usability tests | [Research with people](foundations/architecture/research.md) |
 | Measure every screen | Every screen in every state, role, width and theme, with axe and the keyboard | [Measuring screens](foundations/architecture/screen-checks.md) |
 | Document and audit the components a product has | `/design-catalog` · `/design-audit` | [The design system](modules/design/system.md#the-catalog) |
+| Know what a whole product is missing | `/product-audit`: the questions of the product, each action and each table, with the file that proves each answer and the gaps by what they cost | [The questions of the product](foundations/architecture/product-questions.md) |
 | Define what is acceptable before code exists | Tests written red from the criteria in `build·tests`, locked with `pedd lock`; the session that writes the code cannot change them | [build](modules/build/prd.md) |
 | Prove who can do what | A role × action matrix, allowed and denied, down to the database | [Testing](foundations/architecture/testing.md#permissions) |
 | Test features built on AI | Evals over a golden set, with a threshold | [Testing](foundations/architecture/testing.md#features-with-ai) |
@@ -107,6 +108,7 @@ One branch and one pull request per change ([Branches](foundations/architecture/
 | `pedd install` | Sets up whoever clones the project |
 | `pedd update` | Brings the framework's files of a project to its version of `pedd`; `--dry-run` previews |
 | `pedd read` | A document or a rule of OpenPEDD, as the installed version has it |
+| `pedd questions` | What the eight what-ifs ask of the whole product, and which are missing, open or with no proof |
 | `pedd doctor` | What the project has and lacks |
 | `pedd check` | Runs the checks: frontmatter, links, size (a warning), status, criteria with their tests, locked tests, loose items, the screen map against the modules; as warnings, a flow that needs a sequence and has none, an item of the definition written before what it needs first, and what the goal, the roles and the processes still lack; fails when those contradict each other |
 | `pedd lock` | Locks the test files that name a criterion in `tests.lock`, at the end of `build·tests` |
