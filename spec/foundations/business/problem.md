@@ -2,13 +2,13 @@
 title: The problem
 description: BIZ-01 · What problem OpenPEDD solves, how, and what it does not solve
 owner: Kevin
-version: "1.1"
-updated: "2026-12-03"
+version: "1.2"
+updated: "2027-01-01"
 ---
 
 # BIZ-01 · The problem
 
-**Product Engineering Driven Development** starts from one premise: the spec is the single source
+**Product Engineer Driven Development** starts from one premise: the spec is the single source
 of truth, and everything derived from it knows whether it is still up to date. It is for whoever
 defines the product (the product engineer, the product owner) and covers the whole cycle, from the
 idea to maintenance, in one place.
