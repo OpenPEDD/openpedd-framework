@@ -2,8 +2,8 @@
 title: Glossary
 description: What each thing is called, and the names no longer used
 owner: Kevin
-version: "1.49"
-updated: "2026-12-31"
+version: "1.50"
+updated: "2027-01-01"
 ---
 
 Every name used in the framework, with the one way to write it. Definitions live in the domain;
@@ -13,7 +13,7 @@ this page only names ([`RULE-01`](rules/writing.md#rule-01)).
 
 | Name | Is | Defined in |
 |---|---|---|
-| **Product Engineering Driven Development** (PEDD) | The methodology | [`BIZ-01`](business/problem.md) |
+| **Product Engineer Driven Development** (PEDD) | The methodology | [`BIZ-01`](business/problem.md) |
 | **OpenPEDD** | The open framework | [`BIZ-04`](business/open-core.md) |
 | **OpenPEDD Cloud** | The paid plan | [`BIZ-04`](business/open-core.md) |
 | `pedd init` · `pedd doctor` · `pedd update` · `pedd install` | Onboarding, what each stage lacks, refreshing the framework's files, setting up after cloning | [workspace](../modules/workspace/prd.md) |
@@ -160,6 +160,7 @@ The formal names of [the map of a definition](architecture/definition-map.md), w
 | Old name | Now | Applies to |
 |---|---|---|
 | `CHG-nnn`, for new work · `group`, as a scope · *System*, as an item | `DEV-nnn` · `own unit` · *System Structure* ([`DEC-60`](../decisions/DEC-60-names-and-code.md)) | new work, a scope, an item |
+| Product Engineering Driven Development | Product Engineer Driven Development ([`DEC-88`](../decisions/DEC-88-product-engineer-driven.md)) | the methodology |
 | OpenSDD (working name) | OpenPEDD ([`DEC-01`](../decisions/DEC-01-name.md)) | always |
 | `RF` · `RNF` | `FR` · `NFR` | always |
 | `TR` (transversal rule) | `RULE` | an ID |
